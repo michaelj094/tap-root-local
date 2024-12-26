@@ -1,0 +1,108 @@
+{% load django_vite %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>
+    {% block title %}
+    {% endblock title %}
+  </title>
+  <link href="https://fonts.cdnfonts.com/css/avenir" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap"
+    rel="stylesheet" />
+  {% vite_hmr_client %}
+  {% vite_react_refresh %}
+  {% vite_asset 'src/main.tsx' %}
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="viewport" content="width=device-width" />
+  {% if GTM_ID %}
+  <!-- Google Tag Manager -->
+  <script>(function (w, d, s, l, i) {
+      w[l] = w[l] || []; w[l].push({
+        'gtm.start':
+          new Date().getTime(), event: 'gtm.js'
+      }); var f = d.getElementsByTagName(s)[0],
+        j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+          'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-{{ GTM_ID }}');</script>
+  <!-- End Google Tag Manager -->
+  {% endif %}
+</head>
+
+<body>
+  {% if GTM_ID %}
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-{{ GTM_ID }}" height="0" width="0"
+      style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  {% endif %}
+  <a role="button" href="#main-content"
+    class="sr-only focus:not-sr-only focus:absolute focus:top-0 focus:left-0 focus:w-auto focus:h-auto focus:p-2 focus:bg-gray-200">
+    Skip to Main Content
+  </a>
+
+  <nav class="bg-white border-gray-200 dark:border-gray-600 dark:bg-gray-900">
+    <div class="flex flex-wrap justify-between items-center mx-auto container p-4">
+      <a href="{% url 'marketing:index' %}" role="button" class="flex items-center space-x-3 rtl:space-x-reverse">
+        <svg width="128" height="34" viewBox="0 0 128 34" fill="none" xmlns="http://www.w3.org/2000/svg"
+          aria-label="Taproot" role="img">
+          <g clip-path="url(#clip0_5206_10447)">
+            <path
+              d="M3.86979 7.14341H0V12.0784H3.86979V28.3503H9.32313V7.01586L3.86979 0.712158V7.14341ZM124.13 7.14341V0.712158L118.677 7.01586V28.3454H124.13V12.0784H128V7.14341H124.13ZM21.5709 6.6136C16.6074 6.6136 11.9112 8.63962 11.9112 13.8837L17.3646 14.1045C17.3646 11.6811 18.3939 10.7539 21.5659 10.7539C23.9363 10.7539 25.8563 11.372 25.8563 13.5747V14.2369C24.4707 14.7226 21.9222 15.1641 19.9527 15.5614L17.6714 16.0029C14.3162 16.6652 10.7879 18.6029 10.7879 22.964C10.7879 27.3251 14.1925 29.7779 18.478 29.9692C22.8872 30.1654 26.465 29.6748 29.2164 26.5156C30.4387 25.1126 31.3097 23.1749 31.3097 20.884V13.9279C31.3097 7.58001 26.4353 6.6136 21.561 6.6136H21.5709ZM25.8613 21.4629C25.8613 24.3277 22.5952 25.564 20.0517 25.564C18.0821 25.564 16.5184 24.4651 16.5184 22.7874C16.5184 20.6731 18.2157 20.0991 20.2743 19.7018L23.2682 19.0836C24.253 18.907 25.1437 18.6421 25.8613 18.2889V21.4629ZM69.5127 6.07398C65.8112 5.78946 62.1294 6.65285 59.9818 8.8015C57.9132 10.8717 56.9928 13.2116 56.9928 17.0429V28.4583H62.4461V17.8818C62.4461 13.035 65.8013 11.0924 69.5127 11.0924V6.07398ZM80.7658 6.40757C73.432 6.40757 69.1861 11.4309 69.1861 18.0878C69.1861 24.7447 73.432 29.7681 80.7658 29.7681C88.0996 29.7681 92.3455 24.7447 92.3455 18.0878C92.3455 11.4309 88.0996 6.40757 80.7658 6.40757ZM80.7658 24.8281C76.8762 24.8281 74.9067 21.5659 74.9067 18.0829C74.9067 14.5999 76.8713 11.3426 80.7658 11.3426C84.6603 11.3426 86.62 14.6048 86.62 18.0829C86.62 21.561 84.6554 24.8281 80.7658 24.8281ZM105.014 6.40757C97.68 6.40757 93.4342 11.4309 93.4342 18.0878C93.4342 24.7447 97.68 29.7681 105.014 29.7681C112.348 29.7681 116.594 24.7447 116.594 18.0878C116.594 11.4309 112.348 6.40757 105.014 6.40757ZM105.014 24.8281C101.124 24.8281 99.1547 21.5659 99.1547 18.0829C99.1547 14.5999 101.119 11.3426 105.014 11.3426C108.908 11.3426 110.873 14.6048 110.873 18.0829C110.873 21.561 108.903 24.8281 105.014 24.8281ZM44.0127 5.64229C37.2925 5.64229 33.3782 10.5675 33.299 17.1214V33.7073L38.7177 27.7371C40.2072 28.5466 41.9838 28.9979 44.0176 28.9979C50.8021 28.9979 54.7363 23.9745 54.7363 17.3176C54.7363 15.0561 54.281 12.9811 53.415 11.2298C51.7325 7.83019 48.4961 5.63739 44.0176 5.63739L44.0127 5.64229Z"
+              fill="#0C304D" />
+          </g>
+          <defs>
+            <clipPath id="clip0_5206_10447">
+              <rect width="128" height="33" fill="white" transform="translate(0 0.712158)" />
+            </clipPath>
+          </defs>
+        </svg>
+        <span class="sr-only">Taproot Logo</span>
+      </a>
+      <div>
+        {% if user.is_authenticated %}
+          {% include 'partials/user_menu.html' %}
+        {% endif %}
+      </div>
+    </div>
+  </nav>
+
+  {% block header %}
+  {% endblock header %}
+  <div id="main-content" class="container px-4 mx-auto mt-8 mb-16">
+
+    {% if messages %}
+    <!-- Global notification live region, render this permanently at the end of the document -->
+    <div aria-live="assertive" class="pointer-events-none fixed inset-0 flex items-end justify-end px-4 py-6">
+      <div class="flex flex-col items-end space-y-4">
+        <!--
+          Notification panel, dynamically insert this into the live region when it needs to be displayed
+
+          Entering: "transform ease-out duration-300 transition"
+            From: "translate-y-2 opacity-0 sm:translate-y-0 sm:translate-x-2"
+            To: "translate-y-0 opacity-100 sm:translate-x-0"
+          Leaving: "transition ease-in duration-100"
+            From: "opacity-100"
+            To: "opacity-0"
+        -->
+        <div class="pointer-events-auto w-full max-w-sm overflow-hidden rounded-lg bg-white shadow-lg ring-1 ring-black ring-opacity-5">
+          <div class="p-4">
+            <ul class="messages">
+              {% for message in messages %}
+              <li class="text-sm font-medium text-gray-900">{{ message }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+    
+    {% block content %}
+    {% endblock content %}
+  </div>
+</body>
+</html>

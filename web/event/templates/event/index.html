@@ -1,0 +1,137 @@
+{% extends "base.html" %} {% load static %}{% block title %}
+Events
+{% endblock title %}
+
+{% block header %}
+<section class="py-16 bg-light-grey">
+  <div class="container md:flex justify-between items-center px-6 mx-auto" role="main">
+    <h1 class=" text-5xl text-text-primary">Events</h1>
+    <p class="w-full max-w-[599px] font-serif text-xl text-text-secondary">
+      Learn about skills-based volunteering, brush up on pro bono best
+      practices, or get ideas for your next community partnership at an upcoming
+      Taproot event! Our events are free to join and all are welcome.
+    </p>
+    <svg role="presentation"  width="150" height="120" viewBox="0 0 150 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M150 0H0V120H150V0Z" fill="#F2F4F8"/>
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M107.429 17.4197V18.0697C104.619 18.5697 102.369 19.6597 100.709 21.3397C98.9294 23.0997 97.8194 25.4997 97.3594 28.5397H96.8594C96.3994 25.5097 95.2894 23.0997 93.5194 21.3397C91.6794 19.4697 89.1094 18.3397 85.8594 17.9297V17.5597C89.1094 17.1497 91.6694 16.0197 93.5194 14.1497C95.2994 12.3897 96.4094 9.98971 96.8594 6.94971H97.3594C97.8194 9.97971 98.9294 12.3897 100.709 14.1497C102.379 15.8297 104.619 16.9197 107.429 17.4197Z" fill="#FFD15B"/>
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M147.989 64.2997V64.7697C145.949 65.1297 144.329 65.9197 143.119 67.1397C141.829 68.4197 141.019 70.1597 140.689 72.3497H140.329C139.999 70.1497 139.189 68.4097 137.909 67.1397C136.569 65.7897 134.719 64.9697 132.359 64.6697V64.3997C134.719 64.0997 136.569 63.2797 137.909 61.9297C139.199 60.6597 139.999 58.9097 140.329 56.7197H140.689C141.019 58.9197 141.829 60.6597 143.119 61.9297C144.329 63.1497 145.959 63.9397 147.989 64.2997Z" fill="#F98543"/>
+      <path d="M129.94 31.6201C132.707 31.6201 134.95 29.377 134.95 26.6101C134.95 23.8432 132.707 21.6001 129.94 21.6001C127.173 21.6001 124.93 23.8432 124.93 26.6101C124.93 29.377 127.173 31.6201 129.94 31.6201Z" stroke="#96ECFF" stroke-width="2.5" stroke-miterlimit="10"/>
+      <path d="M123 50.04V93.3C123 101.88 119.28 105.59 114.71 105.59H31.9697C27.3897 105.59 23.6797 101.88 23.6797 93.3V50.04H123Z" fill="#154768"/>
+      <path d="M123 41.6098V50.0398H23.6797V41.6098C23.6797 37.0298 27.3897 33.3198 31.9697 33.3198H114.71C119.28 33.3198 123 37.0298 123 41.6098Z" fill="#FFD15B"/>
+      <path d="M111.28 59.02H35.2395C34.1515 59.02 33.2695 59.902 33.2695 60.99V94.31C33.2695 95.398 34.1515 96.28 35.2395 96.28H111.28C112.368 96.28 113.25 95.398 113.25 94.31V60.99C113.25 59.902 112.368 59.02 111.28 59.02Z" stroke="#0080C7" stroke-width="2" stroke-miterlimit="10"/>
+      <path d="M53.0996 58.8501V96.7801" stroke="#0080C7" stroke-width="2" stroke-miterlimit="10"/>
+      <path d="M73.0898 58.8501V96.7801" stroke="#0080C7" stroke-width="2" stroke-miterlimit="10"/>
+      <path d="M93.0898 58.8501V96.7801" stroke="#0080C7" stroke-width="2" stroke-miterlimit="10"/>
+      <path d="M33.0996 71.5H113.58" stroke="#0080C7" stroke-width="2" stroke-miterlimit="10"/>
+      <path d="M33.0996 83.9697H113.58" stroke="#0080C7" stroke-width="2" stroke-miterlimit="10"/>
+      <path d="M42.7988 35.68L48.4888 30" stroke="#F2F4F8" stroke-width="2.5" stroke-miterlimit="10" stroke-linecap="round"/>
+      <path d="M35.9688 46.0699L54.6388 27.3999" stroke="#FFD15B" stroke-width="2.5" stroke-miterlimit="10" stroke-linecap="round"/>
+      <path d="M68.3105 25.4901L72.4806 21.3101" stroke="#FFD15B" stroke-width="2.5" stroke-miterlimit="10" stroke-linecap="round"/>
+      <path d="M92.0605 72.5298H74.0605V82.9198H92.0605V72.5298Z" fill="#96ECFF"/>
+      </svg>
+
+  </div>
+</section>
+{% endblock header %}
+
+{% block content %}
+<section class="md:grid grid-cols-12 gap-2 mt-16">
+  <aside class="col-span-3">
+    <!-- <h2 class="text-xl text-text-primary">Categories:</h2> -->
+    <!-- <ul class="flex flex-col gap-3 mt-4">
+      <li class="text-sm font-medium text-text-secondary">
+        <a class="px-2 py-1 text-sm text-white rounded-full bg-text-primary" role="button">All</a>
+      </li>
+      <li class="text-sm font-medium text-text-secondary">
+        <a class="cursor-pointer" role="button">Corporate</a>
+      </li>
+      <li class="text-sm font-medium text-text-secondary">
+        <a class="cursor-pointer" role="button">Nonprofit</a>
+      </li>
+      <li class="text-sm font-medium text-text-secondary">
+        <a class="cursor-pointer" role="button">Grantmaker</a>
+      </li>
+      <li class="text-sm font-medium text-text-secondary">
+        <a class="cursor-pointer" role="button">Small Business</a>
+      </li>
+    </ul> -->
+  </aside>
+  <div class="flex flex-col grid-cols-1 col-span-9 gap-4 p-6">
+
+    {% for event in events %}
+
+    <a href="{% url 'event:show' event.slug %}" class="md:flex flex-row p-6 border rounded-lg border-grey" tabindex="0">
+      <!-- <div class="flex items-center flex-none w-52" style="width: 200px">
+        <img src="{% static 'marketing/event-1.png' %}" alt="A picture of an event" class="w-[200px] h-[140px]" />
+      </div> -->
+      <div class="flex-1 px-4">
+        <span class="text-[16px] leading-[140%] font-sans font-semibold text-text-secondary">{{ event.formatted_date }}</span>
+        <h3 class="mt-3 text-[28px] font-sans font=semibold leading-[125%] text-text-primary">
+          {{ event.title|safe }}
+        </h3>
+        <p class="flex flex-wrap gap-1 mt-3 text-text-secondary font-serif leading-[140%] text-[16px] self-stretch">
+          {{ event.excerpt|safe }}
+        </p>
+      </div>
+    </a>
+    {% endfor %}
+
+    <div
+      class="md:flex justify-between items-center col-span-2 py-16 top-9 mt-9"
+    >
+      <div>&nbsp;</div>
+      <div class="flex items-center gap-2">
+        <!-- <span class="text-base font-semibold text-text-primary">Current Page:</span>
+        <div class="px-6 py-4 border rounded-full border-grey h-[50px] w-[119px] flex items-center justify-center">
+          <select class="font-semibold border-none text-text-primary rounded-lg" aria-label="Page selection">
+            <option>Page 1</option>
+            <option>Page 2</option>
+          </select>
+        </div>
+        <span class="text-base font-semibold text-text-primary">of 12</span> -->
+      </div>
+      {% if events|length > 10 %}
+      <div>
+        <button
+          class="px-6 py-4 font-semibold bg-white border border-gray-300 border-solid rounded-full text-text-primary"
+        >
+          Next Page
+        </button>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% endblock content %}
+
+{% block promo %}
+    <section class="w-full bg-[#F2F4F8] h-[300px] md:h-[424px] flex items-center justify-center mb-[-48px]">
+        <div
+            class="w-full max-w-[1069px] py-6 flex justify-around xl:justify-between items-center shrink-0"
+          >
+            <div class="w-full max-w-[540px] h-[176px] xl:ml-0 shrink-0 px-6 md:px-0">
+              <h2
+                class="w-full max-w-[540px] font-sans text-2xl md:text-5xl font-medium leading-[113%] text-text-primary"
+              >
+                Let's work together to strengthen communities.
+            </h2>
+              <div class="w-full flex flex-col md:flex-row items-start gap-4 mt-8">
+                <a href="{% url 'marketing:get_started' %}" role="button"
+                  class="px-6 py-3.5 font-semibold rounded-full bg-brand-cyan text-primary"
+                >
+                  Get Started
+              </a>
+                <a href="{% url 'registration:signup' %}" role="button"
+                  class="px-6 py-3.5 font-semibold bg-white border border-[#BEC4CF] border-solid rounded-full text-text-primary"
+                >
+                  Sign Up for Taproot Plus
+              </a>
+              </div>
+            </div>
+            <div class="h-[376px] w-full max-w-[430px] mr-4 xl:mr-0 shrink-0 hidden md:block">
+              <img src="../../static/marketing/cta-svg.svg" alt="hands together"/>
+            </div>
+          </div>
+    </section>
+{% endblock promo%}

@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% load socialaccount %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto mt-8 p-6">
+    <h2 class="text-3xl font-bold mb-8 text-center text-text-primary font-sans">Welcome back!</h2>
+
+    <div class="flex gap-4 py-8">
+        <a href="{% provider_login_url 'openid_connect' provider_id='linkedin' %}" class="flex-1 flex items-center justify-center px-4 py-3 border border-gray-300 rounded-full text-text-primary font-sans font-semibold">
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v3/icons/linkedin.svg" alt="LinkedIn" class="w-6 h-6 mr-2">
+            Continue with LinkedIn
+        </a>
+        <!-- <a href="{% provider_login_url 'google' %}" class="flex-1 flex items-center justify-center px-4 py-3 border border-gray-300 rounded-full text-text-primary font-sans font-semibold">
+            <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google" class="w-6 h-6 mr-2">
+            Continue with Google
+        </a> -->
+    </div>
+
+    <div class="flex items-center mb-6">
+        <div class="flex-grow border-t border-gray-300"></div>
+        <span class="flex-shrink mx-4 text-text-secondary font-serif">Or</span>
+        <div class="flex-grow border-t border-gray-300"></div>
+    </div>
+
+
+    {% if form.errors %}
+        <p class="text-red-500 text-sm mb-4">Your username and password didn't match. Please try again.</p>
+    {% endif %}
+
+    {% if next %}
+        {% if user.is_authenticated %}
+            <p class="text-text-secondary font-serif text-sm mb-4">
+                Your account doesn't have access to this page. To proceed,
+                please login with an account that has access.
+            </p>
+        {% else %}
+            <p class="text-text-secondary font-serif text-sm mb-4">Please login to see this page.</p>
+        {% endif %}
+    {% endif %}
+
+    <form method="post" action="{% url 'login' %}" class="space-y-6">
+        {% csrf_token %}
+
+        <div class="flex flex-col">
+            <label for="{{ form.username.id_for_label }}" class="text-text-primary font-sans font-semibold leading-[140%] text-[16px] mb-2">Email Address</label>
+            <input type="text" name="{{ form.username.name }}" id="{{ form.username.id_for_label }}" class="w-full h-[56px] rounded-[4px] flex flex-col items-start shrink-0 pl-4 py-1 text-text-secondary text-[18px] leading-[145%] font-serif border border-grey" required>
+            {% if form.username.errors %}<p class="text-red-500 text-xs mt-1">{{ form.username.errors|striptags }}</p>{% endif %}
+        </div>
+
+        <div class="flex flex-col">
+            <label for="{{ form.password.id_for_label }}" class="text-text-primary font-sans font-semibold leading-[140%] text-[16px] mb-2">Password</label>
+            <input type="password" name="{{ form.password.name }}" id="{{ form.password.id_for_label }}" class="w-full h-[56px] rounded-[4px] flex flex-col items-start shrink-0 pl-4 py-1 text-text-secondary text-[18px] leading-[145%] font-serif border border-grey" required>
+            {% if form.password.errors %}<p class="text-red-500 text-xs mt-1">{{ form.password.errors|striptags }}</p>{% endif %}
+        </div>
+
+        <div class="flex items-center justify-between">
+            <button type="submit" class="flex min-h-[50px] items-center justify-center px-7 py-3 gap-2 rounded-full whitespace-nowrap text-text-primary bg-brand-cyan">
+                <p class="text-text-primary font-sans text-[16px] leading-[140%] font-semibold">Log In</p>
+            </button>
+            <a href="{% url 'password_reset' %}" class="text-[#0C304D] font-sans text-[16px] leading-[140%] font-semibold hover:underline">Lost password?</a>
+        </div>
+
+        <input type="hidden" name="next" value="{{ next }}">
+    </form>
+
+    <div class="mt-8 text-center">
+        <p class="text-text-secondary font-serif text-[16px] leading-[145%]">Don't have an account? <a href="{% url 'registration:signup' %}" class="text-[#0C304D] font-sans font-semibold hover:underline">Sign up</a></p>
+    </div>
+</div>
+{% endblock content %}

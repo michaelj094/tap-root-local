@@ -1,0 +1,24 @@
+{% extends "onboarding.html" %}
+{% load static %}
+{% block content %}
+<div class="max-w-3xl mx-auto">
+    <img src="{% static 'marketing/nonprofit-onboarding.svg' %}" alt="A heart with a flower growing inside" class="mx-auto mb-5">
+    <h1 class="text-[2.813rem] leading-[113%] font-medium text-text-primary font-sans mb-4 max-w-2xl text-center mx-auto">Complete Your Nonprofit Account Setup</h1>
+    
+    <p class="text-lg text-text-secondary font-serif mb-6 text-center">
+        Help us understand more about your organization. Please note that your responses to these questions do not impact program eligibility and will only be shared externally in an anonymized aggregate for our nonprofit's reporting purposes.
+    </p>
+
+    <p class="text-sm text-text-secondary font-serif mb-6">
+        * indicates a required field
+    </p>
+
+    <form method="post" class="space-y-6">
+        {% include "organization/form.html" %}
+
+        <button type="submit" class="w-full px-6 py-3 font-semibold rounded-full bg-brand-cyan text-text-primary">
+            Next, set up your profile &gt;
+        </button>
+    </form>
+</div>
+{% endblock content %}

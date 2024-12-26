@@ -1,0 +1,377 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<section class="relative container px-6 pt-12 pb-14 bg-cover bg-no-repeat bg-center border bg-text-primary" style="background-image: url({{ homepage_image }})">
+    {% if homepage_logo %}
+    <div class="absolute bottom-10 right-10">   
+        <div class="max-w-[200px]">
+            <img src="{{ homepage_logo }}" alt="{{ name }}" class="object-contain">
+        </div>
+    </div>
+    {% endif %}
+  
+<div class="w-full max-w-[568px] bg-white rounded-lg p-9" role="main">
+    {% if partner_organization.homepage_title %}
+    <h1 class="mt-4 font-sans text-4xl md:text-5xl font-medium text-text-primary">
+      {{ partner_organization.homepage_title }}
+    </h1>
+    {% endif %}
+    {% if partner_organization.description %}
+    <div class="mt-4 font-serif text-xl text-text-secondary w-full max-w-[496px] space-y-4">
+        {{ partner_organization.description|safe|linebreaks }}
+    </div>
+    {% elif partner_organization.relationship %}
+    <p class="mt-4 font-serif text-xl text-text-secondary w-full max-w-[496px]"></p>
+        {{ partner_organization.relationship|safe }}
+    </p>
+    {% else %}
+    <p class="mt-4 font-serif text-xl text-text-secondary w-full max-w-[496px]">
+      Taproot Plus is {{ name }}'s easy-to-use, secure online platform for employees to harness their expertise to drive meaningful impact for nonprofits helping our communities.
+    </p>
+    {% endif %}
+
+    <div class="flex gap-2 mt-4">
+      {% if sso_enabled %}
+      <a href="{% url 'registration:saml_login' %}" role="button" class="text-center flex items-center px-6 py-3.5 font-semibold rounded-full bg-brand-cyan text-text-primary">
+        Log In
+      </a>
+      {% else %}
+      <a href="{% url 'login' %}" role="button" class="text-center flex items-center px-6 py-3.5 font-semibold rounded-full bg-brand-cyan text-text-primary">
+        Log In
+      </a>
+      {% endif %}
+      <a href="{% url 'registration:signup' %}" role="button" class="text-center flex items-center px-6 py-4 font-semibold bg-white border rounded-full text-text-primary">
+        Sign Up
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="md:grid grid-cols-12 mt-16 bg-light-grey pb-9 px-7 py-7" id="programs">
+  <div class="flex items-center self-start col-span-2 gap-2 mt-12 ml-2">
+    <svg role="presentation"  width="9" height="17" viewBox="0 0 9 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="4.5" cy="8.5" r="4.5" fill="#FFD15B" />
+    </svg>
+    <h2 class="text-sm uppercase text-text-secondary">How It Works</h2>
+  </div>
+
+  <div class="col-span-10">
+    <div class="w-full mt-5 grid grid-cols-1 md:grid-cols-3 gap-6">
+      <a role="button" href="{% url 'opportunity:index' %}"
+          class="col-span-1 flex flex-col items-center gap-6 p-6 bg-white border border-[#BEC4CF] rounded-[8px] h-[220px] w-full max-w-[388px] hover:border-brand-blue">
+          <svg width="54" height="53" viewBox="0 0 54 53" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <g clip-path="url(#clip0_4728_29632)">
+                  <path
+                      d="M26.9948 52.72C41.553 52.72 53.3548 40.9182 53.3548 26.36C53.3548 11.8018 41.553 0 26.9948 0C12.4365 0 0.634766 11.8018 0.634766 26.36C0.634766 40.9182 12.4365 52.72 26.9948 52.72Z"
+                      fill="#FFD15B" />
+                  <path
+                      d="M28.2941 12.1C20.5341 12.1 16.0041 17.38 15.9141 24.41V42.19L22.1741 35.79C23.8941 36.66 25.9441 37.14 28.2941 37.14C36.1341 37.14 40.6841 31.75 40.6841 24.62C40.6841 22.19 40.1541 19.97 39.1541 18.09C37.2141 14.44 33.4741 12.1 28.2941 12.1Z"
+                      stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M28.3652 20.19V28.9" stroke="#0C304D" stroke-width="1.5" stroke-linecap="round"
+                      stroke-linejoin="round" />
+                  <path d="M24.0156 24.54H32.7256" stroke="#0C304D" stroke-width="1.5" stroke-linecap="round"
+                      stroke-linejoin="round" />
+                  <path
+                      d="M28.3739 32.43C32.7204 32.43 36.2439 28.9065 36.2439 24.56C36.2439 20.2135 32.7204 16.69 28.3739 16.69C24.0274 16.69 20.5039 20.2135 20.5039 24.56C20.5039 28.9065 24.0274 32.43 28.3739 32.43Z"
+                      stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+              <defs>
+                  <clipPath id="clip0_4728_29632">
+                      <rect width="52.73" height="52.73" fill="white" transform="translate(0.634766)" />
+                  </clipPath>
+              </defs>
+          </svg>
+          <p
+              class="self-stretch text-center text-text-primary text-[1.25rem] font-sans font-semibold leading-[125%]">
+              Volunteer Your Skills</p>
+          <p class="text-text-secondary text-center">Make a difference alongside social causes you care about.</p>
+      </a>
+      <a role="button" href="{% url 'registration:signup_with_role' role='nonprofit' %}"
+          class="col-span-1 flex flex-col items-center gap-6 p-6 bg-white border border-[#BEC4CF] rounded-[8px] h-[220px] w-full max-w-[388px] hover:border-brand-blue">
+          <svg width="53" height="53" viewBox="0 0 53 53" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <g clip-path="url(#clip0_4728_29640)">
+                  <path
+                      d="M26.4948 52.72C41.053 52.72 52.8548 40.9182 52.8548 26.36C52.8548 11.8018 41.053 0 26.4948 0C11.9365 0 0.134766 11.8018 0.134766 26.36C0.134766 40.9182 11.9365 52.72 26.4948 52.72Z"
+                      fill="#FFD15B" />
+                  <path
+                      d="M34.2461 19.8H42.1061C43.5761 19.8 44.7761 21 44.7761 22.47V31.85C44.7761 33.32 43.5761 34.52 42.1061 34.52H41.4161C40.9061 34.52 40.4861 34.94 40.4861 35.45V39.39L37.2161 34.91C37.2161 34.91 37.1961 34.87 37.1861 34.86C37.1861 34.86 37.1761 34.85 37.1661 34.84C37.1661 34.84 37.1661 34.84 37.1561 34.83C37.1461 34.81 37.1261 34.8 37.1061 34.78L37.0861 34.76C37.0861 34.76 37.0761 34.75 37.0661 34.74C37.0661 34.74 37.0561 34.74 37.0461 34.73C37.0361 34.73 37.0261 34.71 37.0161 34.7C37.0161 34.7 36.9961 34.68 36.9761 34.67C36.9761 34.67 36.9761 34.66 36.9661 34.65C36.9561 34.64 36.9661 34.65 36.9461 34.65C36.9261 34.65 36.9261 34.65 36.9161 34.64C36.9161 34.64 36.9161 34.64 36.9061 34.64C36.9061 34.64 36.8061 34.59 36.7561 34.58C36.7561 34.58 36.7561 34.58 36.7461 34.58C36.7461 34.58 36.7261 34.58 36.7161 34.58C36.7061 34.58 36.6961 34.58 36.6861 34.58C36.6861 34.58 36.6761 34.58 36.6661 34.58C36.6461 34.58 36.6261 34.58 36.6061 34.58H27.9161C26.4461 34.58 25.2461 33.38 25.2461 31.91V31.24"
+                      stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                  <path
+                      d="M30.8739 13.69C32.2139 13.69 33.3039 14.78 33.3039 16.12V27.35C33.3039 28.69 32.2139 29.78 30.8739 29.78H19.5139C19.5139 29.78 19.4839 29.78 19.4739 29.78C19.4639 29.78 19.4439 29.78 19.4339 29.78C19.4239 29.78 19.4039 29.78 19.3939 29.78C19.3839 29.78 19.3639 29.78 19.3539 29.78H19.3239C19.3239 29.78 19.2939 29.8 19.2839 29.8C19.2839 29.8 19.2639 29.8 19.2539 29.8C19.2539 29.8 19.2239 29.82 19.2139 29.82C19.2039 29.82 19.1939 29.84 19.1839 29.84C19.1739 29.84 19.1539 29.85 19.1439 29.86C19.1339 29.86 19.1239 29.88 19.1139 29.89C19.1039 29.89 19.0939 29.9 19.0839 29.91C19.0739 29.91 19.0539 29.93 19.0539 29.93L19.0139 29.96C19.0139 29.96 18.9939 29.97 18.9839 29.98C18.9839 29.98 18.9739 30 18.9639 30.01L18.9339 30.04C18.9339 30.04 18.9139 30.06 18.9039 30.07C18.9039 30.07 18.9039 30.07 18.8939 30.08L15.9139 34.18V30.59C15.9139 30.12 15.5339 29.75 15.0739 29.75H14.2239C12.8839 29.75 11.7939 28.66 11.7939 27.32V16.08C11.7939 14.74 12.8839 13.65 14.2239 13.65H30.9139M30.8739 12.19H14.1839C12.0839 12.19 10.3739 13.84 10.2639 15.91C10.2639 15.98 10.2539 16.04 10.2539 16.11V27.35C10.2539 29.51 12.0139 31.28 14.1839 31.28H14.3739V34.21C14.3739 34.86 14.7939 35.43 15.4039 35.64C15.5539 35.69 15.7139 35.71 15.8639 35.71C16.3339 35.71 16.7839 35.49 17.0739 35.09L19.8639 31.27H30.8639C33.0239 31.27 34.7939 29.51 34.7939 27.34V16.11C34.7939 13.95 33.0339 12.18 30.8639 12.18L30.8739 12.19Z"
+                      fill="#0C304D" />
+                  <path
+                      d="M22.095 24.04V23.21C22.095 22.96 22.115 22.76 22.145 22.6C22.185 22.44 22.235 22.29 22.305 22.16C22.375 22.03 22.475 21.9 22.595 21.78C22.715 21.66 22.865 21.51 23.055 21.34C23.205 21.2 23.345 21.06 23.495 20.92C23.645 20.78 23.775 20.63 23.895 20.48C24.015 20.33 24.115 20.17 24.185 20C24.265 19.83 24.305 19.64 24.305 19.43C24.305 19.22 24.265 19.03 24.185 18.85C24.105 18.67 24.005 18.52 23.875 18.39C23.745 18.26 23.595 18.16 23.415 18.09C23.235 18.02 23.045 17.98 22.845 17.98C22.395 17.98 22.035 18.12 21.765 18.4C21.495 18.68 21.325 19.05 21.265 19.5L19.875 19.36C19.995 18.57 20.325 17.95 20.865 17.5C21.405 17.05 22.075 16.83 22.875 16.83C23.255 16.83 23.615 16.89 23.945 17C24.275 17.11 24.565 17.28 24.815 17.49C25.065 17.7 25.255 17.97 25.395 18.28C25.535 18.59 25.605 18.95 25.605 19.35C25.605 19.7 25.555 20 25.455 20.26C25.355 20.52 25.215 20.76 25.035 20.99L24.215 21.84L24.075 21.96C23.925 22.1 23.815 22.21 23.725 22.31C23.635 22.41 23.575 22.51 23.525 22.61C23.475 22.71 23.445 22.83 23.425 22.96C23.405 23.09 23.395 23.25 23.395 23.44V24.04H22.085H22.095ZM21.835 25.93C21.835 25.68 21.925 25.47 22.105 25.3C22.285 25.12 22.495 25.03 22.735 25.03C22.975 25.03 23.195 25.12 23.365 25.3C23.545 25.48 23.635 25.69 23.635 25.93C23.635 26.17 23.545 26.39 23.365 26.56C23.185 26.74 22.975 26.83 22.735 26.83C22.495 26.83 22.275 26.74 22.105 26.56C21.925 26.38 21.835 26.17 21.835 25.93Z"
+                      fill="#0C304D" />
+              </g>
+              <defs>
+                  <clipPath id="clip0_4728_29640">
+                      <rect width="52.73" height="52.73" fill="white" transform="translate(0.134766)" />
+                  </clipPath>
+              </defs>
+          </svg>
+          <p
+              class="self-stretch text-center text-text-primary text-[1.25rem] font-sans font-semibold leading-[125%]">
+              Support for Your Nonprofit</p>
+          <p class="text-text-secondary text-center">Strengthen your organization's important work with skilled volunteer partnerships.</p>
+      </a>
+      {% if logo %}
+      <div class="col-span-1 flex flex-col justify-center items-center gap-6 p-6 bg-white border border-[#BEC4CF] rounded-[8px] h-[220px] w-full max-w-[388px] hover:border-brand-blue">
+        <div class="w-full h-full flex items-center justify-center">
+            <img src="{{ logo }}" alt="{{ name }}" class="max-h-[188px] max-w-full object-contain">
+        </div>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+</section>
+
+<section class="md:grid grid-cols-12 pb-16 mt-10 px-7 py-7" id="volunteer">
+  <div class="flex items-center self-start col-span-2 gap-2 mt-12 ml-2">
+    <svg role="presentation"  width="9" height="17" viewBox="0 0 9 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="4.5" cy="8.5" r="4.5" fill="#FFD15B" />
+    </svg>
+    <h2 class="self-start text-text-secondary text-sm w-full max-w-[140px] uppercase">Volunteer Opportunities</h2>
+  </div>
+
+  <div class="col-span-10">
+    <div class="gap-4 md:px-12 rounded-lg">
+      <section>
+        <div class="flex justify-between mt-12">
+            <h2 class="text-3xl font-semibold text-text-primary">Donate Your Expertise for Social Change</h2>
+            <a href="{% url 'opportunity:index' %}" class="flex items-center gap-1 text-lg font-medium text-text-primary"
+                role="button">See All
+                <svg role="presentation" width="16" height="16" viewBox="0 0 16 16" fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M12.0475 8.00004L11.6225 8.42504L6.82505 13.225L6.40005 13.65L5.55255 12.8L5.97755 12.375L10.3525 8.00004L5.97505 3.62504L5.55005 3.20004L6.40005 2.35254L6.82505 2.77754L11.625 7.57504L12.05 8.00004H12.0475Z"
+                        fill="#0C304D" />
+                </svg>
+            </a>
+        </div>
+        <div class="mt-6">
+          <p class="font-serif text-xl text-text-secondary w-full max-w-[596px]">Browse featured volunteer opportunities for {{ name }} to support organizations fighting for human rights, ending food insecurity, expanding education access, and more. New opportunities are added daily! Check in regularly for more ways to give back.</p>
+            
+        </div>
+        <div class="grid grid-cols-1 gap-6 mt-5 md:grid-cols-3 auto-rows-fr">
+            {% for result in results %}
+                {% include "partials/opportunity_item.html" %}
+            {% endfor %}
+        </div>
+    </section>
+    </div>
+  </div>
+</section>
+
+
+<section class="md:grid grid-cols-12 pb-16 mt-10 px-7 py-7" id="volunteer">
+  <div class="flex items-center self-start col-span-2 gap-2 mt-12 ml-2">
+    <svg role="presentation"  width="9" height="17" viewBox="0 0 9 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="4.5" cy="8.5" r="4.5" fill="#FFD15B" />
+    </svg>
+    <h2 class="self-start text-text-secondary text-sm w-full max-w-[140px] uppercase">User Support</h2>
+  </div>
+
+  <div class="col-span-10">
+    <div class="gap-4 md:px-12 rounded-lg">
+      <section>
+        <div class="flex justify-between mt-12">
+            <h2 class="text-3xl font-semibold text-text-primary max-w-[696px]">Taproot Plus is powered by technology, but personal relationships with our community members are what fuel our work.</h2>
+        </div>
+        <div class="mt-6">
+          <p class="font-serif text-xl text-text-secondary w-full max-w-[596px]">
+            Our team is standing by, ready to answer questions, share advice, and forge connections. Taproot Plus users have full (free!) access to world-class customer service, pro bono trainings, and resources developed during our 20+ years of facilitating skills-based volunteer partnerships.</p>
+        </div>
+        <div class="">
+          <div class="w-full mt-5 grid grid-cols-3 gap-6">
+            <a role="button" href="mailto:help@taprootplus.org"
+                class="col-span-1 flex flex-col items-center gap-6 p-6 bg-white border border-[#BEC4CF] rounded-[8px] h-[150px] w-full max-w-[388px] hover:border-brand-blue">
+                <svg width="54" height="53" viewBox="0 0 54 53" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g clip-path="url(#clip0_4728_29632)">
+                        <path
+                            d="M26.9948 52.72C41.553 52.72 53.3548 40.9182 53.3548 26.36C53.3548 11.8018 41.553 0 26.9948 0C12.4365 0 0.634766 11.8018 0.634766 26.36C0.634766 40.9182 12.4365 52.72 26.9948 52.72Z"
+                            fill="#FFD15B" />
+                        <path
+                            d="M28.2941 12.1C20.5341 12.1 16.0041 17.38 15.9141 24.41V42.19L22.1741 35.79C23.8941 36.66 25.9441 37.14 28.2941 37.14C36.1341 37.14 40.6841 31.75 40.6841 24.62C40.6841 22.19 40.1541 19.97 39.1541 18.09C37.2141 14.44 33.4741 12.1 28.2941 12.1Z"
+                            stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M28.3652 20.19V28.9" stroke="#0C304D" stroke-width="1.5" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path d="M24.0156 24.54H32.7256" stroke="#0C304D" stroke-width="1.5" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path
+                            d="M28.3739 32.43C32.7204 32.43 36.2439 28.9065 36.2439 24.56C36.2439 20.2135 32.7204 16.69 28.3739 16.69C24.0274 16.69 20.5039 20.2135 20.5039 24.56C20.5039 28.9065 24.0274 32.43 28.3739 32.43Z"
+                            stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                    </g>
+                    <defs>
+                        <clipPath id="clip0_4728_29632">
+                            <rect width="52.73" height="52.73" fill="white" transform="translate(0.634766)" />
+                        </clipPath>
+                    </defs>
+                </svg>
+                <p
+                    class="self-stretch text-center text-text-primary text-[1.25rem] font-sans font-semibold leading-[125%]">
+                    Taproot Plus Help Desk</p>
+            </a>
+            <a role="button" href="{% url 'marketing:faq' %}" target="_blank"
+                class="col-span-1 flex flex-col items-center gap-6 p-6 bg-white border border-[#BEC4CF] rounded-[8px] h-[150px] w-full max-w-[388px] hover:border-brand-blue">
+                <svg width="53" height="53" viewBox="0 0 53 53" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g clip-path="url(#clip0_4728_29640)">
+                        <path
+                            d="M26.4948 52.72C41.053 52.72 52.8548 40.9182 52.8548 26.36C52.8548 11.8018 41.053 0 26.4948 0C11.9365 0 0.134766 11.8018 0.134766 26.36C0.134766 40.9182 11.9365 52.72 26.4948 52.72Z"
+                            fill="#FFD15B" />
+                        <path
+                            d="M34.2461 19.8H42.1061C43.5761 19.8 44.7761 21 44.7761 22.47V31.85C44.7761 33.32 43.5761 34.52 42.1061 34.52H41.4161C40.9061 34.52 40.4861 34.94 40.4861 35.45V39.39L37.2161 34.91C37.2161 34.91 37.1961 34.87 37.1861 34.86C37.1861 34.86 37.1761 34.85 37.1661 34.84C37.1661 34.84 37.1661 34.84 37.1561 34.83C37.1461 34.81 37.1261 34.8 37.1061 34.78L37.0861 34.76C37.0861 34.76 37.0761 34.75 37.0661 34.74C37.0661 34.74 37.0561 34.74 37.0461 34.73C37.0361 34.73 37.0261 34.71 37.0161 34.7C37.0161 34.7 36.9961 34.68 36.9761 34.67C36.9761 34.67 36.9761 34.66 36.9661 34.65C36.9561 34.64 36.9661 34.65 36.9461 34.65C36.9261 34.65 36.9261 34.65 36.9161 34.64C36.9161 34.64 36.9161 34.64 36.9061 34.64C36.9061 34.64 36.8061 34.59 36.7561 34.58C36.7561 34.58 36.7561 34.58 36.7461 34.58C36.7461 34.58 36.7261 34.58 36.7161 34.58C36.7061 34.58 36.6961 34.58 36.6861 34.58C36.6861 34.58 36.6761 34.58 36.6661 34.58C36.6461 34.58 36.6261 34.58 36.6061 34.58H27.9161C26.4461 34.58 25.2461 33.38 25.2461 31.91V31.24"
+                            stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                        <path
+                            d="M30.8739 13.69C32.2139 13.69 33.3039 14.78 33.3039 16.12V27.35C33.3039 28.69 32.2139 29.78 30.8739 29.78H19.5139C19.5139 29.78 19.4839 29.78 19.4739 29.78C19.4639 29.78 19.4439 29.78 19.4339 29.78C19.4239 29.78 19.4039 29.78 19.3939 29.78C19.3839 29.78 19.3639 29.78 19.3539 29.78H19.3239C19.3239 29.78 19.2939 29.8 19.2839 29.8C19.2839 29.8 19.2639 29.8 19.2539 29.8C19.2539 29.8 19.2239 29.82 19.2139 29.82C19.2039 29.82 19.1939 29.84 19.1839 29.84C19.1739 29.84 19.1539 29.85 19.1439 29.86C19.1339 29.86 19.1239 29.88 19.1139 29.89C19.1039 29.89 19.0939 29.9 19.0839 29.91C19.0739 29.91 19.0539 29.93 19.0539 29.93L19.0139 29.96C19.0139 29.96 18.9939 29.97 18.9839 29.98C18.9839 29.98 18.9739 30 18.9639 30.01L18.9339 30.04C18.9339 30.04 18.9139 30.06 18.9039 30.07C18.9039 30.07 18.9039 30.07 18.8939 30.08L15.9139 34.18V30.59C15.9139 30.12 15.5339 29.75 15.0739 29.75H14.2239C12.8839 29.75 11.7939 28.66 11.7939 27.32V16.08C11.7939 14.74 12.8839 13.65 14.2239 13.65H30.9139M30.8739 12.19H14.1839C12.0839 12.19 10.3739 13.84 10.2639 15.91C10.2639 15.98 10.2539 16.04 10.2539 16.11V27.35C10.2539 29.51 12.0139 31.28 14.1839 31.28H14.3739V34.21C14.3739 34.86 14.7939 35.43 15.4039 35.64C15.5539 35.69 15.7139 35.71 15.8639 35.71C16.3339 35.71 16.7839 35.49 17.0739 35.09L19.8639 31.27H30.8639C33.0239 31.27 34.7939 29.51 34.7939 27.34V16.11C34.7939 13.95 33.0339 12.18 30.8639 12.18L30.8739 12.19Z"
+                            fill="#0C304D" />
+                        <path
+                            d="M22.095 24.04V23.21C22.095 22.96 22.115 22.76 22.145 22.6C22.185 22.44 22.235 22.29 22.305 22.16C22.375 22.03 22.475 21.9 22.595 21.78C22.715 21.66 22.865 21.51 23.055 21.34C23.205 21.2 23.345 21.06 23.495 20.92C23.645 20.78 23.775 20.63 23.895 20.48C24.015 20.33 24.115 20.17 24.185 20C24.265 19.83 24.305 19.64 24.305 19.43C24.305 19.22 24.265 19.03 24.185 18.85C24.105 18.67 24.005 18.52 23.875 18.39C23.745 18.26 23.595 18.16 23.415 18.09C23.235 18.02 23.045 17.98 22.845 17.98C22.395 17.98 22.035 18.12 21.765 18.4C21.495 18.68 21.325 19.05 21.265 19.5L19.875 19.36C19.995 18.57 20.325 17.95 20.865 17.5C21.405 17.05 22.075 16.83 22.875 16.83C23.255 16.83 23.615 16.89 23.945 17C24.275 17.11 24.565 17.28 24.815 17.49C25.065 17.7 25.255 17.97 25.395 18.28C25.535 18.59 25.605 18.95 25.605 19.35C25.605 19.7 25.555 20 25.455 20.26C25.355 20.52 25.215 20.76 25.035 20.99L24.215 21.84L24.075 21.96C23.925 22.1 23.815 22.21 23.725 22.31C23.635 22.41 23.575 22.51 23.525 22.61C23.475 22.71 23.445 22.83 23.425 22.96C23.405 23.09 23.395 23.25 23.395 23.44V24.04H22.085H22.095ZM21.835 25.93C21.835 25.68 21.925 25.47 22.105 25.3C22.285 25.12 22.495 25.03 22.735 25.03C22.975 25.03 23.195 25.12 23.365 25.3C23.545 25.48 23.635 25.69 23.635 25.93C23.635 26.17 23.545 26.39 23.365 26.56C23.185 26.74 22.975 26.83 22.735 26.83C22.495 26.83 22.275 26.74 22.105 26.56C21.925 26.38 21.835 26.17 21.835 25.93Z"
+                            fill="#0C304D" />
+                    </g>
+                    <defs>
+                        <clipPath id="clip0_4728_29640">
+                            <rect width="52.73" height="52.73" fill="white" transform="translate(0.134766)" />
+                        </clipPath>
+                    </defs>
+                </svg>
+                <p
+                    class="self-stretch text-center text-text-primary text-[1.25rem] font-sans font-semibold leading-[125%]">
+                    FAQs</p>
+            </a>
+            <a role="button" href="{% url 'event:index' %}" target="_blank" 
+                class="col-span-1 flex flex-col items-center gap-6 p-6 bg-white border border-[#BEC4CF] rounded-[8px] h-[150px] w-full max-w-[388px] hover:border-brand-blue">
+                <svg width="53" height="53" viewBox="0 0 53 53" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g clip-path="url(#clip0_4728_29640)">
+                        <path
+                            d="M26.4948 52.72C41.053 52.72 52.8548 40.9182 52.8548 26.36C52.8548 11.8018 41.053 0 26.4948 0C11.9365 0 0.134766 11.8018 0.134766 26.36C0.134766 40.9182 11.9365 52.72 26.4948 52.72Z"
+                            fill="#FFD15B" />
+                        <path
+                            d="M34.2461 19.8H42.1061C43.5761 19.8 44.7761 21 44.7761 22.47V31.85C44.7761 33.32 43.5761 34.52 42.1061 34.52H41.4161C40.9061 34.52 40.4861 34.94 40.4861 35.45V39.39L37.2161 34.91C37.2161 34.91 37.1961 34.87 37.1861 34.86C37.1861 34.86 37.1761 34.85 37.1661 34.84C37.1661 34.84 37.1661 34.84 37.1561 34.83C37.1461 34.81 37.1261 34.8 37.1061 34.78L37.0861 34.76C37.0861 34.76 37.0761 34.75 37.0661 34.74C37.0661 34.74 37.0561 34.74 37.0461 34.73C37.0361 34.73 37.0261 34.71 37.0161 34.7C37.0161 34.7 36.9961 34.68 36.9761 34.67C36.9761 34.67 36.9761 34.66 36.9661 34.65C36.9561 34.64 36.9661 34.65 36.9461 34.65C36.9261 34.65 36.9261 34.65 36.9161 34.64C36.9161 34.64 36.9161 34.64 36.9061 34.64C36.9061 34.64 36.8061 34.59 36.7561 34.58C36.7561 34.58 36.7561 34.58 36.7461 34.58C36.7461 34.58 36.7261 34.58 36.7161 34.58C36.7061 34.58 36.6961 34.58 36.6861 34.58C36.6861 34.58 36.6761 34.58 36.6661 34.58C36.6461 34.58 36.6261 34.58 36.6061 34.58H27.9161C26.4461 34.58 25.2461 33.38 25.2461 31.91V31.24"
+                            stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                        <path
+                            d="M30.8739 13.69C32.2139 13.69 33.3039 14.78 33.3039 16.12V27.35C33.3039 28.69 32.2139 29.78 30.8739 29.78H19.5139C19.5139 29.78 19.4839 29.78 19.4739 29.78C19.4639 29.78 19.4439 29.78 19.4339 29.78C19.4239 29.78 19.4039 29.78 19.3939 29.78C19.3839 29.78 19.3639 29.78 19.3539 29.78H19.3239C19.3239 29.78 19.2939 29.8 19.2839 29.8C19.2839 29.8 19.2639 29.8 19.2539 29.8C19.2539 29.8 19.2239 29.82 19.2139 29.82C19.2039 29.82 19.1939 29.84 19.1839 29.84C19.1739 29.84 19.1539 29.85 19.1439 29.86C19.1339 29.86 19.1239 29.88 19.1139 29.89C19.1039 29.89 19.0939 29.9 19.0839 29.91C19.0739 29.91 19.0539 29.93 19.0539 29.93L19.0139 29.96C19.0139 29.96 18.9939 29.97 18.9839 29.98C18.9839 29.98 18.9739 30 18.9639 30.01L18.9339 30.04C18.9339 30.04 18.9139 30.06 18.9039 30.07C18.9039 30.07 18.9039 30.07 18.8939 30.08L15.9139 34.18V30.59C15.9139 30.12 15.5339 29.75 15.0739 29.75H14.2239C12.8839 29.75 11.7939 28.66 11.7939 27.32V16.08C11.7939 14.74 12.8839 13.65 14.2239 13.65H30.9139M30.8739 12.19H14.1839C12.0839 12.19 10.3739 13.84 10.2639 15.91C10.2639 15.98 10.2539 16.04 10.2539 16.11V27.35C10.2539 29.51 12.0139 31.28 14.1839 31.28H14.3739V34.21C14.3739 34.86 14.7939 35.43 15.4039 35.64C15.5539 35.69 15.7139 35.71 15.8639 35.71C16.3339 35.71 16.7839 35.49 17.0739 35.09L19.8639 31.27H30.8639C33.0239 31.27 34.7939 29.51 34.7939 27.34V16.11C34.7939 13.95 33.0339 12.18 30.8639 12.18L30.8739 12.19Z"
+                            fill="#0C304D" />
+                        <path
+                            d="M22.095 24.04V23.21C22.095 22.96 22.115 22.76 22.145 22.6C22.185 22.44 22.235 22.29 22.305 22.16C22.375 22.03 22.475 21.9 22.595 21.78C22.715 21.66 22.865 21.51 23.055 21.34C23.205 21.2 23.345 21.06 23.495 20.92C23.645 20.78 23.775 20.63 23.895 20.48C24.015 20.33 24.115 20.17 24.185 20C24.265 19.83 24.305 19.64 24.305 19.43C24.305 19.22 24.265 19.03 24.185 18.85C24.105 18.67 24.005 18.52 23.875 18.39C23.745 18.26 23.595 18.16 23.415 18.09C23.235 18.02 23.045 17.98 22.845 17.98C22.395 17.98 22.035 18.12 21.765 18.4C21.495 18.68 21.325 19.05 21.265 19.5L19.875 19.36C19.995 18.57 20.325 17.95 20.865 17.5C21.405 17.05 22.075 16.83 22.875 16.83C23.255 16.83 23.615 16.89 23.945 17C24.275 17.11 24.565 17.28 24.815 17.49C25.065 17.7 25.255 17.97 25.395 18.28C25.535 18.59 25.605 18.95 25.605 19.35C25.605 19.7 25.555 20 25.455 20.26C25.355 20.52 25.215 20.76 25.035 20.99L24.215 21.84L24.075 21.96C23.925 22.1 23.815 22.21 23.725 22.31C23.635 22.41 23.575 22.51 23.525 22.61C23.475 22.71 23.445 22.83 23.425 22.96C23.405 23.09 23.395 23.25 23.395 23.44V24.04H22.085H22.095ZM21.835 25.93C21.835 25.68 21.925 25.47 22.105 25.3C22.285 25.12 22.495 25.03 22.735 25.03C22.975 25.03 23.195 25.12 23.365 25.3C23.545 25.48 23.635 25.69 23.635 25.93C23.635 26.17 23.545 26.39 23.365 26.56C23.185 26.74 22.975 26.83 22.735 26.83C22.495 26.83 22.275 26.74 22.105 26.56C21.925 26.38 21.835 26.17 21.835 25.93Z"
+                            fill="#0C304D" />
+                    </g>
+                    <defs>
+                        <clipPath id="clip0_4728_29640">
+                            <rect width="52.73" height="52.73" fill="white" transform="translate(0.134766)" />
+                        </clipPath>
+                    </defs>
+                </svg>
+
+                <p
+                    class="self-stretch text-center text-text-primary text-[1.25rem] font-sans font-semibold leading-[125%]">
+                    Events & Trainings</p>
+            </a>
+            <a role="button" href="https://calendly.com/tplusgroll/pro-bono-project-planning-workshop?month=2024-10" target="_blank" rel="noopener"
+                class="col-span-1 flex flex-col items-center gap-6 p-6 bg-white border border-[#BEC4CF] rounded-[8px] h-[150px] w-full max-w-[388px] hover:border-brand-blue">
+                <svg width="54" height="53" viewBox="0 0 54 53" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g clip-path="url(#clip0_4728_29654)">
+                        <path
+                            d="M26.9948 52.72C41.553 52.72 53.3548 40.9182 53.3548 26.36C53.3548 11.8018 41.553 0 26.9948 0C12.4365 0 0.634766 11.8018 0.634766 26.36C0.634766 40.9182 12.4365 52.72 26.9948 52.72Z"
+                            fill="#FFD15B" />
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M42.2846 21.06C42.2846 29.63 33.4646 34.36 28.6046 37.82C27.5846 38.46 26.4346 38.46 25.4046 37.82C20.5446 34.37 11.7246 29.63 11.7246 21.06C11.7246 12.49 22.5946 9.67999 27.0746 16.46C31.4246 9.67999 42.2946 12.75 42.2946 21.06H42.2846Z"
+                            stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M27.4844 43.98V25.14" stroke="#0C304D" stroke-width="1.5" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path
+                            d="M25.5145 27.08C26.8445 28.41 27.4045 30.23 27.1745 31.95C25.4445 32.18 23.6345 31.63 22.2945 30.3C20.9545 28.97 20.4045 27.15 20.6445 25.42C22.3745 25.19 24.1845 25.75 25.5145 27.08Z"
+                            stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                        <path
+                            d="M29.1751 21.09C27.8451 22.42 27.2851 24.24 27.5151 25.96C29.2451 26.19 31.0551 25.64 32.3951 24.31C33.7351 22.98 34.2851 21.16 34.0451 19.43C32.3151 19.2 30.5051 19.76 29.1751 21.09Z"
+                            stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                    </g>
+                    <defs>
+                        <clipPath id="clip0_4728_29654">
+                            <rect width="52.73" height="52.73" fill="white" transform="translate(0.634766)" />
+                        </clipPath>
+                    </defs>
+                </svg>
+
+                <p
+                    class="self-stretch text-center text-text-primary text-[1.25rem] font-sans font-semibold leading-[125%]">
+                    Nonprofit Office Hours</p>
+            </a>
+            <a role="button" href="https://calendly.com/grace-taprootfoundation/taproot-office-hour-get-started-as-a-taproot-v-clone" target="_blank"
+                class="col-span-1 flex flex-col items-center gap-6 p-6 bg-white border border-[#BEC4CF] rounded-[8px] h-[150px] w-full max-w-[388px] hover:border-brand-blue">
+                <svg width="54" height="53" viewBox="0 0 54 53" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g clip-path="url(#clip0_4728_29654)">
+                        <path
+                            d="M26.9948 52.72C41.553 52.72 53.3548 40.9182 53.3548 26.36C53.3548 11.8018 41.553 0 26.9948 0C12.4365 0 0.634766 11.8018 0.634766 26.36C0.634766 40.9182 12.4365 52.72 26.9948 52.72Z"
+                            fill="#FFD15B" />
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M42.2846 21.06C42.2846 29.63 33.4646 34.36 28.6046 37.82C27.5846 38.46 26.4346 38.46 25.4046 37.82C20.5446 34.37 11.7246 29.63 11.7246 21.06C11.7246 12.49 22.5946 9.67999 27.0746 16.46C31.4246 9.67999 42.2946 12.75 42.2946 21.06H42.2846Z"
+                            stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M27.4844 43.98V25.14" stroke="#0C304D" stroke-width="1.5" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path
+                            d="M25.5145 27.08C26.8445 28.41 27.4045 30.23 27.1745 31.95C25.4445 32.18 23.6345 31.63 22.2945 30.3C20.9545 28.97 20.4045 27.15 20.6445 25.42C22.3745 25.19 24.1845 25.75 25.5145 27.08Z"
+                            stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                        <path
+                            d="M29.1751 21.09C27.8451 22.42 27.2851 24.24 27.5151 25.96C29.2451 26.19 31.0551 25.64 32.3951 24.31C33.7351 22.98 34.2851 21.16 34.0451 19.43C32.3151 19.2 30.5051 19.76 29.1751 21.09Z"
+                            stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                    </g>
+                    <defs>
+                        <clipPath id="clip0_4728_29654">
+                            <rect width="52.73" height="52.73" fill="white" transform="translate(0.634766)" />
+                        </clipPath>
+                    </defs>
+                </svg>
+                <p
+                    class="self-stretch text-center text-text-primary text-[1.25rem] font-sans font-semibold leading-[125%]">
+                    Volunteer Office Hours</p>
+            </a>
+            <a role="button" href="mailto:nonprofitsuccess@taprootfoundation.org" 
+                class="col-span-1 flex flex-col items-center gap-6 p-6 bg-white border border-[#BEC4CF] rounded-[8px] h-[150px] w-full max-w-[388px] hover:border-brand-blue">
+                <svg width="54" height="53" viewBox="0 0 54 53" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g clip-path="url(#clip0_4728_29662)">
+                        <path
+                            d="M26.9948 52.72C41.553 52.72 53.3548 40.9182 53.3548 26.36C53.3548 11.8018 41.553 0 26.9948 0C12.4365 0 0.634766 11.8018 0.634766 26.36C0.634766 40.9182 12.4365 52.72 26.9948 52.72Z"
+                            fill="#FFD15B" />
+                        <path
+                            d="M9.36523 38.28V14.1H23.4552C25.3652 14.1 26.9252 15.63 26.9752 17.53C27.0152 15.63 28.5752 14.1 30.4852 14.1H44.5852V38.28"
+                            stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                        <path
+                            d="M9.36523 38.2H23.4552C25.3652 38.2 26.9252 39.73 26.9752 41.63C27.0152 39.73 28.5752 38.2 30.4852 38.2H44.5852"
+                            stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M26.9355 17.03V40.55" stroke="#0C304D" stroke-width="1.5" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path d="M31.0957 18.74H40.8457" stroke="#0C304D" stroke-width="1.5" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path d="M31.0957 23.01H37.6357" stroke="#0C304D" stroke-width="1.5" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path d="M31.0957 28.28H40.8457" stroke="#0C304D" stroke-width="1.5" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path d="M31.0957 32.55H37.6357" stroke="#0C304D" stroke-width="1.5" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path d="M12.9648 28.28H22.7248" stroke="#0C304D" stroke-width="1.5" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path d="M12.9648 32.55H19.5048" stroke="#0C304D" stroke-width="1.5" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path d="M23.0347 17.69H12.8047V24.09H23.0347V17.69Z" stroke="#0C304D" stroke-width="1.5"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </g>
+                    <defs>
+                        <clipPath id="clip0_4728_29662">
+                            <rect width="52.73" height="52.73" fill="white" transform="translate(0.634766)" />
+                        </clipPath>
+                    </defs>
+                </svg>
+
+                <p
+                    class="self-stretch text-center text-text-primary text-[1.25rem] font-sans font-semibold leading-[125%]">
+                    Nonprofit Success Coach</p>
+            </a>
+        </div>
+        </div>
+    </section>
+    </div>
+  </div>
+</section>
+
+{% endblock content %}

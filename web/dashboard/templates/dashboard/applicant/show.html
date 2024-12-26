@@ -1,0 +1,228 @@
+{% extends "dashboard.html" %}
+
+{% block content %}
+<div class="flex justify-between items-center px-2">
+    <div>
+        <div class="text-2xl font-medium">Applicant Details</div>
+        <div class="mt-2 bg-brand-yellow text-text-primary inline-block px-4 py-2 rounded-full text-sm font-medium">
+            {{ inquiry.state|title }}
+        </div>
+    </div>
+    <div class="flex items-center space-x-2">
+        {% if inquiry.state == "applied" or inquiry.state == "matched" or inquiry.state == "confirmed" %}
+            {% if type == "session" %}
+            <button hx-post="{% url 'dashboard:decline_applicant' inquiry.id type %}" class="inline-block px-6 py-3.5 font-semibold rounded-full bg-brand-cyan text-text-primary text-center">
+                Decline Volunteer
+            </button>
+            {% else %}
+            <button hx-post="{% url 'dashboard:decline_applicant' inquiry.id type %}" class="inline-block px-6 py-3.5 font-semibold rounded-full bg-brand-cyan text-text-primary text-center">
+                Decline Volunteer
+            </button>
+            {% endif %}
+        {% endif %}
+    </div>
+</div>
+
+<div class="grid grid-cols-12 gap-6 mt-8">
+    <div class="col-span-8 space-y-8">
+        {% if inquiry.state == 'applied' %}
+        <div class="bg-white rounded-xl border border-neutral-200 shadow-sm p-8">
+            <div class="text-xl font-medium">Availability</div>
+
+            <div class="mt-8 space-y-8">
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <button type="submit" class="mt-8 inline-block px-6 py-3.5 font-semibold rounded-full bg-brand-cyan text-text-primary text-center">
+                        Schedule and Accept Volunteer
+                    </button>
+                </form>
+            </div>
+        </div>
+        {% endif %}
+
+        {% if inquiry.state == 'npo_rescheduled' %}
+        <div class="bg-white rounded-xl border border-neutral-200 shadow-sm p-8">
+            <div class="text-xl font-medium">Rescheduling</div>
+            <p class="mt-4">You have requested to reschedul the call time.</p>
+        </div>
+        {% endif %}
+
+        {% if inquiry.state == 'confirmed' or inquiry.state == 'matched' %}
+        <div class="bg-white rounded-xl border border-neutral-200 shadow-sm p-8">
+            <div class="text-xl font-medium">Meeting Details</div>
+
+            <p>Congrats, you are scheduled to meet on {{ inquiry.scheduled_for }}</p>
+
+            {% if has_open %}
+                <p class="mt-4">Please note that the virtual join link and/or phone number listed below will become active 15-30 minutes before your scheduled Session time.</p>
+
+                <div class="mt-4">
+                    <div class="font-medium">Phone Number</div>
+                    <div>{{ inquiry.conference_line.number }}</div>
+                </div>
+
+                <div class="mt-4">
+                    <div class="font-medium">Passcode</div>
+                    <div>{{ inquiry.conference_line.pin }}</div>
+                </div>
+
+                <div class="mt-4 flex gap-2">
+                    <a href="{{ inquiry.conference_line.url }}" target="_blank" class="rounded-full bg-brand-cyan text-text-primary px-4 py-3 inline-block">Join Call</a>
+                    <a href="{% url 'dashboard:request_call_time' inquiry.id type %}" class="rounded-full bg-white border border-neutral-200 text-text-primary px-4 py-3 inline-block">Request a Different Call Time</a>
+                </div>
+            {% else %}
+                <p class="mt-4">Please note that a join via computer link and phone number will appear below 15-30 minutes before your scheduled interview time.</p>
+            {% endif %}
+        </div>
+        {% endif %}
+
+        {% if inquiry.state == 'completed' %}
+        <div class="bg-white rounded-xl border border-neutral-200 shadow-sm p-8">
+            <div class="text-xl font-medium">Session Completed</div>
+            <p class="mt-4">Congrats on wrapping up your Taproot Plus {{ type|title }}!</p>
+        </div>
+        {% endif %}
+
+        {% if inquiry.interest or inquiry.qualifications %}
+        <div class="bg-white rounded-xl border border-neutral-200 shadow-sm p-8">
+            <div class="text-xl font-medium">Statement of Interest</div>
+
+            <div class="mt-8 space-y-8">
+                {% if inquiry.interest %}   
+                    <div>{{ inquiry.interest }}</div>
+                {% endif %}
+                {% if inquiry.qualifications %}
+                    <div>{{ inquiry.qualifications }}</div>
+                {% endif %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+    <div class="col-span-4 space-y-4">
+        <div class="bg-white rounded-xl border border-neutral-200 shadow-sm p-8">
+            <div class="text-xl font-medium">Profile</div>
+
+            <div class="mt-8 space-y-8">
+                <div class="flex items-center mb-4">
+                    <!-- <div class="w-12 h-12 bg-gray-200 rounded-full mr-4"></div> -->
+                    <div>
+                        <h2 class="text-lg font-semibold">{{ inquiry.user.user_profile.first_name }} {{ inquiry.user.user_profile.last_name }}</h2>
+                        <p class="text-gray-600">{{ applicant.professional_title }}</p>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <h3 class="font-semibold mb-1">Email</h3>
+                    <p class="text-gray-600">{{ inquiry.user.email }}</p>
+                </div>
+
+                <div class="mb-4 space-x-2">
+                    <!-- <a href="{{ applicant.resume_url }}" class="text-blue-600 hover:underline">Resume
+                        <svg class="inline-block w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                        </svg>
+                    </a> -->
+                    <a href="{{ inquiry.user.user_profile.linkedin_profile_url }}" class="hover:underline">LinkedIn
+                        <svg class="inline-block w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                        </svg>
+                    </a>
+                    <!-- <a href="{{ applicant.portfolio_url }}" class="text-blue-600 hover:underline">Portfolio
+                        <svg class="inline-block w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                        </svg>
+                    </a> -->
+                </div>
+
+                <div class="mb-4">
+                    <h3 class="font-semibold mb-1">Professional Bio</h3>
+                    <p class="text-gray-600">{{ inquiry.user.user_profile.bio|truncatewords:60 }}</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-xl border border-neutral-200 shadow-sm p-8">
+            <p class="font-serif text-neutral-700">Let us know if our system got it wrong and you are working with this nonprofit. Our team will correct the error</p>
+            <a href="mailto:help@taprootplus.org" class="mt-4 inline-block px-6 py-3.5 font-semibold rounded-full bg-white border border-neutral-200 text-text-primary text-center">
+                Contact Us
+            </a>
+        </div>
+    </div>
+</div>
+<!--
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="md:col-span-2 space-y-6">
+            <div class="bg-white shadow rounded-lg p-6">
+                <p class="text-gray-600 mb-4">
+                    You had a interview with {{ applicant.first_name }} on {{ interview_date }} at {{ interview_time }} {{ interview_timezone }}.
+                    This inquiry will expire on {{ expiry_date }} at {{ expiry_time }} {{ expiry_timezone }}.
+                </p>
+                <button class="bg-white hover:bg-gray-100 text-gray-800 font-semibold py-2 px-4 border border-gray-400 rounded shadow">
+                    Report Missed Call
+                </button>
+            </div>
+
+            <div class="bg-white shadow rounded-lg p-6">
+                <h2 class="text-xl font-semibold mb-4">Statement of Interest</h2>
+                <p class="text-gray-600">
+                    {{ applicant.statement_of_interest }}
+                </p>
+            </div>
+        </div>
+
+        <div class="bg-white shadow rounded-lg p-6">
+            <div class="flex items-center mb-4">
+                <div class="w-12 h-12 bg-gray-200 rounded-full mr-4"></div>
+                <div>
+                    <h2 class="text-xl font-semibold">{{ applicant.first_name }} {{ applicant.last_name }}</h2>
+                    <p class="text-gray-600">{{ applicant.professional_title }}</p>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <h3 class="font-semibold mb-1">Location</h3>
+                <p class="text-gray-600">{{ applicant.location }}</p>
+            </div>
+
+            <div class="mb-4">
+                <h3 class="font-semibold mb-1">Email</h3>
+                <p class="text-gray-600">{{ applicant.email }}</p>
+            </div>
+
+            <div class="mb-4 space-x-2">
+                <a href="{{ applicant.resume_url }}" class="text-blue-600 hover:underline">Resume
+                    <svg class="inline-block w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                    </svg>
+                </a>
+                <a href="{{ applicant.linkedin_url }}" class="text-blue-600 hover:underline">LinkedIn
+                    <svg class="inline-block w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                    </svg>
+                </a>
+                <a href="{{ applicant.portfolio_url }}" class="text-blue-600 hover:underline">Portfolio
+                    <svg class="inline-block w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                    </svg>
+                </a>
+            </div>
+
+            <div class="mb-4">
+                <h3 class="font-semibold mb-1">Professional Bio</h3>
+                <p class="text-gray-600">{{ applicant.professional_bio|truncatewords:30 }}</p>
+                <button class="text-blue-600 hover:underline mt-2" hx-get="" hx-target="#full-bio" hx-swap="innerHTML">
+                    Read More
+                </button>
+                <div id="full-bio"></div>
+            </div>
+
+            <div class="mt-6 p-4 bg-gray-100 rounded-lg">
+                <p class="text-gray-700 mb-4">Need to update the status of your work with this applicant but our system isn't playing along? Contact our team!</p>
+                <button class="bg-white hover:bg-gray-100 text-gray-800 font-semibold py-2 px-4 border border-gray-400 rounded shadow">
+                    Contact Us
+                </button>
+            </div>
+        </div>
+    </div> -->
+{% endblock %}

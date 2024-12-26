@@ -1,0 +1,15 @@
+{% extends "dashboard.html" %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto text-center">
+    <h1 class="text-3xl font-bold mb-4">Your Taproot Plus Project is under review!</h1>
+    <p class="text-text-secondary mb-8">
+        Thanks for submitting your project request! Taproot staff will review your submission within the next 2-4 days. You'll hear next steps through email so stay tuned to your inbox!
+    </p>
+    <div class="flex justify-center space-x-4">
+        <a href="{% url 'dashboard:create_project' %}" class="inline-block px-4 py-2 rounded-full">Submit Another Request!</a>
+        <a href="#" class="inline-block border border-gray-300 px-4 py-2 rounded-full">Read FAQ</a>
+        <a href="#" class="inline-block border border-gray-300 px-4 py-2 rounded-full">Contact Us</a>
+    </div>
+</div>
+{% endblock %}

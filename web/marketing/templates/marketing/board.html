@@ -1,0 +1,398 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}
+Board
+{% endblock title %}
+
+
+{% block header %}
+<section class="bg-light-grey">
+    <div class="container py-16 px-6 w-full md:flex items-center gap-4 bg-light-grey">
+        <h1
+            class="w-full max-w-[200px] xl:max-w-[276px] shrink-0 text-text-primary font-sans text-4xl md:text-5xl font-medium leading-[113%]">
+            Board
+        </h1>
+        <div class="w-full max-w-[700px] xl:max-w-[915px] md:flex justify-between items-center shrink-0">
+            <h2 class="w-full max-w-[599px] shrink-0 text-text-secondary text-[20px] leading-[135%]"></h2>
+            <svg role="presentation" width="150" height="120" viewBox="0 0 150 120" fill="none"
+                xmlns="http://www.w3.org/2000/svg" class="shrink-0">
+                <path d="M150 0H0V120H150V0Z" fill="#F2F4F8" />
+                <path fill-rule="evenodd" clip-rule="evenodd"
+                    d="M125.461 85.6902V86.3402C122.651 86.8402 120.401 87.9302 118.741 89.6102C116.961 91.3702 115.851 93.7702 115.391 96.8102H114.891C114.431 93.7802 113.321 91.3702 111.551 89.6102C109.711 87.7402 107.141 86.6102 103.891 86.2002V85.8302C107.141 85.4202 109.701 84.2902 111.551 82.4202C113.331 80.6602 114.441 78.2602 114.891 75.2202H115.391C115.851 78.2502 116.961 80.6602 118.741 82.4202C120.411 84.1002 122.651 85.1902 125.461 85.6902Z"
+                    fill="#FFD15B" />
+                <path fill-rule="evenodd" clip-rule="evenodd"
+                    d="M32.6105 46.7504V47.2204C30.5705 47.5804 28.9505 48.3704 27.7405 49.5904C26.4505 50.8704 25.6405 52.6104 25.3105 54.8004H24.9506C24.6206 52.6004 23.8105 50.8604 22.5305 49.5904C21.1905 48.2404 19.3405 47.4204 16.9805 47.1204V46.8504C19.3405 46.5504 21.1905 45.7304 22.5305 44.3804C23.8205 43.1104 24.6206 41.3604 24.9506 39.1704H25.3105C25.6405 41.3704 26.4505 43.1104 27.7405 44.3804C28.9505 45.6004 30.5805 46.3904 32.6105 46.7504Z"
+                    fill="#F98543" />
+                <path
+                    d="M102.781 40.0504C102.781 46.0704 101.101 51.8504 97.981 56.4304C93.881 63.1804 88.351 70.4004 88.351 78.1104V78.5904C88.351 79.0804 87.861 79.5504 87.391 79.5504H60.441C59.951 79.5504 59.481 79.0604 59.481 78.5904V78.1104C59.481 70.6404 54.4309 63.6604 50.3409 56.9104C46.9709 52.3304 45.041 46.3204 45.041 40.0504C45.041 24.1604 58.041 11.1504 73.921 11.1504C89.801 11.1604 102.791 24.1604 102.791 40.0504H102.781Z"
+                    fill="#FFD15B" />
+                <path
+                    d="M89.5406 88.9403C89.2206 89.5703 89.2607 90.3503 89.6707 90.9403C89.6907 90.9703 89.7106 91.0003 89.7306 91.0303C90.1706 91.6003 90.4207 92.3404 90.4207 93.1804C90.4207 94.0204 90.1607 94.8004 89.7007 95.3704C89.1107 96.1204 88.2106 96.5604 87.1206 96.5604L86.1807 97.3704L79.1306 103.42C78.5806 103.78 77.7507 104.5 77.2007 104.5H70.5906C70.0406 104.5 69.2106 103.78 68.6606 103.42L61.6306 97.3704L60.6907 96.5604C59.6107 96.5604 58.7006 96.1204 58.1106 95.3704C57.6506 94.8004 57.3906 94.0504 57.3906 93.1804C57.3906 92.3104 57.6506 91.6003 58.0806 91.0303C58.1006 91.0003 58.1206 90.9703 58.1406 90.9403C58.5506 90.3503 58.5906 89.5803 58.2706 88.9403C58.2206 88.8303 58.1507 88.7103 58.0707 88.6103C57.6407 88.0503 57.3906 87.3604 57.3906 86.6804C57.3906 85.8904 57.6307 85.2003 58.0507 84.6603C58.0907 84.6103 58.1206 84.5604 58.1406 84.5104C58.5306 83.9104 58.5407 83.1304 58.2007 82.5104C58.1607 82.4304 58.1107 82.3503 58.0507 82.2703C57.6407 81.7103 57.3906 81.0303 57.3906 80.3603C57.3906 78.4603 58.7607 77.1104 60.6907 77.1104H87.1206C89.0406 77.1104 90.4207 78.4603 90.4207 80.3603C90.4207 81.0403 90.1806 81.7203 89.7606 82.2803C89.7006 82.3503 89.6606 82.4304 89.6206 82.5104C89.2706 83.1304 89.2907 83.9104 89.6707 84.5104C89.7007 84.5604 89.7306 84.6103 89.7706 84.6603C90.1806 85.2003 90.4207 85.8904 90.4207 86.6804C90.4207 87.3704 90.1706 88.0504 89.7406 88.6204C89.6606 88.7204 89.6007 88.8303 89.5406 88.9403Z"
+                    fill="#0080C7" />
+                <path
+                    d="M129.17 45.3901C131.937 45.3901 134.18 43.1471 134.18 40.3801C134.18 37.6132 131.937 35.3701 129.17 35.3701C126.403 35.3701 124.16 37.6132 124.16 40.3801C124.16 43.1471 126.403 45.3901 129.17 45.3901Z"
+                    stroke="#96ECFF" stroke-width="2.5" stroke-miterlimit="10" />
+                <path
+                    d="M58.1406 84.5103C58.5306 83.9103 58.5407 83.1303 58.2007 82.5103H89.6206C89.2706 83.1303 89.2907 83.9103 89.6707 84.5103H58.1406Z"
+                    fill="#154768" />
+                <path
+                    d="M58.1406 90.9404C58.5506 90.3504 58.5906 89.5804 58.2706 88.9404H89.5406C89.2206 89.5704 89.2607 90.3504 89.6707 90.9404H58.1406Z"
+                    fill="#154768" />
+                <path
+                    d="M89.7014 95.3701C89.1114 96.1201 88.2113 96.5601 87.1213 96.5601L86.1814 97.3701H61.6313L60.6914 96.5601C59.6114 96.5601 58.7013 96.1201 58.1113 95.3701H89.7014Z"
+                    fill="#154768" />
+                <path
+                    d="M91.1409 39.1302V41.2302C91.1409 42.1502 90.4809 42.9402 89.5709 43.1002L87.0908 43.5402C86.8108 44.6202 86.3808 45.6502 85.8308 46.6202L87.3009 48.6802C87.8409 49.4302 87.7508 50.4602 87.0908 51.1202L85.6108 52.6002C84.9608 53.2502 83.9309 53.3402 83.1709 52.8102L81.1108 51.3702C80.1508 51.9302 79.1109 52.3602 78.0409 52.6502L77.6008 55.1302C77.4408 56.0402 76.6608 56.7002 75.7308 56.7002H73.6108C72.6908 56.7002 71.9008 56.0402 71.7408 55.1302L71.3009 52.6502C70.2209 52.3602 69.1908 51.9302 68.2208 51.3702L66.1609 52.8102C65.4109 53.3402 64.3808 53.2502 63.7308 52.6002L62.2408 51.1202C61.5908 50.4602 61.5009 49.4302 62.0309 48.6802L63.4708 46.6202C62.9108 45.6502 62.4809 44.6202 62.1909 43.5402L59.7108 43.1002C58.8008 42.9402 58.1409 42.1602 58.1309 41.2302V39.1302C58.1309 38.2102 58.7909 37.4202 59.7009 37.2602L62.1809 36.8202C62.4709 35.7402 62.9008 34.7002 63.4608 33.7402L62.0209 31.6802C61.7909 31.3502 61.6709 30.9602 61.6709 30.5902C61.6709 30.1002 61.8608 29.6102 62.2308 29.2402L63.7208 27.7602C64.3708 27.1002 65.4009 27.0102 66.1509 27.5402L68.2009 28.9802C69.1709 28.4202 70.2009 27.9902 71.2809 27.7102L71.7208 25.2302C71.8808 24.3202 72.6708 23.6602 73.5908 23.6602H75.7208C76.6408 23.6602 77.4208 24.3202 77.5908 25.2302L78.0309 27.7102C79.1109 28.0002 80.1508 28.4302 81.1108 28.9902L83.1409 27.5502C83.9009 27.0202 84.9308 27.1102 85.5808 27.7702L87.0908 29.2502C87.7308 29.9102 87.8009 30.9402 87.2509 31.6902L85.8109 33.7502C86.3709 34.7102 86.8008 35.7502 87.0908 36.8302L89.5709 37.2702C90.4809 37.4302 91.1409 38.2202 91.1409 39.1402V39.1302Z"
+                    fill="#154768" />
+                <path
+                    d="M74.6416 47.7201C78.8058 47.7201 82.1816 44.3444 82.1816 40.1801C82.1816 36.0159 78.8058 32.6401 74.6416 32.6401C70.4774 32.6401 67.1016 36.0159 67.1016 40.1801C67.1016 44.3444 70.4774 47.7201 74.6416 47.7201Z"
+                    fill="#FFD15B" />
+                <path d="M95.2109 26.0101L100.891 20.3301" stroke="#F2F4F8" stroke-width="2.5" stroke-miterlimit="10"
+                    stroke-linecap="round" />
+                <path d="M94.6309 30.1402L102.531 22.2402" stroke="#FFD15B" stroke-width="2.5" stroke-miterlimit="10"
+                    stroke-linecap="round" />
+                <path d="M52.3105 66.6903L57.9905 61.0103" stroke="#F2F4F8" stroke-width="2.5" stroke-miterlimit="10"
+                    stroke-linecap="round" />
+                <path d="M51.7305 70.8202L59.6305 62.9302" stroke="#FFD15B" stroke-width="2.5" stroke-miterlimit="10"
+                    stroke-linecap="round" />
+            </svg>
+
+        </div>
+    </div>
+</section>
+{% endblock header %}
+
+{% block content %}
+<section>
+    <nav>
+        <ul class="md:flex items-start w-full !border-b !border-grey gap-4 pt-2 hidden">
+            <li
+                class="flex justify-center items-center px-3 py-3 border-b-2 border-solid border-brand-yellow -mb-[1px]">
+                <a href="#overview" class="font-sans text-[16px] leading-[140%] font-semibold text-text-primary"
+                    role="button">Overview</a>
+            </li>
+            <li class="flex justify-center items-center px-3 py-3">
+                <a href="#directors" class="font-sans text-[16px] leading-[140%] font-semibold text-text-primary"
+                    role="button">Board of
+                    Directors</a>
+            </li>
+        </ul>
+    </nav>
+</section>
+<section class="w-full bg-white pt-16 pb-[54px] border-b border-grey" id="overview">
+    <div class="md:flex justify-start items-start">
+        <div class="flex w-[160px] gap-2.5 items-center">
+            <svg role="presentation" width="9" height="9" viewBox="0 0 9 9" fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <circle cx="4.5" cy="4.5" r="4.5" fill="#FFD15B" />
+            </svg>
+            <h2 class="tracking-[1px] text-text-secondary text-[13px] font-semibold leading-[125%]">
+                OVERVIEW
+            </h2>
+        </div>
+        <div class="flex flex-col md:ml-[70px] md:-mt-1.5">
+            <h3
+                class="w-full max-w-[936px] shrink-0 text-text-primary font-sans text-[28px] font-semibold leading-[125%]">
+                Taproot’s Board of Directors consists of committed leaders from across areas of corporate and nonprofit
+                practice. Our board members play a crucial role in guiding our strategic direction and ensuring
+                accountability for the organization, offering expertise, oversight, and leadership to support our
+                mission and impact.</h3>
+        </div>
+    </div>
+</section>
+
+<section class="w-full bg-white py-16 border-b border-grey" id="directors">
+    <div class="md:flex justify-start items-start">
+        <div class="flex w-[160px] gap-2.5 items-center">
+            <svg role="presentation" width="9" height="9" viewBox="0 0 9 9" fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <circle cx="4.5" cy="4.5" r="4.5" fill="#FFD15B" />
+            </svg>
+            <h2 class="tracking-[1px] text-text-secondary text-[13px] font-semibold leading-[125%]">
+                BOARD OF DIRECTORS
+            </h2>
+        </div>
+        <div class="flex flex-col md:ml-[70px] md:-mt-1.5">
+            <div class="pb-9 w-full max-w-[1008px] flex flex-col items-start gap-2.5">
+                <h3
+                    class="mt-4 md:mt-0 w-full shrink-0 text-text-primary font-sans text-[28px] font-semibold leading-[125%]">
+                    Board of
+                    Directors</h3>
+            </div>
+            <div
+                class="flex w-full max-w-[1008px] items-center justify-center md:justify-start md:items-start md:content-start flex-wrap gap-4">
+                <!--Base Card-->
+                <div class="flex pb-12 items-start gap-4">
+                    <div class="flex flex-col items-start gap-3">
+                        <div aria-label="A headshot of Paul Acevedo"
+                            style="background-image: url('{% static 'marketing/production/Paul Acevedo photo.jpeg' %}')"
+                            class="shrink-0 w-[240px] h-[240px] bg-cover bg-center"></div>
+                        <div class="flex w-[240px] flex-col items-start gap-2">
+                            <div class="flex pb-3 flex-col items-start gap-2 self-stretch border-b border-grey">
+                                <h4
+                                    class="self-stretch text-text-primary font-sans text-[20px] font-semibold leading-[125%]">
+                                    Paul Acevedo</h4>
+                                <p
+                                    class="w-[220px] text-text-secondary font-serif text-[16px] font-normal leading-[140%]">
+                                    EVP, SaaS Products, EIS Group</p>
+                            </div>
+                            <div class="flex py-1 justify-between items-center self-stretch border-b border-grey">
+                                <p
+                                    class="w-[240px] min-h-[25px] text-text-secondary font-sans text-[13px] font-medium leading-[130%]">
+                                    He / They </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!--Base Card End-->
+                <div class="flex pb-12 items-start gap-4">
+                    <div class="flex flex-col items-start gap-3">
+                        <div aria-label="A headshot of Anjanette Brown"
+                            style="background-image: url('{% static 'marketing/production/Anjanette Brown photo.jpg' %}')"
+                            class="shrink-0 w-[240px] h-[240px] bg-cover bg-center"></div>
+                        <div class="flex w-[240px] flex-col items-start gap-2">
+                            <div class="flex pb-3 flex-col items-start gap-2 self-stretch border-b border-grey">
+                                <h4
+                                    class="self-stretch text-text-primary font-sans text-[20px] font-semibold leading-[125%]">
+                                    Anjanette Brown</h4>
+                                <p
+                                    class="w-[220px] text-text-secondary font-serif text-[16px] font-normal leading-[140%]">
+                                    Chief Financial Officer, YWCA Metropolitan Chicago</p>
+                            </div>
+                            <div class="flex py-1 justify-between items-center self-stretch border-b border-grey">
+                                <p
+                                    class="w-[240px] min-h-[25px] text-text-secondary font-sans text-[13px] font-medium leading-[130%]">
+                                    She / Her </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex pb-12 items-start gap-4">
+                    <div class="flex flex-col items-start gap-3">
+                        <div aria-label="A headshot of Russatta Buford"
+                            style="background-image: url('{% static 'marketing/production/rusattabufordCentennialWomen24.jpg' %}')"
+                            class="shrink-0 w-[240px] h-[240px] bg-cover"></div>
+                        <div class="flex w-[240px] flex-col items-start gap-2">
+                            <div class="flex pb-3 flex-col items-start gap-2 self-stretch border-b border-grey">
+                                <h4
+                                    class="self-stretch text-text-primary font-sans text-[20px] font-semibold leading-[125%]">
+                                    Russatta Buford</h4>
+                                <p
+                                    class="w-[220px] text-text-secondary font-serif text-[16px] font-normal leading-[140%]">
+                                    Nonprofit Chief Operating Officer</p>
+                            </div>
+                            <div class="flex py-1 justify-between items-center self-stretch border-b border-grey">
+                                <p
+                                    class="w-[240px] min-h-[25px] text-text-secondary font-sans text-[13px] font-medium leading-[130%]">
+                                    She / Her </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex pb-12 items-start gap-4">
+                    <div class="flex flex-col items-start gap-3">
+                        <div aria-label="A headshot of Peggy Duvette"
+                            style="background-image: url('{% static 'marketing/production/Peggy Duvette photo.jpg' %}')"
+                            class="shrink-0 w-[240px] h-[240px] bg-cover bg-center"></div>
+                        <div class="flex w-[240px] flex-col items-start gap-2">
+                            <div class="flex pb-3 flex-col items-start gap-2 self-stretch border-b border-grey">
+                                <h4
+                                    class="self-stretch text-text-primary font-sans text-[20px] font-semibold leading-[125%]">
+                                    Peggy Duvette</h4>
+                                <p
+                                    class="w-[220px] text-text-secondary font-serif text-[16px] font-normal leading-[140%]">
+                                    VP, Social Impact and Culture, Oracle NetSuite</p>
+                            </div>
+                            <div class="flex py-1 justify-between items-center self-stretch border-b border-grey">
+                                <p
+                                    class="w-[240px] min-h-[25px] text-text-secondary font-sans text-[13px] font-medium leading-[130%]">
+                                    She / Her </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex pb-12 items-start gap-4">
+                    <div class="flex flex-col items-start gap-3">
+                        <div aria-label="A headshot of Sarah Meron"
+                            style="background-image: url('{% static 'marketing/production/leslie hardy.jpg' %}')"
+                            class="shrink-0 w-[240px] h-[240px] bg-cover bg-center"></div>
+                        <div class="flex w-[240px] flex-col items-start gap-2">
+                            <div class="flex pb-3 flex-col items-start gap-2 self-stretch border-b border-grey">
+                                <h4
+                                    class="self-stretch text-text-primary font-sans text-[20px] font-semibold leading-[125%]">
+                                    Leslie Hardy</h4>
+                                <p
+                                    class="w-[220px] text-text-secondary font-serif text-[16px] font-normal leading-[140%]">
+                                    Director, Inclusion and Diversity, Pinterest</p>
+                            </div>
+                            <div class="flex py-1 justify-between items-center self-stretch border-b border-grey">
+                                <p
+                                    class="w-[240px] min-h-[25px] text-text-secondary font-sans text-[13px] font-medium leading-[130%]">
+                                    She / Her </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex pb-12 items-start gap-4">
+                    <div class="flex flex-col items-start gap-3">
+                        <div aria-label="A headshot of Jason Madhosingh"
+                            style="background-image: url('{% static 'marketing/production/Jason-Madhosingh-headshot-photo.jpeg' %}')"
+                            class="shrink-0 w-[240px] h-[240px] bg-cover bg-center"></div>
+                        <div class="flex w-[240px] flex-col items-start gap-2">
+                            <div class="flex pb-3 flex-col items-start gap-2 self-stretch border-b border-grey">
+                                <h4
+                                    class="self-stretch text-text-primary font-sans text-[20px] font-semibold leading-[125%]">
+                                    Jason Madhosingh</h4>
+                                <p
+                                    class="w-[220px] text-text-secondary font-serif text-[16px] font-normal leading-[140%]">
+                                    Founder, madgood.co</p>
+                            </div>
+                            <div class="flex py-1 justify-between items-center self-stretch border-b border-grey">
+                                <p
+                                    class="w-[240px] min-h-[25px] text-text-secondary font-sans text-[13px] font-medium leading-[130%]">
+                                    He / Him </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex pb-12 items-start gap-4">
+                    <div class="flex flex-col items-start gap-3">
+                        <div aria-label="A headshot of Elaine Mason"
+                            style="background-image: url('{% static 'marketing/production/Elaine Mason Headshot 2023.jpg' %}')"
+                            class="shrink-0 w-[240px] h-[240px] bg-cover bg-center"></div>
+                        <div class="flex w-[240px] flex-col items-start gap-2">
+                            <div class="flex pb-3 flex-col items-start gap-2 self-stretch border-b border-grey">
+                                <h4
+                                    class="self-stretch text-text-primary font-sans text-[20px] font-semibold leading-[125%]">
+                                    Elaine Mason</h4>
+                                <p
+                                    class="w-[220px] text-text-secondary font-serif text-[16px] font-normal leading-[140%]">
+                                    SVP, Strategy, Development and Governance, Cisco</p>
+                            </div>
+                            <div class="flex py-1 justify-between items-center self-stretch border-b border-grey">
+                                <p
+                                    class="w-[240px] min-h-[25px] text-text-secondary font-sans text-[13px] font-medium leading-[130%]">
+                                    She / Her </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex pb-12 items-start gap-4">
+                    <div class="flex flex-col items-start gap-3">
+                        <div aria-label="A headshot of Timothy J. McClimon"
+                            style="background-image: url('{% static 'marketing/production/Tim McClimon.jpg' %}')"
+                            class="shrink-0 w-[240px] h-[240px] bg-cover bg-center"></div>
+                        <div class="flex w-[240px] flex-col items-start gap-2">
+                            <div class="flex pb-3 flex-col items-start gap-2 self-stretch border-b border-grey">
+                                <h4
+                                    class="self-stretch text-text-primary font-sans text-[20px] font-semibold leading-[125%]">
+                                    Timothy J. McClimon</h4>
+                                <p
+                                    class="w-[220px] text-text-secondary font-serif text-[16px] font-normal leading-[140%]">
+                                    Executive Director, Signature Theatre</p>
+                            </div>
+                            <div class="flex py-1 justify-between items-center self-stretch border-b border-grey">
+                                <p
+                                    class="w-[240px] min-h-[25px] text-text-secondary font-sans text-[13px] font-medium leading-[130%]">
+                                    He / Him </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex pb-12 items-start gap-4">
+                    <div class="flex flex-col items-start gap-3">
+                        <div aria-label="A headshot of Sarah Meron"
+                            style="background-image: url('{% static 'marketing/production/Sarah Meron photo.jpg' %}')"
+                            class="shrink-0 w-[240px] h-[240px] bg-cover bg-center"></div>
+                        <div class="flex w-[240px] flex-col items-start gap-2">
+                            <div class="flex pb-3 flex-col items-start gap-2 self-stretch border-b border-grey">
+                                <h4
+                                    class="self-stretch text-text-primary font-sans text-[20px] font-semibold leading-[125%]">
+                                    Sarah Meron</h4>
+                                <p
+                                    class="w-[220px] text-text-secondary font-serif text-[16px] font-normal leading-[140%]">
+                                    Chief Communications Officer, IBM</p>
+                            </div>
+                            <div class="flex py-1 justify-between items-center self-stretch border-b border-grey">
+                                <p
+                                    class="w-[240px] min-h-[25px] text-text-secondary font-sans text-[13px] font-medium leading-[130%]">
+                                    She / Her </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex pb-12 items-start gap-4">
+                    <div class="flex flex-col items-start gap-3">
+                        <div aria-label="A headshot of Sarah Meron"
+                            style="background-image: url('{% static 'marketing/production/Junna Ro Headshot.png' %}')"
+                            class="shrink-0 w-[240px] h-[240px] bg-cover bg-center"></div>
+                        <div class="flex w-[240px] flex-col items-start gap-2">
+                            <div class="flex pb-3 flex-col items-start gap-2 self-stretch border-b border-grey">
+                                <h4
+                                    class="self-stretch text-text-primary font-sans text-[20px] font-semibold leading-[125%]">
+                                    Junna Ro</h4>
+                                <p
+                                    class="w-[220px] text-text-secondary font-serif text-[16px] font-normal leading-[140%]">
+                                    Head of Strategic Legal Initiatives, University of California Office of the
+                                    President</p>
+                            </div>
+                            <div class="flex py-1 justify-between items-center self-stretch border-b border-grey">
+                                <p
+                                    class="w-[240px] min-h-[25px] text-text-secondary font-sans text-[13px] font-medium leading-[130%]">
+                                    She / Her </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex pb-12 items-start gap-4">
+                    <div class="flex flex-col items-start gap-3">
+                        <div aria-label="A headshot of Sarah Meron"
+                            style="background-image: url('{% static 'marketing/production/Rebecca-Wang-photo.jfif' %}')"
+                            class="shrink-0 w-[240px] h-[240px] bg-cover bg-center"></div>
+                        <div class="flex w-[240px] flex-col items-start gap-2">
+                            <div class="flex pb-3 flex-col items-start gap-2 self-stretch border-b border-grey">
+                                <h4
+                                    class="self-stretch text-text-primary font-sans text-[20px] font-semibold leading-[125%]">
+                                    Rebecca Wang</h4>
+                                <p
+                                    class="w-[220px] text-text-secondary font-serif text-[16px] font-normal leading-[140%]">
+                                    Sr. Manager, Nonprofit Partnerships, ServiceNow</p>
+                            </div>
+                            <div class="flex py-1 justify-between items-center self-stretch border-b border-grey">
+                                <p
+                                    class="w-[240px] min-h-[25px] text-text-secondary font-sans text-[13px] font-medium leading-[130%]">
+                                    She / Her </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>{% endblock content %}
+{% block promo %}
+
+<section class="w-full bg-[#F2F4F8] h-[300px] md:h-[424px] flex items-center justify-center mb-[-48px]">
+    <div class="w-full max-w-[1069px] py-6 flex justify-around xl:justify-between items-center shrink-0">
+        <div class="w-full max-w-[540px] h-[176px] xl:ml-0 shrink-0 px-6 md:px-0">
+            <h2
+                class="w-full max-w-[540px] font-sans text-2xl md:text-5xl font-medium leading-[113%] text-text-primary">
+                Let's work together to strengthen communities.
+            </h2>
+            <div class="w-full flex flex-col md:flex-row items-start gap-4 mt-8">
+                <a href="{% url 'marketing:get_started' %}" role="button"
+                    class="px-6 py-3.5 font-semibold rounded-full bg-brand-cyan text-primary">
+                    Get Started
+                </a>
+                <a href="{% url 'registration:signup' %}" role="button"
+                    class="px-6 py-3.5 font-semibold bg-white border border-[#BEC4CF] border-solid rounded-full text-text-primary">
+                    Sign Up for Taproot Plus
+                </a>
+            </div>
+        </div>
+        <div class="h-[376px] w-full max-w-[430px] mr-4 xl:mr-0 shrink-0 hidden md:block">
+            <img src="../../static/marketing/cta-svg.svg" alt="hands together" />
+        </div>
+    </div>
+</section>
+{% endblock promo%}

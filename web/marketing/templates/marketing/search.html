@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}
+Search Results
+{% endblock title %}
+{% block header %}
+<section class="py-16 bg-light-grey">
+  <div class="container md:flex justify-between items-center px-6 mx-auto" role="main">
+    <h1 class=" text-5xl text-text-primary">Search Results</h1>
+    <!-- <p class="w-full max-w-[599px] font-serif text-xl text-text-secondary">
+      The latest skills-based volunteerism resources, initiatives, and advice from Taproot staff and community members.ut skills-based volunteering, brush up on pro bono best
+      practices, or get ideas for your next community partnership at an upcoming
+      Taproot event! Our events are free to join and all are welcome.
+    </p> -->
+    <svg role="presentation"  width="150" height="120" viewBox="0 0 150 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M150 0H0V120H150V0Z" fill="#F2F4F8"/>
+                <path d="M108.36 42.9401V81.4201C108.36 86.0101 104.64 89.7301 100.05 89.7301H56.4102C56.4102 89.7301 56.3201 89.7301 56.2601 89.7501C56.2201 89.7501 56.1701 89.7601 56.1101 89.7601C56.0701 89.7601 56.0201 89.7701 55.9801 89.7701C55.9401 89.8001 55.8801 89.8001 55.8301 89.8001L55.7101 89.8301C55.6501 89.8401 55.6102 89.8601 55.5602 89.8701C55.5302 89.9001 55.5001 89.9001 55.4701 89.9001L55.4402 89.9301C55.4402 89.9301 55.3502 89.9601 55.3102 89.9701C55.2702 90.0001 55.2402 90.0301 55.1902 90.0301C55.1502 90.0601 55.1002 90.0701 55.0602 90.1001C55.0202 90.1301 54.9902 90.1601 54.9402 90.1901C54.9002 90.2001 54.8702 90.2301 54.8202 90.2601C54.7802 90.2901 54.7301 90.3201 54.7201 90.3301L54.5901 90.4501C54.5901 90.4501 54.5301 90.4901 54.5001 90.5201C54.4901 90.5501 54.4602 90.5801 54.4302 90.6101L54.3301 90.7101C54.3301 90.7101 54.2701 90.7801 54.2401 90.8101C54.2301 90.8301 54.2102 90.8401 54.2002 90.8501L54.1702 90.8801L46.2401 101.74C45.5201 102.73 43.9502 102.22 43.9502 100.99V92.6001C43.9502 91.0001 42.6502 89.7101 41.0602 89.7101H38.1401C33.5701 89.7101 29.8301 85.9701 29.8301 81.4001V42.9101H29.8601C29.8601 38.3201 33.5802 34.6001 38.1702 34.6001H100.08C104.67 34.6001 108.39 38.3201 108.39 42.9101L108.36 42.9401Z" fill="#154768"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M52.6716 15.7498V16.3998C49.8616 16.8998 47.6117 17.9898 45.9517 19.6698C44.1717 21.4298 43.0616 23.8298 42.6016 26.8698H42.1016C41.6416 23.8398 40.5316 21.4298 38.7616 19.6698C36.9216 17.7998 34.3516 16.6698 31.1016 16.2598V15.8898C34.3516 15.4798 36.9116 14.3498 38.7616 12.4798C40.5416 10.7198 41.6516 8.31979 42.1016 5.27979H42.6016C43.0616 8.30979 44.1717 10.7198 45.9517 12.4798C47.6217 14.1598 49.8616 15.2498 52.6716 15.7498Z" fill="#FFD15B"/>
+                <path d="M133.94 78.5098C136.707 78.5098 138.95 76.2667 138.95 73.4997C138.95 70.7328 136.707 68.4897 133.94 68.4897C131.173 68.4897 128.93 70.7328 128.93 73.4997C128.93 76.2667 131.173 78.5098 133.94 78.5098Z" stroke="#96ECFF" stroke-width="2.5" stroke-miterlimit="10"/>
+                <path d="M24.541 70.6096L33.011 62.1396" stroke="#F2F4F8" stroke-width="2.5" stroke-miterlimit="10" stroke-linecap="round"/>
+                <path d="M24.5098 74.1598L37.6198 61.0498" stroke="#154768" stroke-width="2.5" stroke-miterlimit="10" stroke-linecap="round"/>
+                <path d="M19.1113 92.8297L25.5013 86.4497" stroke="#154768" stroke-width="2.5" stroke-miterlimit="10" stroke-linecap="round"/>
+                <path d="M47.5703 49.8896H98.9503" stroke="#0080C7" stroke-width="3" stroke-miterlimit="10" stroke-linecap="round"/>
+                <path d="M47.5703 60.6099H86.0902" stroke="#0080C7" stroke-width="3" stroke-miterlimit="10" stroke-linecap="round"/>
+                <path d="M47.5703 71.3398H77.7302" stroke="#0080C7" stroke-width="3" stroke-miterlimit="10" stroke-linecap="round"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M18.9113 24.6V25.07C16.8713 25.43 15.2513 26.22 14.0413 27.44C12.7513 28.72 11.9412 30.46 11.6112 32.65H11.2512C10.9212 30.45 10.1112 28.71 8.83118 27.44C7.49118 26.09 5.64125 25.27 3.28125 24.97V24.7C5.64125 24.4 7.49118 23.58 8.83118 22.23C10.1212 20.96 10.9212 19.21 11.2512 17.02H11.6112C11.9412 19.22 12.7513 20.96 14.0413 22.23C15.2513 23.45 16.8813 24.24 18.9113 24.6Z" fill="#F98543"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M79.1013 64.3696H86.1313V71.3996L77.6914 72.8096L79.1013 64.3696Z" fill="#F2F4F8"/>
+                <path d="M116.23 27.2475L79.0781 64.3989L86.135 71.4558L123.286 34.3044L116.23 27.2475Z" fill="#FFD15B"/>
+                <path d="M122.296 24.2371L126.305 28.2464C127.139 29.0808 127.139 30.4385 126.305 31.2728L122.14 35.4377L115.097 28.3949L119.262 24.23C120.097 23.3956 121.454 23.3956 122.289 24.23L122.296 24.2371Z" fill="#F98543"/>
+                </svg>
+  </div>
+</section>
+{% endblock header %}
+
+{% block content %}
+    <section class="md:grid grid-cols-12 gap-12 mt-16">
+        <aside class="col-span-3">
+            <p class="text-text-secondary font-serif">Looking for a volunteer opportunity?<br /><br /><a href="{% url 'opportunity:index' %}" class="hover:underline text-text-primary">Visit our Opportunities marketplace</a> to explore hundreds of volunteer positions using our helpful filtering tools.</p>
+        </aside>
+        <div class="col-span-9 mt-10 md:mt-0 space-y-6 mb-16">
+            {% for post in results %}
+            <div class="space-y-2">
+                <div class="px-2 py-1 bg-blue-100 text-blue-800 rounded-full text-sm inline-block">{{ post.subtype_readable }}</div>
+                <div>
+                    <a href="{{ post.url }}" role="button" class="hover:underline text-text-primary text-lg font-sans font-semibold" tabindex="0">
+                        {{ post.title|safe }}
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+            <div class="col-span-3 mb-16">
+                {% include "partials/pagination.html" with url="marketing:search" query=query %}
+             </div>
+        </div>
+    </section>
+{% endblock content %}
+
+{% block promo %}
+    <section class="w-full bg-[#F2F4F8] h-[300px] md:h-[424px] flex items-center justify-center mb-[-48px]">
+        <div
+            class="w-full max-w-[1069px] py-6 flex justify-around xl:justify-between items-center shrink-0"
+          >
+            <div class="w-full max-w-[540px] h-[176px] xl:ml-0 shrink-0 px-6 md:px-0">
+              <h2
+                class="w-full max-w-[540px] font-sans text-2xl md:text-5xl font-medium leading-[113%] text-text-primary"
+              >
+                Let's work together to strengthen communities.
+            </h2>
+              <div class="w-full flex flex-col md:flex-row items-start gap-4 mt-8">
+                <a href="{% url 'marketing:get_started' %}" role="button"
+                  class="px-6 py-3.5 font-semibold rounded-full bg-brand-cyan text-primary"
+                >
+                  Get Started
+              </a>
+                <a href="{% url 'registration:signup' %}" role="button"
+                  class="px-6 py-3.5 font-semibold bg-white border border-[#BEC4CF] border-solid rounded-full text-text-primary"
+                >
+                  Sign Up for Taproot Plus
+              </a>
+              </div>
+            </div>
+            <div class="h-[376px] w-full max-w-[430px] mr-4 xl:mr-0 shrink-0 hidden md:block">
+              <img src="../../static/marketing/cta-svg.svg" alt="hands together"/>
+            </div>
+          </div>
+    </section>
+{% endblock promo%}

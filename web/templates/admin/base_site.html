@@ -1,0 +1,11 @@
+{% extends 'unfold/layouts/base.html' %}
+
+{% block extrastyle %}
+{{ block.super }}
+<style>
+  /* Your custom CSS rules here */
+  .related-widget-wrapper-link { display: inline-block; }
+  .related-widget-wrapper-link.change-related { display: none; }
+  .related-widget-wrapper-link.add-related { display: none; }
+</style>
+{% endblock %}

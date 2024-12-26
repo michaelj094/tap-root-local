@@ -1,0 +1,35 @@
+{% extends "onboarding.html" %}
+{% load static %}
+{% block content %}
+<div class="max-w-3xl mx-auto">
+    <img src="{% static 'marketing/nonprofit-onboarding.svg' %}" alt="A heart with a flower growing inside" class="mx-auto mb-10">
+    <h1 class="text-[2.813rem] leading-[113%] font-medium text-text-primary font-sans mb-4 max-w-2xl text-center mx-auto">Welcome! Register Your Organization</h1>
+    
+    <p class="text-lg text-text-primary font-serif text-center">
+        Taproot Plus is open to registered charitable organizations, fiscally sponsored social good organizations, and public service organizations in the United States, Canada, European Union, India, and United Kingdom.
+    </p>
+
+    <form method="post" class="space-y-6" action="{% url 'onboarding:nonprofit_register' %}">
+        {% csrf_token %}
+
+        {% for field in form %}
+            <div class="mb-4">
+                <label for="{{ field.id_for_label }}" class="block text-[1rem] leading-[140%] font-semibold font-sans text-text-primary mb-2">
+                    {{ field.label|safe }}
+                </label>
+                {{ field }}
+                {% if field.help_text %}
+                    <p class="mt-1 text-sm text-gray-500">{{ field.help_text }}</p>
+                {% endif %}
+                {% for error in field.errors %}
+                    <p class="mt-1 text-sm text-red-600">{{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endfor %}
+
+        <button type="submit" class="w-full px-6 py-3 font-semibold rounded-full bg-brand-cyan text-text-primary">
+            Next, organization details &gt;
+        </button>
+    </form>
+</div>
+{% endblock content %}

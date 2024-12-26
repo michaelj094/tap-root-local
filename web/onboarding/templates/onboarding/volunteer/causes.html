@@ -1,0 +1,107 @@
+{% extends "onboarding.html" %}
+
+{% block content %}
+<div>
+    <!-- Progress Bar -->
+    <div class="w-full max-w-[451px] h-[30px] relative flex items-center justify-between mb-6">
+        <div class="absolute top-1/2 w-full z-[-1] h-[1px] bg-[#BEC4CF]"></div>
+        <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+                d="M1 15C1 7.26801 7.26801 1 15 1C22.732 1 29 7.26801 29 15C29 22.732 22.732 29 15 29C7.26801 29 1 22.732 1 15Z"
+                stroke="#FFD15B" stroke-width="2" />
+            <circle cx="15" cy="15" r="13" fill="#FFD15B" />
+            <mask id="mask0_4693_29947" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="5" y="5"
+                width="20" height="20">
+                <rect x="5" y="5" width="20" height="20" fill="#D9D9D9" />
+            </mask>
+            <g mask="url(#mask0_4693_29947)">
+                <path
+                    d="M12.959 20L8.20898 15.25L9.39648 14.0625L12.959 17.625L20.6048 9.97919L21.7923 11.1667L12.959 20Z"
+                    fill="#0C304D" />
+            </g>
+        </svg>
+        <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+                d="M0.5 15C0.5 6.99187 6.99187 0.5 15 0.5C23.0081 0.5 29.5 6.99187 29.5 15C29.5 23.0081 23.0081 29.5 15 29.5C6.99187 29.5 0.5 23.0081 0.5 15Z"
+                stroke="#BEC4CF" />
+            <circle cx="15" cy="15" r="8" fill="#FFD15B" />
+        </svg>
+        <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg"
+            class="bg-white">
+            <path
+                d="M0.5 15C0.5 6.99187 6.99187 0.5 15 0.5C23.0081 0.5 29.5 6.99187 29.5 15C29.5 23.0081 23.0081 29.5 15 29.5C6.99187 29.5 0.5 23.0081 0.5 15Z"
+                stroke="#BEC4CF" />
+        </svg>
+        <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg"
+        class="bg-white">
+        <path
+            d="M0.5 15C0.5 6.99187 6.99187 0.5 15 0.5C23.0081 0.5 29.5 6.99187 29.5 15C29.5 23.0081 23.0081 29.5 15 29.5C6.99187 29.5 0.5 23.0081 0.5 15Z"
+            stroke="#BEC4CF" />
+        </svg>
+        <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg"
+        class="bg-white">
+        <path
+            d="M0.5 15C0.5 6.99187 6.99187 0.5 15 0.5C23.0081 0.5 29.5 6.99187 29.5 15C29.5 23.0081 23.0081 29.5 15 29.5C6.99187 29.5 0.5 23.0081 0.5 15Z"
+            stroke="#BEC4CF" />
+        </svg>
+        <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg"
+            class="bg-white">
+            <path
+                d="M0.5 15C0.5 6.99187 6.99187 0.5 15 0.5C23.0081 0.5 29.5 6.99187 29.5 15C29.5 23.0081 23.0081 29.5 15 29.5C6.99187 29.5 0.5 23.0081 0.5 15Z"
+                stroke="#BEC4CF" />
+        </svg>
+    </div>
+    <h1 class="text-[2.813rem] leading-[113%] font-medium text-text-primary font-sans mb-4">Your social cause passions</h1>
+    
+    <p class="text-lg text-text-secondary font-serif mb-6 max-w-4xl">
+        What are the social issues near and dear to your heart? We'll use this information to share relevant and inspiring volunteer opportunities with you. Taproot believes in inclusivity and does not charge nonprofits a fee for accessing our services, so you'll find a huge variety of community-driven organizations across our network.
+    </p>
+    
+    <div class="mb-8 mt-8 text-left">
+        <div class="grid-cols-12 grid gap-8">
+            <div class="col-span-4 flex flex-col divide-y divide-grey bg-neutral-50 rounded-lg p-4" id="categories-container">
+                <div class="text-text-secondary font-semibold p-4">Select one of the following areas</div>
+                {% for category in categories %}
+                    <button hx-get="{% url 'user_profile:select_cause' %}?category={{ category.id }}&type=cause" hx-target="#selections-container" class="text-left text-text-primary font-sans hover:underline hover:bg-neutral-50 p-4">{{ category.name }}</button>
+                {% endfor %}
+            </div>
+
+            <div class="col-span-4 flex flex-col divide-y divide-grey bg-neutral-50 rounded-lg p-4" id="selections-container">
+                {% with type="cause" %}
+                    {% include "user_profile/partials/selections.html" %}
+                {% endwith %}
+            </div>
+
+            <div class="col-span-4"> </div>
+        </div>
+    </div>
+    
+    <!-- Navigation buttons -->
+    <div class="flex justify-between mt-8">
+        <a href="{% url 'onboarding:volunteer_strengths' %}" class="px-6 py-3 font-semibold rounded-full border border-[#BEC4CF] text-text-primary flex items-center justify-center gap-1">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <mask id="mask0_7208_11384" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="16" height="16">
+                <rect width="16" height="16" fill="#D9D9D9"/>
+                </mask>
+                <g mask="url(#mask0_7208_11384)">
+                <path d="M9.33398 12L5.33398 8L9.33398 4L10.2673 4.93333L7.20065 8L10.2673 11.0667L9.33398 12Z" fill="#0C304D"/>
+                </g>
+            </svg>
+            <span>Back</span>
+        </a>
+        <a href="{% url 'onboarding:profile' %}" class="px-6 py-3 font-semibold rounded-full bg-brand-cyan text-text-primary flex items-center justify-center gap-1">
+            <span>Next, set up your profile</span> <svg width="16" height="16" viewBox="0 0 16 16" fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <mask id="mask0_7208_9371" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="16"
+                    height="16">
+                    <rect width="16" height="16" fill="#D9D9D9" />
+                </mask>
+                <g mask="url(#mask0_7208_9371)">
+                    <path d="M8.40065 8L5.33398 4.93333L6.26732 4L10.2673 8L6.26732 12L5.33398 11.0667L8.40065 8Z"
+                        fill="#0C304D" />
+                </g>
+            </svg>
+        </a>
+    </div>
+</div>
+{% endblock content %}

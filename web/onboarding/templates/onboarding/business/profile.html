@@ -1,0 +1,24 @@
+{% extends "onboarding.html" %}
+
+{% load static %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto">
+    <img src="{% static 'marketing/nonprofit-onboarding.svg' %}" alt="A heart with a flower growing inside" class="mx-auto mb-5">
+    <h1 class="text-center text-4xl font-bold mb-4 text-text-primary font-sans">Welcome! Complete Your Small Business Account Setup.</h1>
+    
+    <p class="text-center text-lg text-text-secondary font-serif mb-6">
+        Taproot Plus for Small Business is currently open to organizations registered in the United States. Enter your EIN below and share details about your business so that we can verify your eligibility.
+    </p>
+
+    <p class="text-sm text-text-secondary font-serif mb-6">* Indicates a required field</p>
+
+    <form method="post" class="space-y-6">
+        {% include "organization/form.html" %}
+
+        <button type="submit" class="w-full px-6 py-3 font-semibold rounded-full bg-brand-cyan text-text-primary">
+            Next, Set Up Your Taproot Profile
+        </button>
+    </form>
+</div>
+{% endblock content %}

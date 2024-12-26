@@ -1,0 +1,1270 @@
+{% load static %}
+{% load django_vite %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>
+    {% block title %}
+    {% endblock title %}
+  </title>
+  {% block head_scripts %}
+  {% endblock head_scripts %}
+  <link rel="apple-touch-icon" sizes="180x180" href="{% static 'marketing/favicon/apple-touch-icon.png' %}">
+  <link rel="icon" type="image/png" sizes="32x32" href="{% static 'marketing/favicon/favicon-32x32.png' %}">
+  <link rel="icon" type="image/png" sizes="16x16" href="{% static 'marketing/favicon/favicon-16x16.png' %}">
+  <link rel="icon" type="image/x-icon" href="{% static 'marketing/favicon/favicon.ico' %}">
+  <link rel="manifest" href="{% static 'marketing/favicon/site.webmanifest' %}">
+  <link href="https://fonts.cdnfonts.com/css/avenir" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap"
+    rel="stylesheet" />
+  <meta name="csrf-token" content="{{ csrf_token }}" />
+  <script src="https://unpkg.com/hyperscript.org@0.9.12"></script>
+  {% vite_hmr_client %}
+  {% vite_react_refresh %}
+  {% vite_asset 'src/main.tsx' %}
+  {% if request.partner %}
+  <meta name="robots" content="noindex, nofollow" />
+  {% else %}
+  <meta name="robots" content="index, follow" />
+  {% endif %}
+  <meta name="canonical" content="https://taprootfoundation.org{{ request.path }}" />
+  <meta name="viewport" content="width=device-width" />
+  {% if GTM_ID %}
+  <!-- Google Tag Manager -->
+  <script>(function (w, d, s, l, i) {
+      w[l] = w[l] || []; w[l].push({
+        'gtm.start':
+          new Date().getTime(), event: 'gtm.js'
+      }); var f = d.getElementsByTagName(s)[0],
+        j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+          'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-{{ GTM_ID }}');</script>
+  <!-- End Google Tag Manager -->
+  {% endif %}
+</head>
+
+<body>
+  {% if GTM_ID %}
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-{{ GTM_ID }}" height="0" width="0"
+      style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  {% endif %}
+  <a role="button" href="#main-content"
+    class="sr-only focus:not-sr-only focus:absolute focus:top-0 focus:left-0 focus:w-auto focus:h-auto focus:p-2 focus:bg-gray-200">
+    Skip to Main Content
+  </a>
+
+  <nav class="bg-white border-gray-200 dark:border-gray-600 dark:bg-gray-900">
+    <div class="flex flex-wrap justify-between items-center mx-auto container p-4">
+      <a href="{% url 'marketing:index' %}" role="button" class="flex items-center space-x-3 rtl:space-x-reverse">
+        <svg width="128" height="34" viewBox="0 0 128 34" fill="none" xmlns="http://www.w3.org/2000/svg"
+          aria-label="Taproot" role="img">
+          <g clip-path="url(#clip0_5206_10447)">
+            <path
+              d="M3.86979 7.14341H0V12.0784H3.86979V28.3503H9.32313V7.01586L3.86979 0.712158V7.14341ZM124.13 7.14341V0.712158L118.677 7.01586V28.3454H124.13V12.0784H128V7.14341H124.13ZM21.5709 6.6136C16.6074 6.6136 11.9112 8.63962 11.9112 13.8837L17.3646 14.1045C17.3646 11.6811 18.3939 10.7539 21.5659 10.7539C23.9363 10.7539 25.8563 11.372 25.8563 13.5747V14.2369C24.4707 14.7226 21.9222 15.1641 19.9527 15.5614L17.6714 16.0029C14.3162 16.6652 10.7879 18.6029 10.7879 22.964C10.7879 27.3251 14.1925 29.7779 18.478 29.9692C22.8872 30.1654 26.465 29.6748 29.2164 26.5156C30.4387 25.1126 31.3097 23.1749 31.3097 20.884V13.9279C31.3097 7.58001 26.4353 6.6136 21.561 6.6136H21.5709ZM25.8613 21.4629C25.8613 24.3277 22.5952 25.564 20.0517 25.564C18.0821 25.564 16.5184 24.4651 16.5184 22.7874C16.5184 20.6731 18.2157 20.0991 20.2743 19.7018L23.2682 19.0836C24.253 18.907 25.1437 18.6421 25.8613 18.2889V21.4629ZM69.5127 6.07398C65.8112 5.78946 62.1294 6.65285 59.9818 8.8015C57.9132 10.8717 56.9928 13.2116 56.9928 17.0429V28.4583H62.4461V17.8818C62.4461 13.035 65.8013 11.0924 69.5127 11.0924V6.07398ZM80.7658 6.40757C73.432 6.40757 69.1861 11.4309 69.1861 18.0878C69.1861 24.7447 73.432 29.7681 80.7658 29.7681C88.0996 29.7681 92.3455 24.7447 92.3455 18.0878C92.3455 11.4309 88.0996 6.40757 80.7658 6.40757ZM80.7658 24.8281C76.8762 24.8281 74.9067 21.5659 74.9067 18.0829C74.9067 14.5999 76.8713 11.3426 80.7658 11.3426C84.6603 11.3426 86.62 14.6048 86.62 18.0829C86.62 21.561 84.6554 24.8281 80.7658 24.8281ZM105.014 6.40757C97.68 6.40757 93.4342 11.4309 93.4342 18.0878C93.4342 24.7447 97.68 29.7681 105.014 29.7681C112.348 29.7681 116.594 24.7447 116.594 18.0878C116.594 11.4309 112.348 6.40757 105.014 6.40757ZM105.014 24.8281C101.124 24.8281 99.1547 21.5659 99.1547 18.0829C99.1547 14.5999 101.119 11.3426 105.014 11.3426C108.908 11.3426 110.873 14.6048 110.873 18.0829C110.873 21.561 108.903 24.8281 105.014 24.8281ZM44.0127 5.64229C37.2925 5.64229 33.3782 10.5675 33.299 17.1214V33.7073L38.7177 27.7371C40.2072 28.5466 41.9838 28.9979 44.0176 28.9979C50.8021 28.9979 54.7363 23.9745 54.7363 17.3176C54.7363 15.0561 54.281 12.9811 53.415 11.2298C51.7325 7.83019 48.4961 5.63739 44.0176 5.63739L44.0127 5.64229Z"
+              fill="#0C304D" />
+          </g>
+          <defs>
+            <clipPath id="clip0_5206_10447">
+              <rect width="128" height="33" fill="white" transform="translate(0 0.712158)" />
+            </clipPath>
+          </defs>
+        </svg>
+        <span class="sr-only">Taproot Logo</span>
+      </a>
+      <button data-collapse-toggle="mega-menu-full" type="button"
+        class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-gray-500 rounded-lg md:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600"
+        aria-controls="mega-menu-full" aria-expanded="false">
+        <span class="sr-only">Open main menu</span>
+        <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 17 14">
+          <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M1 1h15M1 7h15M1 13h15" />
+        </svg>
+      </button>
+      <div id="mega-menu-full"
+        class="items-center justify-between font-medium hidden w-full md:flex md:w-auto md:order-1">
+        <!-- Desktop Menu -->
+        <ul
+          class="hidden md:flex flex-col p-4 md:p-0 mt-4 border border-gray-100 rounded-lg bg-gray-50 md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0 md:border-0 md:bg-white dark:bg-gray-800 md:dark:bg-gray-900 dark:border-gray-700">
+          <li class="py-4">
+            <a href="{% url 'marketing:nonprofits' %}" data-dropdown-trigger="hover"
+              data-dropdown-toggle="full-dropdown-get-support"
+              class="block py-2 px-3 text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-blue-500 md:dark:hover:bg-transparent dark:border-gray-700"
+              aria-current="page">Get Support</a>
+          </li>
+          <li class="py-4">
+            <a href="{% url 'marketing:volunteers' %}" data-dropdown-trigger="hover"
+              id="mega-menu-full-dropdown-button" data-dropdown-toggle="full-dropdown-give-back"
+              class="flex items-center justify-between w-full py-2 px-3 text-gray-900 rounded md:w-auto hover:bg-gray-100 md:hover:bg-transparent md:border-0 md:hover:text-blue-600 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-blue-500 md:dark:hover:bg-transparent dark:border-gray-700">Give Back</a>
+          </li>
+          <li class="py-4">
+            <a href="{% url 'marketing:companies' %}" data-dropdown-trigger="hover"
+              data-dropdown-toggle="full-dropdown-build-program"
+              class="block py-2 px-3 text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-blue-500 md:dark:hover:bg-transparent dark:border-gray-700">Build
+              a Program</a>
+          </li>
+          <li class="py-4">
+            <a href="{% url 'marketing:resources' %}" data-dropdown-trigger="hover" data-dropdown-toggle="full-dropdown-resources"
+              class="block py-2 px-3 text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-blue-500 md:dark:hover:bg-transparent dark:border-gray-700">Resources</a>
+          </li>
+          <li class="py-4">
+            <a href="{% url 'opportunity:index' %}"
+              class="block py-2 px-3 text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-blue-500 md:dark:hover:bg-transparent dark:border-gray-700">Opportunities</a>
+          </li>
+          <li class="py-4">
+            <a href="{% url 'marketing:about' %}" data-dropdown-trigger="hover" data-dropdown-toggle="full-dropdown-about"
+              class="block py-2 px-3 text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-blue-500 md:dark:hover:bg-transparent dark:border-gray-700">About</a>
+          </li>
+          <li class="py-4 border-r pr-6" id="search-button">
+            <a href="{% url 'marketing:search' %}">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1a202c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </a>
+          </li>
+          {% if not user.is_authenticated %}
+          <li>
+            {% if request.partner and request.partner.saml_sign_in_uri %}
+            <a href="{% url 'registration:saml_login' %}"
+                class="inline-flex items-center justify-center px-6 py-4 font-medium text-gray-700 bg-gray-200 rounded-full hover:bg-opacity-90 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 transition-colors duration-200">Employee Log In</a>
+            {% else %}
+            <a href="{% url 'login' %}"
+                class="inline-flex items-center justify-center px-6 py-4 font-medium text-gray-700 bg-gray-200 rounded-full hover:bg-opacity-90 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 transition-colors duration-200">Log
+              In</a>
+            {% endif %}
+            {% if not request.partner %}
+            <a href="{% url 'marketing:get_started' %}"
+            class="inline-flex items-center justify-center px-6 py-4 font-medium text-white bg-[#0C304D] rounded-full hover:bg-opacity-90 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 transition-colors duration-200">
+            Get Started
+            </a>
+            {% endif %}
+          </li>
+          {% else %}
+          <li class="py-4">
+            {% include 'partials/user_menu.html' %}
+          </li>
+          {% endif %}
+        </ul>
+
+        <!-- Mobile Menu -->
+        <ul
+          class="flex flex-col p-4 md:p-0 mt-4 border border-gray-100 rounded-lg bg-gray-50 md:hidden md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0 md:border-0 md:bg-white dark:bg-gray-800 md:dark:bg-gray-900 dark:border-gray-700">
+          <li class="py-4">
+            <a href="{% url 'marketing:nonprofits' %}"
+              class="block py-2 px-3 text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-blue-500 md:dark:hover:bg-transparent dark:border-gray-700"
+              aria-current="page">Get Support</a>
+          </li>
+          <li class="py-4">
+            <a href="{% url 'marketing:volunteers' %}"
+              id="mega-menu-full-dropdown-button"
+              class="flex items-center justify-between w-full py-2 px-3 text-gray-900 rounded md:w-auto hover:bg-gray-100 md:hover:bg-transparent md:border-0 md:hover:text-blue-600 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-blue-500 md:dark:hover:bg-transparent dark:border-gray-700">Give Back</a>
+          </li>
+          <li class="py-4">
+            <a href="{% url 'marketing:companies' %}"
+              class="block py-2 px-3 text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-blue-500 md:dark:hover:bg-transparent dark:border-gray-700">Build
+              a Program</a>
+          </li>
+          <li class="py-4">
+            <a href="{% url 'marketing:resources' %}"
+              class="block py-2 px-3 text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-blue-500 md:dark:hover:bg-transparent dark:border-gray-700">Resources</a>
+          </li>
+          <li class="py-4">
+            <a href="{% url 'opportunity:index' %}"
+              class="block py-2 px-3 text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-blue-500 md:dark:hover:bg-transparent dark:border-gray-700">Opportunities</a>
+          </li>
+          <li class="py-4">
+            <a href="{% url 'marketing:about' %}"
+              class="block py-2 px-3 text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-blue-500 md:dark:hover:bg-transparent dark:border-gray-700">About</a>
+          </li>
+          {% if not user.is_authenticated %}
+          <li>
+            {% if request.partner and request.partner.saml_sign_in_uri %}
+            <a href="{% url 'registration:saml_login' %}"
+                class="inline-flex items-center justify-center px-6 py-4 font-medium text-gray-700 bg-gray-200 rounded-full hover:bg-opacity-90 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 transition-colors duration-200">
+              Log In
+            </a>
+            {% else %}
+            <a href="{% url 'login' %}"
+                class="inline-flex items-center justify-center px-6 py-4 font-medium text-gray-700 bg-gray-200 rounded-full hover:bg-opacity-90 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 transition-colors duration-200">Log
+              In</a>
+            {% endif %}
+            <a href="{% url 'marketing:get_started' %}"
+            class="inline-flex items-center justify-center px-6 py-4 font-medium text-white bg-[#0C304D] rounded-full hover:bg-opacity-90 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 transition-colors duration-200">
+            Get Started
+            </a>
+          </li>
+          {% else %}
+          <li class="py-4">
+            <a href="{% url 'dashboard:index' %}"
+              class="block py-2 px-3 text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-blue-500 md:dark:hover:bg-transparent dark:border-gray-700">Dashboard</a>
+          </li>
+          {% endif %}
+        </ul>
+      </div>
+    </div>
+
+    <div id="full-dropdown-get-support"
+      class="before:hover:block hidden md:w-[947px]  max-w-full h-fit md:h-[500px] shrink-0 rounded-md bg-white border border-[#BEC4CF] shadow-lg p-3 md:pt-[30px] md:px-[49px] md:pb-[30px] -left-20 top-[100%] transform translate-y-1 z-[100]">
+      <div class="w-full h-full md:flex">
+        <div class="md:w-[45%] flex-grow flex flex-col md:pr-12">
+          <a href="{% url 'marketing:nonprofits' %}" role="button"
+            class="text-text-primary font-serif text-[24px] leading-[125%]">Nonprofits</a>
+          <a href="{% url 'marketing:nonprofits' %}" role="button"
+            class="text-text-secondary text-[16px] leading-[140%] font-normal font-serif">We connect nonprofits with
+            volunteers who donate their professional expertise in support of your mission.</a>
+          <div class="md:w-[391px] flex flex-col items-start cursor-pointer">
+            <a href="{% url 'marketing:taproot_plus' %}"
+              class="md:w-[350px] flex py-3 px-4 items-center gap-3 rounded-md hover:bg-[#F2F4F8]" role="button">
+              <p class="text-text-primary font-sans text-[15px] font-semibold leading-[140%]">How It Works
+              </p>
+            </a>
+            <a href="{% url 'event:index' %}"
+              class="md:w-[350px] flex py-3 px-4 items-center gap-3 rounded-md hover:bg-[#F2F4F8]" role="button">
+              <p class="text-text-primary font-sans text-[15px] font-semibold leading-[140%]">Events</p>
+            </a>
+            <a href="{% url 'marketing:nonprofits' %}#faqs"
+              class="md:w-[350px] flex py-3 px-4 items-center gap-3 rounded-md hover:bg-[#F2F4F8]" role="button">
+              <p class="text-text-primary font-sans text-[15px] font-semibold leading-[140%]">FAQs</p>
+            </a>
+            <a href="{% url 'marketing:success_stories' %}"
+              class="md:w-[350px] flex py-3 px-4 items-center gap-3 rounded-md hover:bg-[#F2F4F8]" role="button">
+              <p class="text-text-primary font-sans text-[15px] font-semibold leading-[140%]">Success
+                Stories</p>
+            </a>
+            <a href="{% url 'marketing:research' %}" role="button"
+              class="md:w-[350px] flex py-3 px-4 items-center gap-3 rounded-md hover:bg-[#F2F4F8]">
+              <p class="text-text-primary font-sans text-[15px] font-semibold leading-[140%]">Tools &
+                Research</p>
+            </a>
+          </div>
+          <a href="{% url 'marketing:get_started' %}" role="button"
+            class="px-6 py-3 font-semibold bg-white border border-[#BEC4CF] border-solid rounded-full text-text-primary md:w-[172px] mt-1 text-center">
+            Request Support
+          </a>
+          <p class="mt-auto md:w-[382px] font-sans text-[15px] font-medium leading-[140%]">We also provide
+            small business support! <a role="button" href="{% url 'marketing:smallbusinesses' %}"
+              class="text-brand-blue font-sans font-semibold underline cursor-pointer">Learn More</a></p>
+        </div>
+        <div class="w-px h-[85%] bg-[#BEC4CF] hidden md:block"></div>
+        <div class="md:w-[45%] flex-grow flex flex-col md:pl-12">
+          <p class="text-text-primary font-serif text-[24px] leading-[125%]">Get help in these areas: </p>
+          <div class="md:w-[391px] flex flex-col items-start cursor-pointer">
+            <a href="{% url 'marketing:finance' %}" role="button"
+              class="md:w-[350px] flex py-2 px-4 items-center gap-3 rounded-md hover:bg-[#F2F4F8]">
+              <p class="text-text-primary font-sans text-[15px] font-semibold leading-[140%]">Accounting &
+                Finance</p>
+            </a>
+            <a href="{% url 'marketing:business_plan' %}"
+              class="md:w-[350px] flex py-2 px-4 items-center gap-3 rounded-md hover:bg-[#F2F4F8]" role="button">
+              <p class="text-text-primary font-sans text-[15px] font-semibold leading-[140%]">Business
+                Planning & Development</p>
+            </a>
+            <a href="{% url 'marketing:design_creative' %}"
+              class="md:w-[350px] flex py-2 px-4 items-center gap-3 rounded-md hover:bg-[#F2F4F8]" role="button">
+              <p class="text-text-primary font-sans text-[15px] font-semibold leading-[140%]">Design &
+                Creative</p>
+            </a>
+            <a href="{% url 'marketing:leadership' %}"
+              class="md:w-[350px] flex py-2 px-4 items-center gap-3 rounded-md hover:bg-[#F2F4F8]" role="button">
+              <p class="text-text-primary font-sans text-[15px] font-semibold leading-[140%]">HR &
+                Leadership Development</p>
+            </a>
+            <a href="{% url 'marketing:information_technology' %}"
+              class="md:w-[350px] flex py-2 px-4 items-center gap-3 rounded-md hover:bg-[#F2F4F8]" role="button">
+              <p class="text-text-primary font-sans text-[15px] font-semibold leading-[140%]">Information
+                Technology</p>
+            </a>
+            <a href="{% url 'marketing:marketing_communication' %}"
+              class="md:w-[350px] flex py-2 px-4 items-center gap-3 rounded-md hover:bg-[#F2F4F8]" role="button">
+              <p class="text-text-primary font-sans text-[15px] font-semibold leading-[140%]">Marketing &
+                Communications</p>
+            </a>
+            <a href="{% url 'marketing:operation_analytics' %}"
+              class="md:w-[350px] flex py-2 px-4 items-center gap-3 rounded-md hover:bg-[#F2F4F8]" role="button">
+              <p class="text-text-primary font-sans text-[15px] font-semibold leading-[140%]">Operations &
+                Analytics</p>
+            </a>
+            <a href="{% url 'marketing:software_engineering' %}"
+              class="md:w-[350px] flex py-2 px-4 items-center gap-3 rounded-md hover:bg-[#F2F4F8]" role="button">
+              <p class="text-text-primary font-sans text-[15px] font-semibold leading-[140%]">Software
+                Engineering</p>
+            </a>
+            <a href="{% url 'marketing:writing' %}"
+              class="md:w-[350px] flex py-2 px-4 items-center gap-3 rounded-md hover:bg-[#F2F4F8]" role="button">
+              <p class="text-text-primary font-sans text-[15px] font-semibold leading-[140%]">Writing</p>
+            </a>
+          </div>
+          <p class="mt-auto md:w-[382px] font-sans text-[15px] font-medium leading-[140%]">Explore our full
+            <a role="button" href="{% url 'marketing:build_program' %}"
+              class="text-brand-blue font-sans font-semibold underline cursor-pointer">Pro Bono
+              Menu</a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div id="full-dropdown-build-program"
+      class="absolute hidden group-hover:block w-[372px]  max-w-full h-[371px] shrink-0 rounded-md bg-white border border-[#BEC4CF] shadow-lg p-9 -left-20 top-[100%] transform translate-y-1">
+      <div class="w-full h-full flex flex-col gap-2.5">
+        <div class="flex w-[300px] pb-6 justify-center items-center gap-2.5 border-b border-[#BEC4CF]">
+          <p class="text-text-secondary text-[16px] font-serif leading-[140%]">Partner with Taproot for
+            customized programming that engages employees and provides transformational support to community
+            members.</p>
+        </div>
+        <div class="flex flex-col items-start gap-2">
+          <a role="button" href="{% url 'marketing:companies' %}"
+            class="w-[300px] flex py-3 px-4 gap-3 items-center rounded-md cursor-pointer hover:bg-[#F2F4F8]">
+            <p class="text-text-primary font-sans text-[18px] font-semibold leading-[145%] ">Corporate
+              Skills-Based Volunteering</p>
+          </a>
+          <a role="button" href="{% url 'marketing:grantmakers' %}"
+            class="w-[300px] flex py-3 px-4 items-center gap-3 rounded-md  cursor-pointer hover:bg-[#F2F4F8]">
+            <p class="text-text-primary font-sans text-[18px] font-semibold leading-[145%]">Grantmaker
+              Programming</p>
+          </a>
+        </div>
+      </div>
+    </div>
+
+
+    <div id="full-dropdown-resources"
+      class="z-10 hidden before:hover:block w-[372px] max-w-full h-[507px] shrink-0 rounded-md bg-white border border-[#BEC4CF] shadow-lg p-9 -left-20 top-[100%] transform translate-y-1">
+      <div class="w-full h-full flex flex-col gap-2.5">
+        <div class="flex w-[300px] pb-6 justify-center items-center gap-2.5 border-b border-[#BEC4CF]">
+          <p class="text-text-secondary text-[16px] font-serif leading-[140%]">Our tools and research are the
+            industry standard for high-impact skills-based volunteerism.</p>
+        </div>
+        <div class="flex flex-col items-start gap-2">
+          <a href="{% url 'blog:index' %}" role="button"
+            class="w-[300px] flex py-3 px-4 items-center gap-3 rounded-md  cursor-pointer hover:bg-[#F2F4F8]">
+            <p class="text-text-primary font-sans text-[18px] font-semibold leading-[145%]">Blog</p>
+          </a>
+          <a href="{% url 'event:index' %}" role="button"
+            class="w-[300px] flex py-3 px-4 items-center gap-3 rounded-md  cursor-pointer hover:bg-[#F2F4F8]">
+            <p class="text-text-primary font-sans text-[18px] font-semibold leading-[145%]">Events</p>
+          </a>
+          <a href="{% url 'marketing:faq' %}" role="button"
+            class="w-[300px] flex py-3 px-4 items-center gap-3 rounded-md  cursor-pointer hover:bg-[#F2F4F8]">
+            <p class="text-text-primary font-sans text-[18px] font-semibold leading-[145%]">FAQs</p>
+          </a>
+          <a href="{% url 'marketing:success_stories' %}" role="button"
+            class="w-[300px] flex py-3 px-4 items-center gap-3 rounded-md  cursor-pointer hover:bg-[#F2F4F8]">
+            <p class="text-text-primary font-sans text-[18px] font-semibold leading-[145%]">Success Stories
+            </p>
+          </a>
+          <a href="{% url 'marketing:research' %}" role="button"
+            class="w-[300px] flex py-3 px-4 items-center gap-3 rounded-md  cursor-pointer hover:bg-[#F2F4F8]">
+            <p class="text-text-primary font-sans text-[18px] font-semibold leading-[145%]">Tools & Research
+            </p>
+          </a>
+          <a href="{% url 'marketing:webinars' %}" role="button"
+            class="w-[300px] flex py-3 px-4 items-center gap-3 rounded-md  cursor-pointer hover:bg-[#F2F4F8]">
+            <p class="text-text-primary font-sans text-[18px] font-semibold leading-[145%]">Webinar
+              Recordings</p>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div id="full-dropdown-give-back"
+      class="z-[100] hidden before:hover:block md:w-[947px] max-w-full min-h-[500px] h-fit shrink-0 rounded-md bg-white border border-[#BEC4CF] shadow-lg p-3 md:pt-[30px] md:px-[49px] md:pb-[30px] -left-20 top-[100%] transform translate-y-1">
+      <div class="w-full h-full md:flex">
+        <div class="md:w-[45%] flex-grow flex flex-col md:pr-12">
+          <a href="{% url 'marketing:volunteers' %}" role="button"
+            class="text-text-primary font-serif text-[24px] leading-[125%]">Volunteer</a>
+          <a href="{% url 'marketing:volunteers' %}" role="button"
+            class="text-text-secondary text-[16px] leading-[140%] font-normal font-serif">Make a difference by
+            donating what you're great at. We have hundreds of opportunities to volunteer your skills in
+            support of causes you care about.</a>
+          <div class="md:w-[391px] flex flex-col items-start cursor-pointer">
+            <a href="{% url 'marketing:taproot_plus' %}"
+              class="md:w-[350px] flex py-3 px-4 items-center gap-3 rounded-md hover:bg-[#F2F4F8]" role="button">
+              <p class="text-text-primary font-sans text-[15px] font-semibold leading-[140%]">How It Works
+              </p>
+            </a>
+            <a href="{% url 'event:index' %}"
+              class="md:w-[350px] flex py-3 px-4 items-center gap-3 rounded-md hover:bg-[#F2F4F8]" role="button">
+              <p class="text-text-primary font-sans text-[15px] font-semibold leading-[140%]">Events</p>
+            </a>
+            <a href="{% url 'marketing:faq' %}"
+              class="md:w-[350px] flex py-3 px-4 items-center gap-3 rounded-md hover:bg-[#F2F4F8]" role="button">
+              <p class="text-text-primary font-sans text-[15px] font-semibold leading-[140%]">FAQs</p>
+            </a>
+            <a href="{% url 'marketing:success_stories' %}"
+              class="md:w-[350px] flex py-3 px-4 items-center gap-3 rounded-md hover:bg-[#F2F4F8]" role="button">
+              <p class="text-text-primary font-sans text-[15px] font-semibold leading-[140%]">Success
+                Stories</p>
+            </a>
+            <a href="{% url 'marketing:research' %}" role="button"
+              class="md:w-[350px] flex py-3 px-4 items-center gap-3 rounded-md hover:bg-[#F2F4F8]">
+              <p class="text-text-primary font-sans text-[15px] font-semibold leading-[140%]">Tools &
+                Research</p>
+            </a>
+          </div>
+          <a href="{% url 'registration:signup_with_role' role='volunteer' %}" role="button"
+            class="px-6 py-3 font-semibold bg-white border border-[#BEC4CF] border-solid rounded-full text-text-primary w-fit md:min-w-[262px] mt-1 whitespace-nowrap">
+            Create Your Volunteer Profile
+          </a>
+          <p class="md:w-[400px] font-sans text-[15px] font-medium leading-[140%] mt-4">Interested in
+            supporting volunteerism and nonprofit capacity-building? <a href="{% url 'marketing:support_taproot' %}"
+              role="button" class="text-brand-blue font-sans font-semibold underline cursor-pointer">Learn how to invest
+              in Taproot's mission.</a></p>
+        </div>
+        <div class="w-px h-[85%] bg-[#BEC4CF] hidden md:block"></div>
+        <div class="md:w-[45%] flex-grow flex flex-col md:pl-12">
+          <p class="text-text-primary font-serif text-[24px] leading-[125%]">Give help in these areas: </p>
+          <div class="md:w-[391px] flex flex-col items-start cursor-pointer">
+            <a href="{% url 'marketing:finance' %}" role="button"
+              class="md:w-[350px] flex py-2 px-4 items-center gap-3 rounded-md hover:bg-[#F2F4F8]">
+              <p class="text-text-primary font-sans text-[15px] font-semibold leading-[140%]">Accounting &
+                Finance</p>
+            </a>
+            <a href="{% url 'marketing:business_plan' %}"
+              class="md:w-[350px] flex py-2 px-4 items-center gap-3 rounded-md hover:bg-[#F2F4F8]" role="button">
+              <p class="text-text-primary font-sans text-[15px] font-semibold leading-[140%]">Business
+                Planning & Development</p>
+            </a>
+            <a href="{% url 'marketing:design_creative' %}"
+              class="md:w-[350px] flex py-2 px-4 items-center gap-3 rounded-md hover:bg-[#F2F4F8]" role="button">
+              <p class="text-text-primary font-sans text-[15px] font-semibold leading-[140%]">Design &
+                Creative</p>
+            </a>
+            <a href="{% url 'marketing:leadership' %}"
+              class="md:w-[350px] flex py-2 px-4 items-center gap-3 rounded-md hover:bg-[#F2F4F8]" role="button">
+              <p class="text-text-primary font-sans text-[15px] font-semibold leading-[140%]">HR &
+                Leadership Development</p>
+            </a>
+            <a href="{% url 'marketing:information_technology' %}"
+              class="md:w-[350px] flex py-2 px-4 items-center gap-3 rounded-md hover:bg-[#F2F4F8]" role="button">
+              <p class="text-text-primary font-sans text-[15px] font-semibold leading-[140%]">Information
+                Technology</p>
+            </a>
+            <a href="{% url 'marketing:marketing_communication' %}"
+              class="md:w-[350px] flex py-2 px-4 items-center gap-3 rounded-md hover:bg-[#F2F4F8]" role="button">
+              <p class="text-text-primary font-sans text-[15px] font-semibold leading-[140%]">Marketing &
+                Communications</p>
+            </a>
+            <a href="{% url 'marketing:operation_analytics' %}"
+              class="md:w-[350px] flex py-2 px-4 items-center gap-3 rounded-md hover:bg-[#F2F4F8]" role="button">
+              <p class="text-text-primary font-sans text-[15px] font-semibold leading-[140%]">Operations &
+                Analytics</p>
+            </a>
+            <a href="{% url 'marketing:software_engineering' %}"
+              class="md:w-[350px] flex py-2 px-4 items-center gap-3 rounded-md hover:bg-[#F2F4F8]" role="button">
+              <p class="text-text-primary font-sans text-[15px] font-semibold leading-[140%]">Software
+                Engineering</p>
+            </a>
+            <a href="{% url 'marketing:writing' %}"
+              class="md:w-[350px] flex py-2 px-4 items-center gap-3 rounded-md hover:bg-[#F2F4F8]" role="button">
+              <p class="text-text-primary font-sans text-[15px] font-semibold leading-[140%]">Writing</p>
+            </a>
+            <a href="{% url 'opportunity:index' %}" role="button"
+              class="px-6 py-3 font-semibold bg-white border border-[#BEC4CF] border-solid rounded-full text-text-primary md:w-[287px] mt-2">
+              Browse Volunteer Opportunities
+          </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="full-dropdown-about"
+    class="z-[100] hidden before:hover:block w-[372px]  max-w-full h-[615px] shrink-0 rounded-md bg-white border border-[#BEC4CF] shadow-lg p-9 -left-20 top-[100%] transform translate-y-1">
+    <div class="w-full h-full flex flex-col gap-2.5">
+      <div class="flex w-[300px] pb-6 justify-center items-center gap-2.5 border-b border-[#BEC4CF]">
+        <p class="text-text-secondary text-[16px] font-serif leading-[140%]">Get to know our nonprofit
+          and
+          the people making our world-class programming possible.</p>
+      </div>
+      <div class="flex flex-col items-start gap-2">
+        <a href="{% url 'marketing:about' %}" role="button"
+          class="w-[300px] flex py-3 px-4 items-center gap-3 rounded-md  cursor-pointer hover:bg-[#F2F4F8]">
+          <p class="text-text-primary font-sans text-[18px] font-semibold leading-[145%]">About Us</p>
+        </a>
+        <a href="{% url 'marketing:board' %}" role="button"
+          class="w-[300px] flex py-3 px-4 items-center gap-3 rounded-md  cursor-pointer hover:bg-[#F2F4F8]">
+          <p class="text-text-primary font-sans text-[18px] font-semibold leading-[145%]">Board</p>
+        </a>
+        <a href="{% url 'marketing:careers' %}" role="button"
+          class="w-[300px] flex py-3 px-4 items-center gap-3 rounded-md  cursor-pointer hover:bg-[#F2F4F8]">
+          <p class="text-text-primary font-sans text-[18px] font-semibold leading-[145%]">Careers</p>
+        </a>
+        <a role="button" href="{% url 'marketing:contact' %}"
+          class="w-[300px] flex py-3 px-4 items-center gap-3 rounded-md  cursor-pointer hover:bg-[#F2F4F8]">
+          <p class="text-text-primary font-sans text-[18px] font-semibold leading-[145%]">Contact us
+          </p>
+        </a>
+        <a href="{% url 'marketing:support_taproot' %}" role="button"
+          class="w-[300px] flex py-3 px-4 items-center gap-3 rounded-md  cursor-pointer hover:bg-[#F2F4F8]">
+          <p class="text-text-primary font-sans text-[18px] font-semibold leading-[145%]">Donate
+          </p>
+        </a>
+        <a role="button" href="{% url 'marketing:partners' %}"
+          class="w-[300px] flex py-3 px-4 items-center gap-3 rounded-md  cursor-pointer hover:bg-[#F2F4F8]">
+          <p class="text-text-primary font-sans text-[18px] font-semibold leading-[145%]">Partners</p>
+        </a>
+        <a href="{% url 'marketing:press' %}" role="button"
+          class="w-[300px] flex py-3 px-4 items-center gap-3 rounded-md  cursor-pointer hover:bg-[#F2F4F8]">
+          <p class="text-text-primary font-sans text-[18px] font-semibold leading-[145%]">Press</p>
+        </a>
+        <a href="{% url 'marketing:team' %}" role="button"
+          class="w-[300px] flex py-3 px-4 items-center gap-3 rounded-md  cursor-pointer hover:bg-[#F2F4F8]">
+          <p class="text-text-primary font-sans text-[18px] font-semibold leading-[145%]">Team</p>
+        </a>
+      </div>
+    </div>
+  </div>
+  </nav>
+
+  <div class="hidden container px-4 mx-auto">
+    <header class="flex flex-col items-center justify-between py-2 lg:flex-row">
+      <div class="flex flex-col items-center gap-5 md:flex-row">
+        <div class="flex items-center">
+          <a href="{% url 'marketing:index' %}" role="button" class="hidden sm:block">
+            <svg width="128" height="34" viewBox="0 0 128 34" fill="none" xmlns="http://www.w3.org/2000/svg"
+              aria-label="Taproot" role="img">
+              <g clip-path="url(#clip0_5206_10447)">
+                <path
+                  d="M3.86979 7.14341H0V12.0784H3.86979V28.3503H9.32313V7.01586L3.86979 0.712158V7.14341ZM124.13 7.14341V0.712158L118.677 7.01586V28.3454H124.13V12.0784H128V7.14341H124.13ZM21.5709 6.6136C16.6074 6.6136 11.9112 8.63962 11.9112 13.8837L17.3646 14.1045C17.3646 11.6811 18.3939 10.7539 21.5659 10.7539C23.9363 10.7539 25.8563 11.372 25.8563 13.5747V14.2369C24.4707 14.7226 21.9222 15.1641 19.9527 15.5614L17.6714 16.0029C14.3162 16.6652 10.7879 18.6029 10.7879 22.964C10.7879 27.3251 14.1925 29.7779 18.478 29.9692C22.8872 30.1654 26.465 29.6748 29.2164 26.5156C30.4387 25.1126 31.3097 23.1749 31.3097 20.884V13.9279C31.3097 7.58001 26.4353 6.6136 21.561 6.6136H21.5709ZM25.8613 21.4629C25.8613 24.3277 22.5952 25.564 20.0517 25.564C18.0821 25.564 16.5184 24.4651 16.5184 22.7874C16.5184 20.6731 18.2157 20.0991 20.2743 19.7018L23.2682 19.0836C24.253 18.907 25.1437 18.6421 25.8613 18.2889V21.4629ZM69.5127 6.07398C65.8112 5.78946 62.1294 6.65285 59.9818 8.8015C57.9132 10.8717 56.9928 13.2116 56.9928 17.0429V28.4583H62.4461V17.8818C62.4461 13.035 65.8013 11.0924 69.5127 11.0924V6.07398ZM80.7658 6.40757C73.432 6.40757 69.1861 11.4309 69.1861 18.0878C69.1861 24.7447 73.432 29.7681 80.7658 29.7681C88.0996 29.7681 92.3455 24.7447 92.3455 18.0878C92.3455 11.4309 88.0996 6.40757 80.7658 6.40757ZM80.7658 24.8281C76.8762 24.8281 74.9067 21.5659 74.9067 18.0829C74.9067 14.5999 76.8713 11.3426 80.7658 11.3426C84.6603 11.3426 86.62 14.6048 86.62 18.0829C86.62 21.561 84.6554 24.8281 80.7658 24.8281ZM105.014 6.40757C97.68 6.40757 93.4342 11.4309 93.4342 18.0878C93.4342 24.7447 97.68 29.7681 105.014 29.7681C112.348 29.7681 116.594 24.7447 116.594 18.0878C116.594 11.4309 112.348 6.40757 105.014 6.40757ZM105.014 24.8281C101.124 24.8281 99.1547 21.5659 99.1547 18.0829C99.1547 14.5999 101.119 11.3426 105.014 11.3426C108.908 11.3426 110.873 14.6048 110.873 18.0829C110.873 21.561 108.903 24.8281 105.014 24.8281ZM44.0127 5.64229C37.2925 5.64229 33.3782 10.5675 33.299 17.1214V33.7073L38.7177 27.7371C40.2072 28.5466 41.9838 28.9979 44.0176 28.9979C50.8021 28.9979 54.7363 23.9745 54.7363 17.3176C54.7363 15.0561 54.281 12.9811 53.415 11.2298C51.7325 7.83019 48.4961 5.63739 44.0176 5.63739L44.0127 5.64229Z"
+                  fill="#0C304D" />
+              </g>
+              <defs>
+                <clipPath id="clip0_5206_10447">
+                  <rect width="128" height="33" fill="white" transform="translate(0 0.712158)" />
+                </clipPath>
+              </defs>
+            </svg>
+            <span class="sr-only">Taproot Logo</span>
+          </a>
+        </div>
+        <div>
+          <nav>
+            <ul class="flex gap-1">
+              <li
+                class="relative border-white hover:border-brand-yellow px-4 py-3.5 border-b-2 border-solid font-semibold text-text-primary group">
+                <a href="{% url 'marketing:nonprofits' %}" role="button" class="cursor dropdown-toggle"
+                  aria-haspopup="true" aria-expanded="false">Get Support</a>
+                <!-- Dropdown Menu -->
+                <div
+                  class="before:hover:block absolute hidden w-[947px] h-[500px] shrink-0 rounded-md bg-white border border-[#BEC4CF] shadow-lg pt-[30px] px-[49px] pb-[30px] -left-20 top-[100%] transform translate-y-1 z-[100]">
+                  <div class="w-full h-full flex">
+                    <div class="w-[45%] flex-grow flex flex-col pr-12">
+                      <a href="{% url 'marketing:nonprofits' %}" role="button"
+                        class="text-text-primary font-serif text-[24px] leading-[125%]">Nonprofits</a>
+                      <a href="{% url 'marketing:nonprofits' %}" role="button"
+                        class="text-text-secondary text-[16px] leading-[140%] font-normal">We connect nonprofits with
+                        volunteers who donate their professional expertise in support of your mission.</a>
+                      <div class="w-[391px] flex flex-col items-start cursor-pointer">
+                        <a href="{% url 'marketing:taproot_plus' %}"
+                          class="w-[350px] flex py-3 px-4 items-center gap-3 rounded-md hover:bg-[#F2F4F8]"
+                          role="button">
+                          <p class="text-text-primary font-sans text-[15px] font-semibold leading-[140%]">How It Works
+                          </p>
+                        </a>
+                        <a href="{% url 'event:index' %}"
+                          class="w-[350px] flex py-3 px-4 items-center gap-3 rounded-md hover:bg-[#F2F4F8]"
+                          role="button">
+                          <p class="text-text-primary font-sans text-[15px] font-semibold leading-[140%]">Events</p>
+                        </a>
+                        <a href="{% url 'marketing:faq' %}"
+                          class="w-[350px] flex py-3 px-4 items-center gap-3 rounded-md hover:bg-[#F2F4F8]"
+                          role="button">
+                          <p class="text-text-primary font-sans text-[15px] font-semibold leading-[140%]">FAQs</p>
+                        </a>
+                        <a href="{% url 'marketing:success_stories' %}"
+                          class="w-[350px] flex py-3 px-4 items-center gap-3 rounded-md hover:bg-[#F2F4F8]"
+                          role="button">
+                          <p class="text-text-primary font-sans text-[15px] font-semibold leading-[140%]">Success
+                            Stories</p>
+                        </a>
+                        <a href="{% url 'marketing:research' %}" role="button"
+                          class="w-[350px] flex py-3 px-4 items-center gap-3 rounded-md hover:bg-[#F2F4F8]">
+                          <p class="text-text-primary font-sans text-[15px] font-semibold leading-[140%]">Tools &
+                            Research</p>
+                        </a>
+                      </div>
+                      <a href="{% url 'marketing:get_started' %}" role="button"
+                        class="px-6 py-3 font-semibold bg-white border border-[#BEC4CF] border-solid rounded-full text-text-primary md:w-[172px] mt-1 text-center">
+                        Request Support
+                      </a>
+                      <p class="mt-auto w-[382px] font-sans text-[15px] font-medium leading-[140%]">We also provide
+                        small business support! <a role="button" href="{% url 'marketing:smallbusinesses' %}"
+                          class="text-brand-blue font-sans font-semibold underline cursor-pointer">Learn More</a></p>
+                    </div>
+                    <div class="w-px h-[85%] bg-[#BEC4CF]"></div>
+                    <div class="w-[45%] flex-grow flex flex-col pl-12">
+                      <p class="text-text-primary font-serif text-[24px] leading-[125%]">Get help in these areas: </p>
+                      <div class="w-[391px] flex flex-col items-start cursor-pointer">
+                        <a href="{% url 'marketing:finance' %}" role="button"
+                          class="w-[350px] flex py-2 px-4 items-center gap-3 rounded-md hover:bg-[#F2F4F8]">
+                          <p class="text-text-primary font-sans text-[15px] font-semibold leading-[140%]">Accounting &
+                            Finance</p>
+                        </a>
+                        <a href="{% url 'marketing:business_plan' %}"
+                          class="w-[350px] flex py-2 px-4 items-center gap-3 rounded-md hover:bg-[#F2F4F8]"
+                          role="button">
+                          <p class="text-text-primary font-sans text-[15px] font-semibold leading-[140%]">Business
+                            Planning & Development</p>
+                        </a>
+                        <a href="{% url 'marketing:design_creative' %}"
+                          class="w-[350px] flex py-2 px-4 items-center gap-3 rounded-md hover:bg-[#F2F4F8]"
+                          role="button">
+                          <p class="text-text-primary font-sans text-[15px] font-semibold leading-[140%]">Design &
+                            Creative</p>
+                        </a>
+                        <a href="{% url 'marketing:leadership' %}"
+                          class="w-[350px] flex py-2 px-4 items-center gap-3 rounded-md hover:bg-[#F2F4F8]"
+                          role="button">
+                          <p class="text-text-primary font-sans text-[15px] font-semibold leading-[140%]">HR &
+                            Leadership Development</p>
+                        </a>
+                        <a href="{% url 'marketing:information_technology' %}"
+                          class="w-[350px] flex py-2 px-4 items-center gap-3 rounded-md hover:bg-[#F2F4F8]"
+                          role="button">
+                          <p class="text-text-primary font-sans text-[15px] font-semibold leading-[140%]">Information
+                            Technology</p>
+                        </a>
+                        <a href="{% url 'marketing:marketing_communication' %}"
+                          class="w-[350px] flex py-2 px-4 items-center gap-3 rounded-md hover:bg-[#F2F4F8]"
+                          role="button">
+                          <p class="text-text-primary font-sans text-[15px] font-semibold leading-[140%]">Marketing &
+                            Communications</p>
+                        </a>
+                        <a href="{% url 'marketing:operation_analytics' %}"
+                          class="w-[350px] flex py-2 px-4 items-center gap-3 rounded-md hover:bg-[#F2F4F8]"
+                          role="button">
+                          <p class="text-text-primary font-sans text-[15px] font-semibold leading-[140%]">Operations &
+                            Analytics</p>
+                        </a>
+                        <a href="{% url 'marketing:software_engineering' %}"
+                          class="w-[350px] flex py-2 px-4 items-center gap-3 rounded-md hover:bg-[#F2F4F8]"
+                          role="button">
+                          <p class="text-text-primary font-sans text-[15px] font-semibold leading-[140%]">Software
+                            Engineering</p>
+                        </a>
+                        <a href="{% url 'marketing:writing' %}"
+                          class="w-[350px] flex py-2 px-4 items-center gap-3 rounded-md hover:bg-[#F2F4F8]"
+                          role="button">
+                          <p class="text-text-primary font-sans text-[15px] font-semibold leading-[140%]">Writing</p>
+                        </a>
+                      </div>
+                      <p class="mt-auto w-[382px] font-sans text-[15px] font-medium leading-[140%]">Explore our full
+                        <a role="button" href="{% url 'marketing:build_program' %}"
+                          class="text-brand-blue font-sans font-semibold underline cursor-pointer">Pro Bono
+                          Menu</a>
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              <li
+                class="relative border-white hover:border-brand-yellow px-4 py-3.5 border-b-2 border-solid font-semibold text-text-primary group">
+                <a href="{% url 'marketing:volunteers' %}" class="cursor dropdown-toggle" aria-haspopup="true"
+                  role="button" aria-expanded="false">Give Back</a>
+                <!-- Dropdown Menu -->
+                <div
+                  class="z-[100] absolute hidden before:hover:block w-[947px] min-h-[500px] h-fit shrink-0 rounded-md bg-white border border-[#BEC4CF] shadow-lg pt-[30px] px-[49px] pb-[30px] -left-20 top-[100%] transform translate-y-1">
+                  <div class="w-full h-full flex">
+                    <div class="w-[45%] flex-grow flex flex-col pr-12">
+                      <a href="{% url 'marketing:volunteers' %}" role="button"
+                        class="text-text-primary font-serif text-[24px] leading-[125%]">Volunteer</a>
+                      <a href="{% url 'marketing:volunteers' %}" role="button"
+                        class="text-text-secondary text-[16px] leading-[140%] font-normal">Make a difference by
+                        donating what you're great at. We have hundreds of opportunities to volunteer your skills in
+                        support of causes you care about.</a>
+                      <div class="w-[391px] flex flex-col items-start cursor-pointer">
+                        <a href="{% url 'marketing:taproot_plus' %}"
+                          class="w-[350px] flex py-3 px-4 items-center gap-3 rounded-md hover:bg-[#F2F4F8]"
+                          role="button">
+                          <p class="text-text-primary font-sans text-[15px] font-semibold leading-[140%]">How It Works
+                          </p>
+                        </a>
+                        <a href="{% url 'event:index' %}"
+                          class="w-[350px] flex py-3 px-4 items-center gap-3 rounded-md hover:bg-[#F2F4F8]"
+                          role="button">
+                          <p class="text-text-primary font-sans text-[15px] font-semibold leading-[140%]">Events</p>
+                        </a>
+                        <a href="{% url 'marketing:faq' %}"
+                          class="w-[350px] flex py-3 px-4 items-center gap-3 rounded-md hover:bg-[#F2F4F8]"
+                          role="button">
+                          <p class="text-text-primary font-sans text-[15px] font-semibold leading-[140%]">FAQs</p>
+                        </a>
+                        <a href="{% url 'marketing:success_stories' %}"
+                          class="w-[350px] flex py-3 px-4 items-center gap-3 rounded-md hover:bg-[#F2F4F8]"
+                          role="button">
+                          <p class="text-text-primary font-sans text-[15px] font-semibold leading-[140%]">Success
+                            Stories</p>
+                        </a>
+                        <a href="{% url 'marketing:research' %}" role="button"
+                          class="w-[350px] flex py-3 px-4 items-center gap-3 rounded-md hover:bg-[#F2F4F8]">
+                          <p class="text-text-primary font-sans text-[15px] font-semibold leading-[140%]">Tools &
+                            Research</p>
+                        </a>
+                      </div>
+                      <a href="{% url 'marketing:get_started' %}" role="button"
+                        class="px-6 py-3 font-semibold bg-white border border-[#BEC4CF] border-solid rounded-full text-text-primary w-fit min-w-[262px] mt-1 whitespace-nowrap">
+                        Create Your Volunteer Profile
+                      </a>
+                      <p class="w-[400px] font-sans text-[15px] font-medium leading-[140%] mt-4">Interested in
+                        supporting volunteerism and nonprofit capacity-building? <a
+                          href="{% url 'marketing:support_taproot' %}" role="button"
+                          class="text-brand-blue font-sans font-semibold underline cursor-pointer">Learn how to invest
+                          in Taproot's mission.</a></p>
+                    </div>
+                    <div class="w-px h-[85%] bg-[#BEC4CF]"></div>
+                    <div class="w-[45%] flex-grow flex flex-col pl-12">
+                      <p class="text-text-primary font-serif text-[24px] leading-[125%]">Give help in these areas: </p>
+                      <div class="w-[391px] flex flex-col items-start cursor-pointer">
+                        <a href="{% url 'marketing:finance' %}" role="button"
+                          class="w-[350px] flex py-2 px-4 items-center gap-3 rounded-md hover:bg-[#F2F4F8]">
+                          <p class="text-text-primary font-sans text-[15px] font-semibold leading-[140%]">Accounting &
+                            Finance</p>
+                        </a>
+                        <a href="{% url 'marketing:business_plan' %}"
+                          class="w-[350px] flex py-2 px-4 items-center gap-3 rounded-md hover:bg-[#F2F4F8]"
+                          role="button">
+                          <p class="text-text-primary font-sans text-[15px] font-semibold leading-[140%]">Business
+                            Planning & Development</p>
+                        </a>
+                        <a href="{% url 'marketing:design_creative' %}"
+                          class="w-[350px] flex py-2 px-4 items-center gap-3 rounded-md hover:bg-[#F2F4F8]"
+                          role="button">
+                          <p class="text-text-primary font-sans text-[15px] font-semibold leading-[140%]">Design &
+                            Creative</p>
+                        </a>
+                        <a href="{% url 'marketing:leadership' %}"
+                          class="w-[350px] flex py-2 px-4 items-center gap-3 rounded-md hover:bg-[#F2F4F8]"
+                          role="button">
+                          <p class="text-text-primary font-sans text-[15px] font-semibold leading-[140%]">HR &
+                            Leadership Development</p>
+                        </a>
+                        <a href="{% url 'marketing:information_technology' %}"
+                          class="w-[350px] flex py-2 px-4 items-center gap-3 rounded-md hover:bg-[#F2F4F8]"
+                          role="button">
+                          <p class="text-text-primary font-sans text-[15px] font-semibold leading-[140%]">Information
+                            Technology</p>
+                        </a>
+                        <a href="{% url 'marketing:marketing_communication' %}"
+                          class="w-[350px] flex py-2 px-4 items-center gap-3 rounded-md hover:bg-[#F2F4F8]"
+                          role="button">
+                          <p class="text-text-primary font-sans text-[15px] font-semibold leading-[140%]">Marketing &
+                            Communications</p>
+                        </a>
+                        <a href="{% url 'marketing:operation_analytics' %}"
+                          class="w-[350px] flex py-2 px-4 items-center gap-3 rounded-md hover:bg-[#F2F4F8]"
+                          role="button">
+                          <p class="text-text-primary font-sans text-[15px] font-semibold leading-[140%]">Operations &
+                            Analytics</p>
+                        </a>
+                        <a href="{% url 'marketing:software_engineering' %}"
+                          class="w-[350px] flex py-2 px-4 items-center gap-3 rounded-md hover:bg-[#F2F4F8]"
+                          role="button">
+                          <p class="text-text-primary font-sans text-[15px] font-semibold leading-[140%]">Software
+                            Engineering</p>
+                        </a>
+                        <a href="{% url 'marketing:writing' %}"
+                          class="w-[350px] flex py-2 px-4 items-center gap-3 rounded-md hover:bg-[#F2F4F8]"
+                          role="button">
+                          <p class="text-text-primary font-sans text-[15px] font-semibold leading-[140%]">Writing</p>
+                        </a>
+                        <a href="{% url 'opportunity:index' %}" role="button"
+                          class="px-6 py-3 font-semibold bg-white border border-[#BEC4CF] border-solid rounded-full text-text-primary w-[287px] mt-2">
+                          Browse Volunteer Opportunities
+                      </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              <li
+                class=" z-[100] relative border-white hover:border-brand-yellow px-4 py-3.5 border-b-2 border-solid font-semibold text-text-primary group">
+                <a href="{% url 'marketing:companies' %}" class="cursor dropdown-toggle" aria-haspopup="true"
+                  role="button" aria-expanded="false">Build a Program</a>
+                <!-- Dropdown Menu -->
+                <div
+                  class="absolute hidden group-hover:block w-[372px] h-[371px] shrink-0 rounded-md bg-white border border-[#BEC4CF] shadow-lg p-9 -left-20 top-[100%] transform translate-y-1">
+                  <div class="w-full h-full flex flex-col gap-2.5">
+                    <div class="flex w-[300px] pb-6 justify-center items-center gap-2.5 border-b border-[#BEC4CF]">
+                      <p class="text-text-secondary text-[16px] leading-[140%] font-normal">Partner with Taproot for
+                        customized programming that engages employees and provides transformational support to community
+                        members.</p>
+                    </div>
+                    <div class="flex flex-col items-start gap-2">
+                      <a role="button" href="{% url 'marketing:companies' %}"
+                        class="w-[300px] flex py-3 px-4 gap-3 items-center rounded-md cursor-pointer hover:bg-[#F2F4F8]">
+                        <p class="text-text-primary font-sans text-[18px] font-semibold leading-[145%] ">Corporate
+                          Skills-Based Volunteering</p>
+                      </a>
+                      <a role="button" href="{% url 'marketing:grantmakers' %}"
+                        class="w-[300px] flex py-3 px-4 items-center gap-3 rounded-md  cursor-pointer hover:bg-[#F2F4F8]">
+                        <p class="text-text-primary font-sans text-[18px] font-semibold leading-[145%]">Grantmaker
+                          Programming</p>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              <li
+                class=" z-[100] relative border-white hover:border-brand-yellow px-4 py-3.5 border-b-2 border-solid font-semibold text-text-primary group">
+                <a href="{% url 'marketing:resources' %}" class="cursor dropdown-toggle" aria-haspopup="true" aria-expanded="false"
+                  role="button">Resources</a>
+                <!-- Dropdown Menu -->
+                <div
+                  class="absolute hidden before:hover:block w-[372px] h-[507px] shrink-0 rounded-md bg-white border border-[#BEC4CF] shadow-lg p-9 -left-20 top-[100%] transform translate-y-1">
+                  <div class="w-full h-full flex flex-col gap-2.5">
+                    <div class="flex w-[300px] pb-6 justify-center items-center gap-2.5 border-b border-[#BEC4CF]">
+                      <p class="text-text-primary text-[20px] font-serif leading-[135%]">Our tools and research are the
+                        industry standard for high-impact skills-based volunteerism.</p>
+                    </div>
+                    <div class="flex flex-col items-start gap-2">
+                      <a href="{% url 'blog:index' %}" role="button"
+                        class="w-[300px] flex py-3 px-4 items-center gap-3 rounded-md  cursor-pointer hover:bg-[#F2F4F8]">
+                        <p class="text-text-primary font-sans text-[18px] font-semibold leading-[145%]">Blog</p>
+                      </a>
+                      <a href="{% url 'event:index' %}" role="button"
+                        class="w-[300px] flex py-3 px-4 items-center gap-3 rounded-md  cursor-pointer hover:bg-[#F2F4F8]">
+                        <p class="text-text-primary font-sans text-[18px] font-semibold leading-[145%]">Events</p>
+                      </a>
+                      <a href="{% url 'marketing:faq' %}" role="button"
+                        class="w-[300px] flex py-3 px-4 items-center gap-3 rounded-md  cursor-pointer hover:bg-[#F2F4F8]">
+                        <p class="text-text-primary font-sans text-[18px] font-semibold leading-[145%]">FAQs</p>
+                      </a>
+                      <a href="{% url 'marketing:success_stories' %}" role="button"
+                        class="w-[300px] flex py-3 px-4 items-center gap-3 rounded-md  cursor-pointer hover:bg-[#F2F4F8]">
+                        <p class="text-text-primary font-sans text-[18px] font-semibold leading-[145%]">Success Stories
+                        </p>
+                      </a>
+                      <a href="{% url 'marketing:research' %}" role="button"
+                        class="w-[300px] flex py-3 px-4 items-center gap-3 rounded-md  cursor-pointer hover:bg-[#F2F4F8]">
+                        <p class="text-text-primary font-sans text-[18px] font-semibold leading-[145%]">Tools & Research
+                        </p>
+                      </a>
+                      <a href="{% url 'marketing:webinars' %}" role="button"
+                        class="w-[300px] flex py-3 px-4 items-center gap-3 rounded-md  cursor-pointer hover:bg-[#F2F4F8]">
+                        <p class="text-text-primary font-sans text-[18px] font-semibold leading-[145%]">Webinar
+                          Recordings</p>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              <li
+                class="z-[100] relative border-white hover:border-brand-yellow px-4 py-3.5 border-b-2 border-solid font-semibold text-text-primary group">
+                <a href="{% url 'marketing:about' %}" class="cursor dropdown-toggle" aria-haspopup="true" role="button"
+                  aria-expanded="false">About</a>
+                <!-- Dropdown Menu -->
+                <div
+                  class="absolute hidden before:hover:block w-[372px] h-[615px] shrink-0 rounded-md bg-white border border-[#BEC4CF] shadow-lg p-9 -left-20 top-[100%] transform translate-y-1">
+                  <div class="w-full h-full flex flex-col gap-2.5">
+                    <div class="flex w-[300px] pb-6 justify-center items-center gap-2.5 border-b border-[#BEC4CF]">
+                      <p class="text-text-secondary text-[16px] leading-[140%] font-normal">Get to know our nonprofit
+                        and
+                        the people making our world-class programming possible.</p>
+                    </div>
+                    <div class="flex flex-col items-start gap-2">
+                      <a href="{% url 'marketing:about' %}" role="button"
+                        class="w-[300px] flex py-3 px-4 items-center gap-3 rounded-md  cursor-pointer hover:bg-[#F2F4F8]">
+                        <p class="text-text-primary font-sans text-[18px] font-semibold leading-[145%]">About Us</p>
+                      </a>
+                      <a href="{% url 'marketing:board' %}" role="button"
+                        class="w-[300px] flex py-3 px-4 items-center gap-3 rounded-md  cursor-pointer hover:bg-[#F2F4F8]">
+                        <p class="text-text-primary font-sans text-[18px] font-semibold leading-[145%]">Board</p>
+                      </a>
+                      <a href="{% url 'marketing:careers' %}" role="button"
+                        class="w-[300px] flex py-3 px-4 items-center gap-3 rounded-md  cursor-pointer hover:bg-[#F2F4F8]">
+                        <p class="text-text-primary font-sans text-[18px] font-semibold leading-[145%]">Careers</p>
+                      </a>
+                      <a role="button" href="{% url 'marketing:contact' %}"
+                        class="w-[300px] flex py-3 px-4 items-center gap-3 rounded-md  cursor-pointer hover:bg-[#F2F4F8]">
+                        <p class="text-text-primary font-sans text-[18px] font-semibold leading-[145%]">Contact us
+                        </p>
+                      </a>
+                      <a href="{% url 'marketing:support_taproot' %}" role="button"
+                        class="w-[300px] flex py-3 px-4 items-center gap-3 rounded-md  cursor-pointer hover:bg-[#F2F4F8]">
+                        <p class="text-text-primary font-sans text-[18px] font-semibold leading-[145%]">Donate
+                        </p>
+                      </a>
+                      <a role="button" href="{% url 'marketing:partners' %}"
+                        class="w-[300px] flex py-3 px-4 items-center gap-3 rounded-md  cursor-pointer hover:bg-[#F2F4F8]">
+                        <p class="text-text-primary font-sans text-[18px] font-semibold leading-[145%]">Partners</p>
+                      </a>
+                      <a href="{% url 'marketing:press' %}" role="button"
+                        class="w-[300px] flex py-3 px-4 items-center gap-3 rounded-md  cursor-pointer hover:bg-[#F2F4F8]">
+                        <p class="text-text-primary font-sans text-[18px] font-semibold leading-[145%]">Press</p>
+                      </a>
+                      <a href="{% url 'marketing:team' %}" role="button"
+                        class="w-[300px] flex py-3 px-4 items-center gap-3 rounded-md  cursor-pointer hover:bg-[#F2F4F8]">
+                        <p class="text-text-primary font-sans text-[18px] font-semibold leading-[145%]">Team</p>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </nav>
+        </div>
+        <div>
+          <button class="relative group border-white hover:border-brand-yellow border-b-2 border-solid px-4 py-3.5"
+            aria-label="Search">
+            <svg width="20" height="21" viewBox="0 0 20 21" fill="none" xmlns="http://www.w3.org/2000/svg"
+              role="presentation">
+              <path
+                d="M14.375 8.33716C14.375 6.67955 13.7165 5.08984 12.5444 3.91774C11.3723 2.74564 9.7826 2.08716 8.125 2.08716C6.4674 2.08716 4.87769 2.74564 3.70558 3.91774C2.53348 5.08984 1.875 6.67955 1.875 8.33716C1.875 9.99476 2.53348 11.5845 3.70558 12.7566C4.87769 13.9287 6.4674 14.5872 8.125 14.5872C9.7826 14.5872 11.3723 13.9287 12.5444 12.7566C13.7165 11.5845 14.375 9.99476 14.375 8.33716ZM13.168 14.7083C11.7852 15.8059 10.0312 16.4622 8.125 16.4622C3.63672 16.4622 0 12.8254 0 8.33716C0 3.84888 3.63672 0.212158 8.125 0.212158C12.6133 0.212158 16.25 3.84888 16.25 8.33716C16.25 10.2434 15.5938 11.9973 14.4961 13.3801L19.3398 18.2239L20.0039 18.8879L18.6758 20.2122L18.0117 19.5481L13.168 14.7043V14.7083Z"
+                fill="#0C304D" />
+            </svg>
+            <div
+              class="absolute hidden group-hover:block group-hover:cursor-default w-[569px] h-[195px] shrink-0 rounded-md bg-white border border-[#BEC4CF] shadow-lg py-7 pl-7 pr-9 -left-[14dvw] top-[100%] transform translate-y-1">
+              <div class="w-full h-full flex flex-col  relative">
+                <input type="text"
+                  class="w-[474px] h-[61px] shrink-0 rounded-full border border-[#BEC4CF] outline-none focus:appearance-none appearance-none focus:outline-none focus:ring-0  text-[#9098A8] text-[20px] leading-[135%] font-serif "
+                  placeholder="Search Site..." />
+                <svg width="25" height="25" viewBox="0 0 25 25" fill="none"
+                  class="absolute top-[14%] right-[3.5dvw] cursor-pointer" xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M16.875 10.625C16.875 8.9674 16.2165 7.37769 15.0444 6.20558C13.8723 5.03348 12.2826 4.375 10.625 4.375C8.9674 4.375 7.37769 5.03348 6.20558 6.20558C5.03348 7.37769 4.375 8.9674 4.375 10.625C4.375 12.2826 5.03348 13.8723 6.20558 15.0444C7.37769 16.2165 8.9674 16.875 10.625 16.875C12.2826 16.875 13.8723 16.2165 15.0444 15.0444C16.2165 13.8723 16.875 12.2826 16.875 10.625ZM15.668 16.9961C14.2852 18.0938 12.5312 18.75 10.625 18.75C6.13672 18.75 2.5 15.1133 2.5 10.625C2.5 6.13672 6.13672 2.5 10.625 2.5C15.1133 2.5 18.75 6.13672 18.75 10.625C18.75 12.5312 18.0938 14.2852 16.9961 15.668L21.8398 20.5117L22.5039 21.1758L21.1758 22.5L20.5117 21.8359L15.668 16.9922V16.9961Z"
+                    fill="#0C304D" />
+                </svg>
+                <p class="mt-[18px] font-serif text-[18px] leading-[145%] mr-auto cursor-default">Popular Searches</p>
+                <div class="flex mt-2 gap-2 w-[468px] items-start justify-start flex-wrap">
+                  <div
+                    class="flex py-1 px-2 justify-center items-center gap-[2px] rounded-full border border-[#BEC4CF] cursor-pointer">
+                    <p class="text-text-secondary font-medium leading-[130%] text-[13px] font-sans">Ways I can support
+                    </p>
+                  </div>
+                  <div
+                    class="flex py-1 px-2 justify-center items-center gap-[2px] rounded-full border border-[#BEC4CF] cursor-pointer">
+                    <p class="text-text-secondary font-medium leading-[130%] text-[13px] font-sans">Small Business</p>
+                  </div>
+                  <div
+                    class="flex py-1 px-2 justify-center items-center gap-[2px] rounded-full border border-[#BEC4CF] cursor-pointer">
+                    <p class="text-text-secondary font-medium leading-[130%] text-[13px] font-sans">Latest News</p>
+                  </div>
+                  <div
+                    class="flex py-1 px-2 justify-center items-center gap-[2px] rounded-full border border-[#BEC4CF] cursor-pointer">
+                    <p class="text-text-secondary font-medium leading-[130%] text-[13px] font-sans">Volunteer</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </button>
+        </div>
+      </div>
+      <div class="flex">
+        <a href="{% url 'opportunity:index' %}" role="button"
+          class="block flex items-center gap-1 px-4 py-3.5 font-semibold text-primary">
+          <svg width="16" height="17" viewBox="0 0 16 17" fill="none" xmlns="http://www.w3.org/2000/svg"
+            role="presentation">
+            <mask id="mask0_3707_2566" style="mask-type: alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="16"
+              height="17">
+              <rect y="0.212158" width="16" height="16" fill="#D9D9D9" />
+            </mask>
+            <g mask="url(#mask0_3707_2566)">
+              <path d="M2 14.2122V12.3234H14V14.2122H2ZM2 9.49002V7.60113H14V9.49002H2ZM2 4.7678V2.87891H14V4.7678H2Z"
+                fill="#1C1B1F" />
+            </g>
+          </svg>
+          Opportunities
+        </a>
+        <div class="flex gap-1.5">
+          {% if not user.is_authenticated %}
+            <div class="py-4 px-4 font-semibold">
+                {% if request.partner and request.partner.saml_sign_in_uri %}
+                <a href="{% url 'registration:saml_login' %}" role="button">
+                  Log In
+                </a>
+                {% else %}
+                <a href="{% url 'login' %}" role="button">Log In</a>
+                {% endif %}
+            </div>
+            <a href="{% url 'marketing:get_started' %}"
+                class="px-6 py-4 font-semibold rounded-full bg-[#0C304D] text-brand-cyan" role="button">Get Started</a>
+          {% else %}
+            <div class="py-4 px-4 font-semibold">
+                <a href="{% url 'dashboard:index' %}" role="button">Dashboard</a>
+            </div>
+            <div class="py-4 px-4">
+                <form method="post" action="{% url 'logout' %}" class="inline">
+                {% csrf_token %}
+                <button type="submit">Log Out</button>
+                </form>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </header>
+  </div>
+  {% block header %}
+  {% endblock header %}
+  <div id="main-content" class="container px-4 mx-auto">
+    {% include "partials/messages.html" %}
+    {% block content %}
+    {% endblock content %}
+  </div>
+  {% block promo %}
+  {% endblock promo %}
+  <footer class="mt-12 px-6 bg-text-primary">
+    <div class="container px-0 md:px-4 mx-auto">
+      <div class="flex flex-col justify-between gap-8 border-b border-solid lg:flex-row border-[#366285] py-14">
+        <div class=" md:flex gap-8 ">
+          <svg width=" 128" height="34" viewBox="0 0 128 34" fill="none" xmlns="http://www.w3.org/2000/svg"
+            aria-label="Taproot" role="img" class="shrink-0">
+            <path
+              d="M3.86979 6.93125H0V11.8663H3.86979V28.1382H9.32313V6.8037L3.86979 0.5V6.93125ZM124.13 6.93125V0.5L118.677 6.8037V28.1333H124.13V11.8663H128V6.93125H124.13ZM21.5709 6.40144C16.6074 6.40144 11.9112 8.42746 11.9112 13.6715L17.3646 13.8923C17.3646 11.4689 18.3939 10.5418 21.5659 10.5418C23.9363 10.5418 25.8563 11.1599 25.8563 13.3625V14.0248C24.4707 14.5104 21.9222 14.9519 19.9527 15.3493L17.6714 15.7908C14.3162 16.453 10.7879 18.3907 10.7879 22.7518C10.7879 27.1129 14.1925 29.5657 18.478 29.757C22.8872 29.9533 26.465 29.4627 29.2164 26.3035C30.4387 24.9005 31.3097 22.9628 31.3097 20.6718V13.7157C31.3097 7.36785 26.4353 6.40144 21.561 6.40144H21.5709ZM25.8613 21.2507C25.8613 24.1156 22.5952 25.3518 20.0517 25.3518C18.0821 25.3518 16.5184 24.2529 16.5184 22.5752C16.5184 20.4609 18.2157 19.8869 20.2743 19.4896L23.2682 18.8715C24.253 18.6949 25.1437 18.43 25.8613 18.0768V21.2507ZM69.5127 5.86183C65.8112 5.5773 62.1294 6.44069 59.9818 8.58934C57.9132 10.6595 56.9928 12.9995 56.9928 16.8308V28.2461H62.4461V17.6696C62.4461 12.8229 65.8013 10.8803 69.5127 10.8803V5.86183ZM80.7658 6.19541C73.432 6.19541 69.1861 11.2187 69.1861 17.8757C69.1861 24.5326 73.432 29.5559 80.7658 29.5559C88.0996 29.5559 92.3455 24.5326 92.3455 17.8757C92.3455 11.2187 88.0996 6.19541 80.7658 6.19541ZM80.7658 24.616C76.8762 24.616 74.9067 21.3537 74.9067 17.8707C74.9067 14.3878 76.8713 11.1304 80.7658 11.1304C84.6603 11.1304 86.62 14.3927 86.62 17.8707C86.62 21.3488 84.6554 24.616 80.7658 24.616ZM105.014 6.19541C97.68 6.19541 93.4342 11.2187 93.4342 17.8757C93.4342 24.5326 97.68 29.5559 105.014 29.5559C112.348 29.5559 116.594 24.5326 116.594 17.8757C116.594 11.2187 112.348 6.19541 105.014 6.19541ZM105.014 24.616C101.124 24.616 99.1547 21.3537 99.1547 17.8707C99.1547 14.3878 101.119 11.1304 105.014 11.1304C108.908 11.1304 110.873 14.3927 110.873 17.8707C110.873 21.3488 108.903 24.616 105.014 24.616ZM44.0127 5.43013C37.2925 5.43013 33.3782 10.3554 33.299 16.9092V33.4951L38.7177 27.525C40.2072 28.3344 41.9838 28.7857 44.0176 28.7857C50.8021 28.7857 54.7363 23.7624 54.7363 17.1055C54.7363 14.844 54.281 12.7689 53.415 11.0176C51.7325 7.61803 48.4961 5.42523 44.0176 5.42523L44.0127 5.43013Z"
+              fill="white" />
+          </svg>
+          <h2 class="max-w-md text-2xl text-brand-cyan">
+            Enabling a world where social good organizations have the resources
+            they need to fulfill their missions.
+          </h2>
+        </div>
+        <div>
+          <p class="text-lg font-sans font-semibold text-white">Get the latest news, events, and resources</p>
+          <a
+            href="{% url 'marketing:newsletter' %}"
+            class="inline-block bg-brand-cyan hover:bg-brand-cyan/90 mt-1 px-6 py-4 border border-text-secondary text-text-primary font-sans font-semibold leading-[140%] text-[16px] focus-within:border-blush rounded-full"
+            id="newsletter-link">
+            Subscribe to Updates
+        </a>
+        </div>
+      </div>
+      <div class="grid md:grid-cols-6 gap-6 py-12 border-b border-solid border-[#366285]">
+        <div>
+          <h3 class="text-lg font-semibold text-white">Taproot</h3>
+          <ul class="flex flex-col gap-3 mt-4">
+            {% if not user.is_authenticated %}
+            <li>
+              {% if request.partner and request.partner.saml_sign_in_uri %}
+              <a href="{% url 'registration:saml_login' %}"
+                  class="font-serif text-base text-brand-cyan" role="button">
+                Log In
+              </a>
+              {% else %}
+              <a href="{% url 'login' %}" class="font-serif text-base text-brand-cyan" role="button">Log In</a>
+              {% endif %}
+            </li>
+            <li>
+              <a href="{% url 'registration:signup' %}" class="font-serif text-base text-brand-cyan" role="button">Sign Up</a>
+            </li>
+            {% endif %}
+            <li>
+              <a href="{% url 'opportunity:index' %}" class="font-serif text-base text-brand-cyan" role="button">Browse
+                Opportunities</a>
+            </li>
+            <li>
+              <a href="mailto:help@taprootplus.org" class="font-serif text-base text-brand-cyan" role="button">Help Desk</a>
+            </li>
+            <li>
+              <a href="{% url 'marketing:taproot_plus' %}" class="font-serif text-base text-brand-cyan"
+                role="button">How It Works</a>
+            </li>
+            <li>
+              <a href="{% url 'marketing:build_program' %}" class="font-serif text-base text-brand-cyan"
+                role="button">Pro Bono Menu</a>
+            </li>
+            <li>
+              <a href="{% url 'marketing:get_started' %}" class="font-serif text-base text-brand-cyan" role="button">Get
+                Started</a>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-lg font-semibold text-white">Get Support</h3>
+          <ul class="flex flex-col gap-3 mt-4">
+            <li>
+              <a href="{% url 'marketing:nonprofits' %}" class="font-serif text-base text-brand-cyan"
+                role="button">Nonprofits</a>
+            </li>
+            <li>
+              <a href="{% url 'marketing:smallbusinesses' %}" class="font-serif text-base text-brand-cyan"
+                role="button">Small Businesses</a>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-lg font-semibold text-white">Give Back</h3>
+          <ul class="flex flex-col gap-3 mt-4">
+            <li>
+              <a href="{% url 'marketing:volunteers' %}" class="font-serif text-base text-brand-cyan"
+                role="button">Volunteers</a>
+            </li>
+            <li>
+              <a href="{% url 'marketing:support_taproot' %}" class="font-serif text-base text-brand-cyan"
+                role="button">Supporting
+                Taproot</a>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-lg font-semibold text-white">Build A Program</h3>
+          <ul class="flex flex-col gap-3 mt-4">
+            <li>
+              <a href="{% url 'marketing:companies' %}" class="font-serif text-base text-brand-cyan"
+                role="button">Companies</a>
+            </li>
+            <li>
+              <a href="{% url 'marketing:grantmakers' %}" class="font-serif text-base text-brand-cyan"
+                role="button">Grantmakers</a>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-lg font-semibold text-white">Resources</h3>
+          <ul class="flex flex-col gap-3 mt-4">
+            <li>
+              <a href="{% url 'blog:index' %}" class="font-serif text-base text-brand-cyan" role="button">Blog</a>
+            </li>
+            <li>
+              <a href="{% url 'event:index' %}" class="font-serif text-base text-brand-cyan" role="button">Events</a>
+            </li>
+            <li>
+              <a href="{% url 'marketing:faq' %}" class="font-serif text-base text-brand-cyan" role="button">FAQs</a>
+            </li>
+            <li>
+              <a href="{% url 'marketing:success_stories' %}" class="font-serif text-base text-brand-cyan"
+                role="button">Success Stories</a>
+            </li>
+            <li>
+              <a href="{% url 'marketing:research' %}" class="font-serif text-base text-brand-cyan" role="button">Tools
+                & Research</a>
+            </li>
+            <li>
+              <a href="{% url 'marketing:webinars' %}" class="font-serif text-base text-brand-cyan"
+                role="button">Webinar
+                Recordings</a>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-lg font-semibold text-white">About Taproot</h3>
+          <ul class="flex flex-col gap-3 mt-4">
+            <li>
+              <a href="{% url 'marketing:about' %}" class="font-serif text-base text-brand-cyan" role="button">About</a>
+            </li>
+            <li>
+              <a href="{% url 'marketing:board' %}" class="font-serif text-base text-brand-cyan" role="button">Board</a>
+            </li>
+            <li>
+              <a href="{% url 'marketing:careers' %}" class="font-serif text-base text-brand-cyan"
+                role="button">Careers</a>
+            </li>
+            <li>
+              <a href="{% url 'marketing:contact' %}" class="font-serif text-base text-brand-cyan"
+                role="button">Contact</a>
+            </li>
+            <li>
+              <a href="{% url 'marketing:support_taproot' %}" class="font-serif text-base text-brand-cyan"
+                role="button">Donate</a>
+            </li>
+            <li>
+              <a href="{% url 'marketing:partners' %}" class="font-serif text-base text-brand-cyan"
+                role="button">Partners</a>
+            </li>
+            <li>
+              <a href="{% url 'marketing:press' %}" class="font-serif text-base text-brand-cyan" role="button">Press</a>
+            </li>
+            <li>
+              <a href="{% url 'marketing:team' %}" class="font-serif text-base text-brand-cyan" role="button">Team</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="md:flex justify-between items-center pt-6 pb-8">
+        <div class="hidden md:flex gap-3 text-sm font-medium text-brand-cyan">
+          <p>&copy; 2024 Taproot Foundation</p>
+          <span>|</span>
+          <a href="{% url 'marketing:terms' %}" role="button">Terms</a>
+          <span>|</span>
+          <a href="{% url 'marketing:privacy' %}" role="button">Privacy</a>
+          <span>|</span>
+          <a href="{% url 'marketing:contact' %}" role="button">Contact</a>
+        </div>
+        <div class="flex items-start gap-3">
+          <a role="button" href="https://www.linkedin.com/company/taprootfoundation/" target="_blank">
+          <svg width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M20.6673 3H5.33269C4.58846 3 4 3.5863 4 4.29332V19.7614C4 20.4684 4.58846 21.0547 5.33269 21.0547H20.6673C21.4115 21.0547 22 20.4684 22 19.7614V4.29332C22 3.5863 21.4115 3 20.6673 3ZM9.46923 18.1059H6.75192V9.94943H9.46923V18.1059ZM8.10192 8.82855H8.08462C7.16731 8.82855 6.59615 8.20776 6.59615 7.43177C6.59615 6.65578 7.20192 6.01774 8.13654 6.01774C9.07115 6.01774 9.625 6.63853 9.65962 7.43177C9.65962 8.20776 9.07115 8.82855 8.11923 8.82855H8.10192ZM19.2654 18.1059H16.5481V13.7432C16.5481 12.6568 16.15 11.898 15.1635 11.898C14.4192 11.898 13.9692 12.3981 13.7615 12.8809C13.6923 13.0534 13.675 13.2948 13.675 13.5535V18.1059H10.9577C10.9577 18.1059 10.9923 10.7254 10.9577 9.94943H13.675V11.1048C14.0385 10.553 14.6788 9.75974 16.1327 9.75974C17.9154 9.75974 19.2654 10.9323 19.2654 13.4328V18.1059Z"
+              fill="#96ECFF" />
+          </svg></a>
+          <a href="https://www.instagram.com/taprootfoundation/?hl=en" role="button" target="_blank">
+          <svg width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M16.67 22.1648H8.6193C5.52148 22.1648 3 19.6525 3 16.5661V8.5987C3 5.51224 5.52148 3 8.6193 3H16.688C19.7859 3 22.3073 5.51224 22.3073 8.5987V16.5661C22.3073 19.6525 19.7859 22.1648 16.688 22.1648H16.67ZM8.6193 4.72268C6.47604 4.72268 4.74703 6.4633 4.74703 8.5987V16.5661C4.74703 18.7015 6.49405 20.4421 8.6193 20.4421H16.688C18.8313 20.4421 20.5783 18.7015 20.5783 16.5661V8.5987C20.5783 6.4633 18.8313 4.72268 16.688 4.72268H8.6193Z"
+              fill="#96ECFF" />
+            <path
+              d="M12.6355 17.5174C9.89792 17.5174 7.68262 15.3103 7.68262 12.5827C7.68262 9.85513 9.89792 7.64795 12.6355 7.64795C15.3731 7.64795 17.5884 9.85513 17.5884 12.5827C17.5884 15.3103 15.3731 17.5174 12.6355 17.5174ZM12.6355 9.37062C10.8525 9.37062 9.41163 10.8062 9.41163 12.5827C9.41163 14.3592 10.8525 15.7948 12.6355 15.7948C14.4186 15.7948 15.8594 14.3592 15.8594 12.5827C15.8594 10.8062 14.4186 9.37062 12.6355 9.37062Z"
+              fill="#96ECFF" />
+            <path
+              d="M16.634 7.46827C16.634 6.84022 17.1383 6.31982 17.7867 6.31982C18.4351 6.31982 18.9394 6.82227 18.9394 7.46827C18.9394 8.11428 18.4351 8.61672 17.7867 8.61672C17.1383 8.61672 16.634 8.11428 16.634 7.46827Z"
+              fill="#96ECFF" />
+          </svg></a>
+          <a href="https://www.facebook.com/TaprootFoundation/" role="button" target="_blank">
+          <svg width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M22.1721 12.5509C22.1721 7.275 17.8814 3 12.586 3C7.29073 3 3 7.275 3 12.5509C3 17.3179 6.5075 21.2705 11.0877 21.983V15.2991H8.65287V12.5339H11.0877V10.4304C11.0877 8.03839 12.5179 6.71518 14.7144 6.71518C15.77 6.71518 16.8597 6.90179 16.8597 6.90179V9.25982H15.6509C14.459 9.25982 14.0844 9.98929 14.0844 10.7527V12.5509H16.7406L16.3149 15.3161H14.0844V22C18.6646 21.2875 22.1721 17.3348 22.1721 12.5679V12.5509Z"
+              fill="#96ECFF" />
+          </svg></a>
+          <a href="https://x.com/taprootfound" role="button" target="_blank">
+
+          <svg width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M17.8704 4H20.766L14.435 11.2042L21.8784 21H16.0546L11.4904 15.0508L6.27182 21H3.37626L10.1326 13.2905L3 4H8.97108L13.0936 9.42761L17.8704 4ZM16.8562 19.2723H18.4594L8.10404 5.62991H6.38634L16.8562 19.2723Z"
+              fill="#96ECFF" />
+          </svg></a>
+          <a href="https://www.youtube.com/channel/UCD5Hoh91n6f3J4_GFu53hQA" role="button" target="_blank">
+
+          <svg width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M21.598 7.88046C21.3774 7.0421 20.7204 6.38023 19.8869 6.15961C18.3769 5.75269 12.322 5.75269 12.322 5.75269C12.322 5.75269 6.27209 5.75269 4.76206 6.15961C3.9286 6.38023 3.27163 7.0421 3.05101 7.88046C2.64899 9.40031 2.64899 12.5724 2.64899 12.5724C2.64899 12.5724 2.64899 15.7395 3.05101 17.2594C3.27163 18.0977 3.9286 18.7596 4.76206 18.9851C6.27209 19.392 12.322 19.392 12.322 19.392C12.322 19.392 18.3769 19.392 19.8869 18.9851C20.7204 18.7596 21.3774 18.1026 21.598 17.2594C22 15.7395 22 12.5724 22 12.5724C22 12.5724 22 9.40031 21.598 7.88046ZM10.3463 15.4503V9.69447L15.4059 12.5724L10.3463 15.4503Z"
+              fill="#96ECFF" />
+          </svg></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script>
+    // FAQ Functionality
+    document.addEventListener("DOMContentLoaded", function () {
+      function toggleFAQ(event) {
+        const faqItem = event.currentTarget.closest(".faq-item");
+        const paragraph = faqItem.querySelector("p");
+        const svg = faqItem.querySelector("svg path");
+        const isOpen = paragraph.classList.contains("block");
+
+        if (isOpen) {
+          paragraph.classList.remove("block");
+          paragraph.classList.add("hidden");
+          faqItem.classList.remove("border-brand-blue");
+          faqItem.classList.add("border-grey");
+          svg.setAttribute(
+            "d",
+            "M15.6217 5.82228V4.75562H13.4883V5.82228V12.9334H6.37721H5.31055V15.0667H6.37721H13.4883V22.1778V23.2445H15.6217V22.1778V15.0667H22.7328H23.7994V12.9334H22.7328H15.6217V5.82228Z"
+          );
+          svg.setAttribute("fill", "#0C304D");
+        } else {
+          paragraph.classList.remove("hidden");
+          paragraph.classList.add("block");
+          faqItem.classList.remove("border-grey");
+          faqItem.classList.add("border-brand-blue");
+          svg.setAttribute(
+            "d",
+            "M21.3556 8.711L22.1111 7.95545L20.6 6.44878L19.8444 7.20434L14.5556 12.4932L9.26667 7.19989L8.51111 6.44434L7.00444 7.95545L7.76 8.711L13.0489 13.9999L7.75556 19.2888L7 20.0443L8.51111 21.551L9.26667 20.7954L14.5556 15.5066L19.8444 20.7999L20.6 21.5554L22.1067 20.0443L21.3511 19.2888L16.0622 13.9999L21.3556 8.711Z"
+          );
+          svg.setAttribute("fill", "#0080C7");
+        }
+      }
+
+      const faqButtons = document.querySelectorAll(".faq-button");
+
+      faqButtons.forEach((button) => {
+        button.addEventListener("click", toggleFAQ);
+      });
+    });
+  </script>
+
+  <div id="cookie-selection-modal" />
+</body>
+
+</html>

@@ -1,0 +1,204 @@
+{% extends "base.html" %}
+
+{% load socialaccount %}
+
+{% block content %}
+<a href="{% url 'registration:signup' %}" role="button"
+    class="px-6 py-3 h-[50px] w-[104px] inline-flex justify-center items-center gap-1 rounded-full border border-grey">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path
+            d="M3.95172 8.0001L4.37672 7.5751L9.17422 2.7751L9.59922 2.3501L10.4467 3.2001L10.0242 3.6251L5.64672 8.0001L10.0242 12.3751L10.4492 12.8001L9.59922 13.6476L9.17422 13.2226L4.37422 8.4251L3.94922 8.0001H3.95172Z"
+            fill="#0C304D" />
+    </svg>
+    <p class="text-text-primary font-sans font-semibold text-[16px]">Back</p>
+</a>
+<div class="max-w-2xl mx-auto mt-8 p-6">
+    <svg width="160" height="160" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg"
+        class="mx-auto mb-9">
+        <g clip-path="url(#clip0_4712_13926)">
+            <path
+                d="M159.03 79.51C159.03 120.87 127.47 154.84 87.11 158.67C84.61 158.91 82.07 159.03 79.51 159.03C49.34 159.03 23.1 142.23 9.63 117.47C4.96 108.9 1.83 99.37 0.59 89.25C0.2 86.06 0 82.81 0 79.51C0 35.6 35.6 0 79.51 0C123.42 0 159.03 35.6 159.03 79.51Z"
+                fill="#FFD15B" />
+            <path fill-rule="evenodd" clip-rule="evenodd"
+                d="M75.4096 55.63V56.16C73.1196 56.57 71.2896 57.45 69.9396 58.82C68.4896 60.26 67.5896 62.21 67.2096 64.68H66.7996C66.4296 62.21 65.5196 60.25 64.0796 58.82C62.5796 57.3 60.4896 56.38 57.8496 56.04V55.74C60.4996 55.41 62.5796 54.48 64.0796 52.96C65.5296 51.53 66.4296 49.57 66.7996 47.1H67.2096C67.5796 49.57 68.4896 51.53 69.9396 52.96C71.2996 54.33 73.1196 55.21 75.4096 55.62V55.63Z"
+                fill="#0080C7" />
+            <path fill-rule="evenodd" clip-rule="evenodd"
+                d="M105.4 35.48V35.82C103.93 36.08 102.76 36.65 101.88 37.53C100.   95 38.45 100.37 39.71 100.13 41.29H99.8701C99.6301 39.7 99.0501 38.45 98.1201 37.53C97.1601 36.55 95.8201 35.96 94.1201 35.75V35.56C95.8201 35.34 97.1601 34.75 98.1201 33.78C99.0501 32.86 99.6301 31.6 99.8701 30.02H100.13C100.37 31.61 100.95 32.86 101.88 33.78C102.75 34.66 103.93 35.23 105.4 35.49V35.48Z"
+                fill="#46927B" />
+            <path fill-rule="evenodd" clip-rule="evenodd"
+                d="M47.6498 46.89V47.26C46.0398 47.55 44.7398 48.17 43.7898 49.14C42.7698 50.15 42.1298 51.53 41.8698 53.28H41.5798C41.3198 51.54 40.6798 50.16 39.6598 49.14C38.5998 48.07 37.1298 47.42 35.2598 47.18V46.97C37.1298 46.73 38.5998 46.08 39.6598 45.01C40.6798 44 41.3198 42.62 41.5798 40.88H41.8698C42.1298 42.62 42.7698 44 43.7898 45.01C44.7498 45.98 46.0398 46.6 47.6498 46.89Z"
+                fill="#154768" />
+            <path
+                d="M59.5895 35.3C62.1135 35.3 64.1595 33.2539 64.1595 30.73C64.1595 28.206 62.1135 26.16 59.5895 26.16C57.0656 26.16 55.0195 28.206 55.0195 30.73C55.0195 33.2539 57.0656 35.3 59.5895 35.3Z"
+                stroke="white" stroke-width="2" stroke-miterlimit="10" />
+            <path
+                d="M128.53 94.13C128.35 93.16 127.62 92.34 126.67 92.05C125.93 91.83 125.2 91.93 124.61 92.25C124.57 92.26 124.53 92.29 124.5 92.31C124.4 92.37 124.31 92.43 124.22 92.5C124.22 92.5 124.21 92.5 124.21 92.51C123.73 92.85 120.05 95.43 119.51 95.94L109.85 103.33L124.77 88.48C124.77 88.48 124.78 88.46 124.8 88.45L125.12 88.13C125.61 87.56 125.87 86.78 125.76 85.95C125.61 84.77 124.69 83.8 123.52 83.58C122.86 83.45 122.22 83.57 121.69 83.85C121.48 84 121.26 84.15 121.04 84.32C121.04 84.32 121.04 84.32 121.04 84.33C120.82 84.5 120.6 84.68 120.37 84.86L103.61 96.98L116.22 84.25L116.68 83.79C117.05 83.31 117.27 82.71 117.27 82.07C117.27 80.52 116.02 79.27 114.48 79.27C113.95 79.27 113.46 79.42 113.04 79.68C113.03 79.68 113.02 79.69 113.01 79.7C112.97 79.73 112.93 79.75 112.89 79.78C112.61 79.97 112.35 80.17 112.09 80.39L94.1104 94.52C90.0704 98.1 84.8103 99.99 79.4203 99.82C75.0404 99.68 59.9304 94.66 59.9004 94.65C59.8404 94.63 59.7804 94.61 59.7204 94.59C59.1804 94.39 58.6903 94.07 58.3004 93.66C58.3004 93.66 58.2903 93.65 58.2803 93.63C57.8803 93.13 57.6404 92.51 57.6404 91.82C57.6404 90.6 58.4003 89.56 59.4604 89.13C59.9003 88.95 60.3904 88.93 60.8604 88.99C61.0104 89.01 61.1903 89.03 61.3904 89.05C65.1003 89.52 76.0704 90.93 78.9604 91.27C80.7504 91.48 82.4504 90.5 83.1904 88.86C83.9804 87.13 84.5004 84.84 82.0404 83.94C77.8704 82.42 61.5204 74.58 46.0704 74.58C25.0403 74.58 7.76035 84.83 3.11035 87.87C4.11035 87.28 5.11035 86.74 6.13035 86.25C12.0804 84.17 24.7203 82.47 43.1703 93.72C57.6103 102.53 70.6503 111.89 81.9903 116.58C90.8003 120.22 98.5804 121.05 105.22 116.61L106.86 115.39C107.25 115.07 107.63 114.77 107.99 114.5C108.02 114.47 108.05 114.45 108.08 114.43C109 113.72 109.8 113.15 110.5 112.68L112.26 111.38C120.02 104.01 127.62 96.7 127.62 96.7L127.94 96.39C128.44 95.8 128.69 94.99 128.54 94.12L128.53 94.13Z"
+                fill="#CE9665" />
+            <path
+                d="M126.78 107.12L126.26 107.63L120.93 113.85C117.09 118.33 112.74 122.35 107.93 125.76C102.67 129.49 99.1898 130.89 92.9198 131.4C87.0298 131.87 80.0899 131.76 72.1898 131.03C62.7598 129.98 52.8798 127.91 44.2698 125.25L32.9298 121.21L17.4798 115.71C14.7298 114.73 11.6798 115.43 9.62984 117.47C4.95984 108.9 1.82984 99.37 0.589844 89.25C1.29984 88.84 2.00984 88.45 2.72984 88.09C2.85984 88.02 2.97984 87.95 3.09984 87.88C4.09984 87.29 5.09984 86.75 6.11984 86.26C12.0798 84.18 24.7198 82.47 43.1598 93.73C57.5998 102.54 70.6398 111.9 81.9698 116.59C90.7798 120.23 98.5698 121.05 105.21 116.62L106.84 115.4C107.24 115.08 107.62 114.78 107.98 114.51C108.01 114.48 108.04 114.46 108.07 114.44C108.99 113.73 109.79 113.16 110.49 112.69L112.25 111.39L120.59 105.2C121.31 104.57 122.12 103.88 122.99 103.33L123 103.32C123.21 103.19 123.41 103.06 123.62 102.96H123.63C124.26 102.68 125.03 102.65 125.78 102.99C126.55 103.34 127.12 104.04 127.3 104.86C127.47 105.71 127.25 106.51 126.78 107.12Z"
+                fill="#925F37" />
+            <path
+                d="M85.05 76.29C90.94 63.94 101.45 46.72 115.56 42.81C141.48 35.63 134.92 63.11 110.25 63.11C85.58 63.11 73.08 38.75 91.2 23.76"
+                stroke="#F98543" stroke-width="3" stroke-miterlimit="10" stroke-linecap="round" />
+        </g>
+        <defs>
+            <clipPath id="clip0_4712_13926">
+                <rect width="159.03" height="159.03" fill="white" />
+            </clipPath>
+        </defs>
+    </svg>
+    {% if role == 'volunteer' %}
+    <h2 class="text-[2.813rem] leading-[113%] font-medium mb-3 text-center text-text-primary font-sans">Sign Up as a
+        Volunteer</h2>
+    <p class=" text-[1.125rem] leading-[145%] text-center text-text-secondary font-serif mb-8">
+        We'd love for you to join our community of people working together to make the world kinder, safer, and more
+        just. Fill out some basic details below to kick off the process of setting up your Taproot volunteer profile!
+    </p>
+    {% elif role == 'nonprofit' %}
+    <h2 class="text-[2.813rem] leading-[113%] font-medium mb-3 text-center text-text-primary font-sans">Sign Up as a
+        Nonprofit</h2>
+    <p class="text-[1.125rem] leading-[145%] text-center text-text-secondary font-serif mb-8">
+        We're looking forward to connecting your nonprofit with volunteers! Create your Taproot nonprofit profile to
+        request capacity-building support.
+    </p>
+    {% else %}
+    <h2 class="text-[2.813rem] leading-[113%] font-medium mb-3 text-center text-text-primary font-sans">Sign Up</h2>
+    <p class="text-[1.125rem] leading-[145%] text-center text-text-secondary font-serif mb-8">
+        We're looking forward to connecting your small business with volunteers! Create your Taproot small business profile to request capacity-building support.
+    </p>
+    {% endif %}
+
+
+    <div class="flex gap-4 pb-8">
+        <a role="button" href="{% provider_login_url 'openid_connect' provider_id='linkedin' %}"
+            class="flex-1 flex items-center justify-center px-6 py-3 border border-gray-300 rounded-full text-[1.125rem] leading-[145%] text-text-primary font-sans font-semibold">
+            <img src="https://content.linkedin.com/content/dam/me/business/en-us/amp/brand-site/v2/bg/LI-Bug.svg.original.svg"
+                alt="LinkedIn" class="w-5 h-5 mr-3">
+            Continue with LinkedIn
+        </a>
+        <!-- <a role="button" href="{% provider_login_url 'google' %}"
+            class="flex-1 flex items-center justify-center px-6 py-3 border border-gray-300 rounded-full text-text-primary text-[1.125rem] leading-[145%] font-sans font-semibold">
+            <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google"
+                class="w-5 h-5 mr-3">
+            Continue with Google
+        </a> -->
+    </div>
+
+    <div class="flex items-center mb-6">
+        <div class="flex-grow border-t border-gray-300"></div>
+        <span class="flex-shrink mx-4 text-text-secondary font-serif">Or</span>
+        <div class="flex-grow border-t border-gray-300"></div>
+    </div>
+
+    <form method="post" action="{% url 'registration:signup_with_role' role %}" class="space-y-8">
+        {% csrf_token %}
+
+        <div class="flex gap-6">
+            <div class="flex-1 flex flex-col">
+                <label for="{{ form.first_name.id_for_label }}"
+                    class="text-text-primary font-sans font-semibold leading-[140%] text-[16px] mb-2">First
+                    Name*</label>
+                <input type="text" name="{{ form.first_name.name }}" id="{{ form.first_name.id_for_label }}"
+                    class="w-full h-[56px] rounded-[4px] flex flex-col items-start shrink-0 pl-4 py-1 text-text-secondary text-[18px] leading-[145%] font-serif border border-grey"
+                    {% if form.first_name.value %}value="{{ form.first_name.value }}" {% endif %} required>
+                {% if form.first_name.errors %}<p class="text-red-500 text-xs mt-1">{{ form.first_name.errors|striptags}}</p>{% endif %}
+            </div>
+
+            <div class="flex-1 flex flex-col">
+                <label for="{{ form.last_name.id_for_label }}"
+                    class="text-text-primary font-sans font-semibold leading-[140%] text-[16px] mb-2">Last Name*</label>
+                <input type="text" name="{{ form.last_name.name }}" id="{{ form.last_name.id_for_label }}"
+                    class="w-full h-[56px] rounded-[4px] flex flex-col items-start shrink-0 pl-4 py-1 text-text-secondary text-[18px] leading-[145%] font-serif border border-grey"
+                    {% if form.last_name.value %}value="{{ form.last_name.value }}" {% endif %} required>
+                {% if form.last_name.errors %}<p class="text-red-500 text-xs mt-1">{{ form.last_name.errors|striptags }}
+                </p>{% endif %}
+            </div>
+        </div>
+
+        <div class="flex flex-col">
+            <label for="{{ form.email.id_for_label }}"
+                class="text-text-primary font-sans font-semibold leading-[140%] text-[16px] mb-2">Email Address*</label>
+            <input type="email" name="{{ form.email.name }}" id="{{ form.email.id_for_label }}"
+                class="w-full h-[56px] rounded-[4px] flex flex-col items-start shrink-0 pl-4 py-1 text-text-secondary text-[18px] leading-[145%] font-serif border border-grey"
+                {% if form.email.value %}value="{{ form.email.value }}" {% endif %} required>
+            {% if form.email.errors %}<p class="text-red-500 text-xs mt-1">{{ form.email.errors|striptags }}</p>{% endif%}
+        </div>
+
+        <div class="flex flex-col">
+            <label for="{{ form.email_confirmation.id_for_label }}"
+                class="text-text-primary font-sans font-semibold leading-[140%] text-[16px] mb-2">Confirm Email
+                Address*</label>
+            <input type="email" name="{{ form.email_confirmation.name }}"
+                id="{{ form.email_confirmation.id_for_label }}"
+                class="w-full h-[56px] rounded-[4px] flex flex-col items-start shrink-0 pl-4 py-1 text-text-secondary text-[18px] leading-[145%] font-serif border border-grey"
+                {% if form.email_confirmation.value %}value="{{ form.email_confirmation.value }}" {% endif %} required>
+            {% if form.email_confirmation.errors %}<p class="text-red-500 text-xs mt-1">{{
+                form.email_confirmation.errors|striptags }}</p>{% endif %}
+        </div>
+
+        <div class="flex flex-col">
+            <label for="{{ form.password1.id_for_label }}"
+                class="text-text-primary font-sans font-semibold leading-[140%] text-[16px] mb-2">Password*</label>
+            <input type="password" name="{{ form.password1.name }}" id="{{ form.password1.id_for_label }}"
+                class="w-full h-[56px] rounded-[4px] flex flex-col items-start shrink-0 pl-4 py-1 text-text-secondary text-[18px] leading-[145%] font-serif border border-grey"
+                required>
+            {% if form.password1.errors %}<p class="text-red-500 text-xs mt-1">{{ form.password1.errors|striptags }}</p>
+            {% endif %}
+        </div>
+
+        <div class="flex flex-col">
+            <label for="{{ form.password2.id_for_label }}"
+                class="text-text-primary font-sans font-semibold leading-[140%] text-[16px] mb-2">Password
+                Confirmation*</label>
+            <input type="password" name="{{ form.password2.name }}" id="{{ form.password2.id_for_label }}"
+                class="w-full h-[56px] rounded-[4px] flex flex-col items-start shrink-0 pl-4 py-1 text-text-secondary text-[18px] leading-[145%] font-serif border border-grey"
+                required>
+            {% if form.password2.errors %}<p class="text-red-500 text-xs mt-1">{{ form.password2.errors|striptags }}</p>
+            {% endif %}
+        </div>
+
+        <div class="flex flex-col">
+            <label for="{{ form.referral_source.id_for_label }}" class="text-text-primary font-sans font-semibold leading-[140%] text-[16px] mb-2">Where did you hear about Taproot?*</label>
+            <select name="{{ form.referral_source.name }}" id="{{ form.referral_source.id_for_label }}" class="w-full h-[56px] rounded-[4px] flex items-center justify-end shrink-0 pl-4 py-1 text-text-secondary text-[18px] leading-[145%] font-serif border border-grey">
+                {% for value, label in form.referral_source.field.choices %}
+                    <option value="{{ value }}" {% if form.referral_source.value == value %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+            {% if form.referral_source.errors %}<p class="text-red-500 text-xs mt-1">{{ form.referral_source.errors|striptags }}</p>{% endif %}
+        </div>
+
+        <div class="flex items-center gap-[13px]">
+            <input type="checkbox" name="{{ form.terms.name }}" id="{{ form.terms.id_for_label }}"
+                class="m-0 w-[20px] h-[20px] rounded-[2px] flex items-center justify-center shrink-0 border border-grey"
+                required>
+            <label for="{{ form.terms.id_for_label }}"
+                class="text-text-secondary font-serif leading-[145%] text-[18px]">
+                {{ form.terms.label }}*
+            </label>
+        </div>
+        {% if form.terms.errors %}<p class="text-red-500 text-xs mt-1">{{ form.terms.errors|striptags }}</p>{% endif %}
+
+        <div class="flex items-center justify-start">
+            <button type="submit"
+                class="flex min-h-[50px] items-center justify-center px-7 py-3 gap-2 rounded-full w-full whitespace-nowrap text-text-primary bg-brand-cyan">
+                <p class="text-text-primary font-sans text-[16px] leading-[140%] font-semibold">Create my account</p>
+            </button>
+        </div>
+
+        <div class="items-center text-center">
+            <p class="text-text-secondary font-serif">Already have an account? <a role="button"
+                    class="text-brand-blue underline font-medium" href="{% url 'login' %}">Sign In</a></p>
+
+        {% if role == 'volunteer' %}
+        <p class="text-text-secondary font-serif mt-4">Whoops! I want to create a <a href="{% url 'registration:signup_with_role' 'nonprofit' %}" class="text-brand-blue underline font-medium">nonprofit</a> or <a href="{% url 'registration:signup_with_role' 'small_business' %}" class="text-brand-blue underline font-medium">small business</a> instead.</p>
+        {% elif role == 'nonprofit' %}
+        <p class="text-text-secondary font-serif mt-4">Whoops! I want to create a <a href="{% url 'registration:signup_with_role' 'volunteer' %}" class="text-brand-blue underline font-medium">volunteer</a> or <a href="{% url 'registration:signup_with_role' 'small_business' %}" class="text-brand-blue underline font-medium">small business</a> instead.</p>
+        {% elif role == 'small_business' %}
+        <p class="text-text-secondary font-serif mt-4">Whoops! I want to create a <a href="{% url 'registration:signup_with_role' 'nonprofit' %}" class="text-brand-blue underline font-medium">nonprofit</a> or <a href="{% url 'registration:signup_with_role' 'volunteer' %}" class="text-brand-blue underline font-medium">volunteer account</a> instead.</p>
+        {% endif %}
+        </div>
+
+        <input type="hidden" name="next" value="{{ next }}">
+    </form>
+</div>
+{% endblock content %}

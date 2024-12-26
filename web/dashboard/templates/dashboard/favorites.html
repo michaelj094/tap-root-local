@@ -1,0 +1,19 @@
+{% extends "dashboard.html" %}
+
+{% block title %}Favorites{% endblock %}
+
+{% block content %}
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+    <div class="lg:col-span-2">
+        <div class="bg-white rounded-xl border border-neutral-200 shadow-sm p-8">
+            <div class="text-2xl font-medium">Favorites</div>
+
+            <div class="mt-8">
+                {% with listings=favorites %}
+                    {% include "dashboard/partials/listings.html" %}
+                {% endwith %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}

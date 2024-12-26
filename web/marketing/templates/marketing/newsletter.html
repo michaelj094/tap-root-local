@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+
+{% block header %}
+    <section class="bg-light-grey">
+      <div class="container py-16 px-6 w-full md:flex items-center gap-4 bg-light-grey">
+    <h1
+        class="w-full max-w-[200px] xl:max-w-[276px] shrink-0 text-text-primary font-sans text-4xl md:text-5xl font-medium leading-[113%]">
+        Newsletter
+    </h1>
+          <div class="w-full max-w-[700px] xl:max-w-[915px] md:flex justify-between items-center shrink-0">
+            <h2 class="w-full max-w-[599px] shrink-0 text-text-secondary text-[20px] leading-[135%]">Get the latest news, events, and resources</h2>
+    <svg role="presentation" width="150" height="120" viewBox="0 0 150 120" fill="none" xmlns="http://www.w3.org/2000/svg"
+            class="shrink-0">
+            <path d="M150 0H0V120H150V0Z" fill="#F2F4F8" />
+            <path fill-rule="evenodd" clip-rule="evenodd"
+                d="M38.9 24.97V25.62C36.09 26.12 33.8401 27.21 32.1801 28.89C30.4001 30.65 29.2901 33.05 28.8301 36.09H28.3301C27.8701 33.06 26.7601 30.65 24.9901 28.89C23.1501 27.02 20.5801 25.89 17.3301 25.48V25.11C20.5801 24.7 23.1401 23.57 24.9901 21.7C26.7701 19.94 27.8801 17.54 28.3301 14.5H28.8301C29.2901 17.53 30.4001 19.94 32.1801 21.7C33.8501 23.38 36.09 24.47 38.9 24.97Z"
+                fill="#FFD15B" />
+            <path fill-rule="evenodd" clip-rule="evenodd"
+                d="M86.7101 103.86V104.33C84.6701 104.69 83.0501 105.48 81.8401 106.7C80.5501 107.98 79.74 109.72 79.41 111.91H79.05C78.72 109.71 77.91 107.97 76.63 106.7C75.29 105.35 73.4401 104.53 71.0801 104.23V103.96C73.4401 103.66 75.29 102.84 76.63 101.49C77.92 100.22 78.72 98.4698 79.05 96.2798H79.41C79.74 98.4798 80.5501 100.22 81.8401 101.49C83.0501 102.71 84.6801 103.5 86.7101 103.86Z"
+                fill="#F98543" />
+            <path
+                d="M122.19 24.8896C124.957 24.8896 127.2 22.6466 127.2 19.8796C127.2 17.1127 124.957 14.8696 122.19 14.8696C119.423 14.8696 117.18 17.1127 117.18 19.8796C117.18 22.6466 119.423 24.8896 122.19 24.8896Z"
+                stroke="#96ECFF" stroke-width="2.5" stroke-miterlimit="10" />
+            <path
+                d="M121.52 42.2799C121.53 42.5399 121.49 42.8199 121.43 43.0899L111.01 85.3499C110.53 87.3099 108.78 88.6699 106.76 88.6699H39.9301C38.2101 88.6699 36.9401 87.0599 37.3601 85.3899L38.76 79.7499L45.1801 54.0099L47.9101 42.6699C48.0401 42.0999 48.2901 41.5899 48.6101 41.1499L79.3201 65.2299C80.8101 66.3999 82.8701 66.5099 84.4801 65.5099L121.52 42.2799Z"
+                fill="#154768" />
+            <path
+                d="M121.519 42.2798L84.4794 65.5098C82.8694 66.5098 80.8093 66.3998 79.3193 65.2298L48.6094 41.1498C49.4094 40.0298 50.7193 39.3198 52.1693 39.3198H118.479C120.159 39.3198 121.479 40.6798 121.519 42.2798Z"
+                fill="#FFD15B" />
+            <path d="M31.5098 73.6099H49.9899" stroke="#154768" stroke-width="2.5" stroke-miterlimit="10"
+                stroke-linecap="round" />
+            <path d="M34.0488 76.1499H46.7588" stroke="#F2F4F8" stroke-width="2.5" stroke-miterlimit="10"
+                stroke-linecap="round" />
+            <path d="M71.3795 54.0098H61.3496" stroke="#154768" stroke-width="2.5" stroke-miterlimit="10"
+                stroke-linecap="round" />
+            <path d="M68.8405 51.4697H55.1504" stroke="#FFD15B" stroke-width="2.5" stroke-miterlimit="10"
+                stroke-linecap="round" />
+            <path d="M34.2793 63.6899H24.7793" stroke="#154768" stroke-width="2.5" stroke-miterlimit="10"
+                stroke-linecap="round" />
+        </svg>
+
+        </div>
+    </div>
+    </section>
+{% endblock header %}
+
+{% block content %}
+<section class="md:grid grid-cols-12 pb-9 px-7 mt-12" id="programs">
+  <div class="flex items-center self-start col-span-2 gap-2 ml-2">
+    <svg role="presentation"  width="9" height="17" viewBox="0 0 9 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="4.5" cy="8.5" r="4.5" fill="#FFD15B" />
+    </svg>
+    <h2 class="text-sm uppercase text-text-secondary">SIGN UP</h2>
+  </div>
+
+  <div class="col-span-10">
+    <div class="max-w-[596px]">
+      <form class="w-full max-w-[603px] flex flex-col gap-8" method="POST" action="{% url 'marketing:newsletter' %}">
+        {% csrf_token %}
+        <div class="md:flex items-center gap-[23px]">
+            <div class="flex flex-col">
+                <label for="{{ form.first_name.id_for_label }}" class="text-text-primary font-sans font-semibold leading-[140%] text-[16px]">First Name*</label>
+                {{ form.first_name }}
+            </div>
+            <div class="flex flex-col mt-8 md:mt-0">
+                <label for="{{ form.last_name.id_for_label }}" class="text-text-primary font-sans font-semibold leading-[140%] text-[16px]">Last Name*</label>
+                {{ form.last_name }}
+            </div>
+        </div>
+        <div class="md:flex items-center gap-[23px]">
+            <div class="flex flex-col">
+                <label for="{{ form.email.id_for_label }}" class="text-text-primary font-sans font-semibold leading-[140%] text-[16px]">Email*</label>
+                {{ form.email }}
+            </div>
+            <div class="flex flex-col mt-8 md:mt-0">
+                <label for="{{ form.website.id_for_label }}" class="text-text-primary font-sans font-semibold leading-[140%] text-[16px]">Website</label>
+                {{ form.website }}
+            </div>
+        </div>
+        <div class="md:flex items-center gap-[23px]">
+            <div class="flex flex-col">
+                <label for="{{ form.job_title.id_for_label }}" class="text-text-primary font-sans font-semibold leading-[140%] text-[16px]">Job Title</label>
+                {{ form.job_title }}
+            </div>
+            <div class="flex flex-col mt-8 md:mt-0">
+                <label for="{{ form.company.id_for_label }}" class="text-text-primary font-sans font-semibold leading-[140%] text-[16px]">Company / Organization</label>
+                {{ form.company }}
+            </div>
+        </div>
+
+        <!-- Begin newsletter section -->
+        <div id="newsletter-wrapper" class="w-full">
+            <div class="w-full flex flex-col gap-4">
+                <label class="text-text-primary font-sans font-semibold leading-[140%] text-[16px]">I would like to receive updates from Taproot Foundation:</label>
+                
+                <div class="flex flex-col gap-3">
+                    <div class="flex items-start gap-2">
+                        {{ form.newsletter_general }}
+                        <label for="{{ form.newsletter_general.id_for_label }}" class="text-text-primary font-sans leading-[140%] text-[16px]">
+                            {{ form.newsletter_general.label }}
+                        </label>
+                    </div>
+
+                    <div class="flex items-start gap-2">
+                        {{ form.newsletter_nonprofit }}
+                        <label for="{{ form.newsletter_nonprofit.id_for_label }}" class="text-text-primary font-sans leading-[140%] text-[16px]">
+                            {{ form.newsletter_nonprofit.label }}
+                        </label>
+                    </div>
+
+                    <div class="flex items-start gap-2">
+                        {{ form.newsletter_volunteer }}
+                        <label for="{{ form.newsletter_volunteer.id_for_label }}" class="text-text-primary font-sans leading-[140%] text-[16px]">
+                            {{ form.newsletter_volunteer.label }}
+                        </label>
+                    </div>
+
+                    <div class="flex items-start gap-2">
+                        {{ form.newsletter_funder }}
+                        <label for="{{ form.newsletter_funder.id_for_label }}" class="text-text-primary font-sans leading-[140%] text-[16px]">
+                            {{ form.newsletter_funder.label }}
+                        </label>
+                    </div>
+
+                    <div class="flex items-start gap-2">
+                        {{ form.newsletter_small_business }}
+                        <label for="{{ form.newsletter_small_business.id_for_label }}" class="text-text-primary font-sans leading-[140%] text-[16px]">
+                            {{ form.newsletter_small_business.label }}
+                        </label>
+                    </div>
+
+                    <div class="flex items-start gap-2">
+                        {{ form.newsletter_corporate }}
+                        <label for="{{ form.newsletter_corporate.id_for_label }}" class="text-text-primary font-sans leading-[140%] text-[16px]">
+                            {{ form.newsletter_corporate.label }}
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="w-full flex items-center justify-start">
+            <button class="flex min-h-[50px] items-center justify-center px-7 py-3 gap-2 rounded-full w-[101px] whitespace-nowrap text-text-primary bg-brand-cyan" aria-label="submit" type="submit">
+                <p class="text-text-primary font-sans text-[16px] leading-[140%] font-semibold">Submit</p>
+            </button>
+        </div>
+    </form>
+    </div>
+  </div>
+</section>
+
+<script type="text/javascript" async="" src="https://static.klaviyo.com/onsite/js/YfKTRB/klaviyo.js"></script>
+{% endblock %}

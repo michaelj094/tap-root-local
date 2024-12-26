@@ -1,0 +1,85 @@
+{% extends "base.html" %} {% load static %} {% block title %}
+DEIA
+{% endblock title %}{% block content %}
+
+<section class="container px-6 pt-16 pb-32 bg-local bg-no-repeat bg-cover border bg-text-primary md:bg-[url(/static/marketing/production/Banner-DEIA.webp)]">
+  <div class="w-full max-w-[568px] bg-white rounded-lg p-9" aria-label="main">
+    <h1 class="mt-4 font-sans text-3xl md:text-[45px] leading-[113%] font-medium text-text-primary">
+      Diversity, Equity, Inclusion, and Accessibility at Taproot Foundation
+    </h1>
+    <p class="mt-4 font-serif text-[20px] leading-[135%] text-text-secondary w-full max-w-[496px]">
+      Taproot exists to advance resource equity.
+    </p>
+  </div>
+</section>
+
+<section class="w-full bg-white pt-16" id="overview">
+  <div class="md:flex justify-start items-start">
+    <div class="flex w-[160px] gap-2.5 items-center">
+      <svg role="presentation" width="9" height="9" viewBox="0 0 9 9" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="4.5" cy="4.5" r="4.5" fill="#FFD15B" />
+      </svg>
+      <h2 class="tracking-[1px] text-text-secondary text-[13px] font-semibold leading-[125%]">
+        DEIA
+      </h2>
+    </div>
+    <div class="flex flex-col md:ml-[70px] mt-4 md:-mt-1.5 gap-6">
+      <p class="text-[18px] font-serif text-text-secondary leading-[145%]">We accomplish this work through holding space
+        for people and communities with humility, seeking to shift power toward coordinated action that addresses
+        society’s most pressing challenges.
+      </p>
+      <p class="text-[18px] font-serif text-text-secondary leading-[145%]">We commit to collaborate across sectors to
+        dissolve systemic barriers that restrict communities – especially those led by and serving women, communities of
+        color, LGBTQIA+ people, and people with disabilities – from securing the financial and human capital needed to
+        drive sustainable social change.
+      </p>
+      <p class="text-[18px] font-serif text-text-secondary leading-[145%]">We aim to transform skills-based volunteerism
+        into a tool for economic and social equity. This means redistributing resources and power to uplift historically
+        marginalized groups. It also means empowering nonprofit and small business leaders to direct their own
+        capacity-building and developing powerful partnership along the journey to greater diversity, equity, inclusion,
+        and accessibility.</p>
+        <p class="text-[18px] font-serif text-text-secondary leading-[145%]">We live these values through a focus on Diversity, Equity, Inclusion, and Accessibility:
+        </p>
+        <ul class="ml-4 !list-disc">
+          <li class="text-[18px] font-serif text-text-secondary leading-[145%]"><strong>Diversity:</strong> Embracing the intersectional diversity of our nonprofit and small business leaders, volunteers, and team members. Respecting their race, ethnicity, gender, orientation, ability, age, religion, class, and more.</li>
+          <li class="text-[18px] font-serif text-text-secondary leading-[145%]"><strong>Equity:</strong> Examining systems and practices that produce inequitable access, participation, and outcomes. Designing pathways that remove barriers and ensure the fair treatment, representation, and advancement of our nonprofit and small business leaders, volunteers, and team members.</li>
+          <li class="text-[18px] font-serif text-text-secondary leading-[145%]"><strong>Inclusion:</strong> Cultivating a welcoming organizational culture where all people feel valued, respected, and heard. Encouraging individuals to show up authentically, speak from their experience, and share their unique strengths and perspectives. Communicating across differences with empathy and compassion.</li>
+          <li class="text-[18px] font-serif text-text-secondary leading-[145%]"><strong>Accessibility:</strong> Proactively designing materials, platforms, spaces, and activities to be usable and comfortable for people with the full range of visible and invisible disabilities. Providing accommodations, modifications, and assistance as needed to ensure all can equitably participate in social impact work and continuing to strive for consistently accessible and inclusive experiences.
+          </li>
+        </ul>
+        <p class="text-[18px] font-serif text-text-secondary leading-[145%]">We advance these tenets along three dimensions:
+          <ul class="ml-4 !list-disc">
+            <li class="text-[18px] font-serif text-text-secondary leading-[145%]"><strong>As a Resource Provider,</strong> we empower nonprofit and small business leaders with free programming and tools that put choice fully in their hands, designed around their stated needs. We eliminate harmful power dynamics by ensuring a compassionate pool of empathetic skilled volunteers that are trained and ready to engage.
+            </li>
+            <li class="text-[18px] font-serif text-text-secondary leading-[145%]"><strong>As an Ecosystem Influencer,</strong> we serve as a humble challenger and courageous partner when working with organizations and individuals across philanthropic, corporate, and social impact sectors, designing programs and equitable pathways toward sustainable impact.
+            </li>
+            <li class="text-[18px] font-serif text-text-secondary leading-[145%]"><strong>As a Values-based Employer,</strong> we implement inclusive policies and practices that help our team members develop and thrive. We aim to create an accessible and engaging culture that taps wider perspectives and rising talent. Through ethical recruitment and professional development, we seek to build a team as diverse as the communities we serve.
+            </li>
+            </ul>
+            <p class="text-[18px] font-serif text-text-secondary leading-[145%]">Taproot cannot do this work alone. Transforming systems and uplifting communities requires coordinated and sustained action across sectors, to which we are deeply committed.
+            </p>
+      </div>
+  </div>
+</section>
+
+<section class="bg-light-grey mt-14">
+  <div class="flex items-center justify-center py-6">
+    <div class="max-w-lg">
+      <h2 class="text-2xl md:text-5xl text-primary">
+        Get the resources your organization needs to thrive. </h2>
+
+      <div class="mt-6 flex flex-col md:flex-row items-center gap-4">
+        <a href="{% url 'marketing:get_started' %}" role="button"
+          class="px-6 py-4 font-semibold rounded-full bg-brand-cyan text-primary">
+          Request Volunteers
+        </a>
+        <a href="{% url 'registration:signup' %}" role="button"
+          class="px-6 py-4 font-semibold bg-white border border-grey border-solid rounded-full text-primary">
+          Sign Up for Taproot Plus
+        </a>
+      </div>
+    </div>
+    <img src="{% static 'marketing/hand-together.png' %}" alt="hand-together" class="hidden md:block" />
+  </div>
+</section>
+{% endblock content %}

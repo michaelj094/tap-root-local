@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}
+Success Stories
+{% endblock title %}
+
+{% block header %}
+    <section class="bg-light-grey">
+      <div class="container py-16 px-6 w-full md:flex items-center gap-4 bg-light-grey">
+    <h1
+        class="w-full max-w-[200px] xl:max-w-[276px] shrink-0 text-text-primary font-sans text-4xl md:text-5xl font-medium leading-[113%]">
+        Success Stories
+</h1>
+    <div class="w-full max-w-[700px] xl:max-w-[915px] md:flex justify-between items-center shrink-0">
+        <h2 class="w-full max-w-[599px] shrink-0 text-text-secondary text-[20px] leading-[135%]">Get inspired by skills-based volunteering in action.</h2>
+        <svg role="presentation" width="150" height="120" viewBox="0 0 150 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0">
+            <path d="M150 0H0V120H150V0Z" fill="#F2F4F8"/>
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M88.07 20.97V21.62C85.26 22.12 83.01 23.21 81.35 24.89C79.57 26.65 78.46 29.05 78 32.09H77.5C77.04 29.06 75.93 26.65 74.16 24.89C72.32 23.02 69.75 21.89 66.5 21.48V21.11C69.75 20.7 72.31 19.57 74.16 17.7C75.94 15.94 77.05 13.54 77.5 10.5H78C78.46 13.53 79.57 15.94 81.35 17.7C83.02 19.38 85.26 20.47 88.07 20.97Z" fill="#FFD15B"/>
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M109.71 31.37V31.84C107.67 32.2 106.05 32.99 104.84 34.21C103.55 35.49 102.74 37.23 102.41 39.42H102.05C101.72 37.22 100.91 35.48 99.6301 34.21C98.2901 32.86 96.4401 32.04 94.0801 31.74V31.47C96.4401 31.17 98.2901 30.35 99.6301 29C100.92 27.73 101.72 25.98 102.05 23.79H102.41C102.74 25.99 103.55 27.73 104.84 29C106.05 30.22 107.68 31.01 109.71 31.37Z" fill="#F98543"/>
+            <path d="M46.2795 25.9097C49.0465 25.9097 51.2896 23.6666 51.2896 20.8997C51.2896 18.1327 49.0465 15.8896 46.2795 15.8896C43.5126 15.8896 41.2695 18.1327 41.2695 20.8997C41.2695 23.6666 43.5126 25.9097 46.2795 25.9097Z" stroke="#96ECFF" stroke-width="2.5" stroke-miterlimit="10"/>
+            <path d="M60.9387 97.1597C48.7787 97.1597 37.2787 103.62 28.8887 103.62V106.94C28.8887 108.33 30.3386 109.38 31.9286 109.14C39.9487 107.97 50.1887 102.92 60.9387 102.92C67.3487 102.92 71.6087 104.97 74.3687 107.22C74.9987 107.73 75.8186 108.03 76.6786 108.03H81.1087C81.9687 108.03 82.7887 107.74 83.4187 107.22C86.1787 104.96 90.4487 102.92 96.8487 102.92C107.599 102.92 117.829 107.97 125.859 109.14C127.449 109.37 128.899 108.33 128.899 106.94V103.62C120.519 103.62 109.009 97.1597 96.8487 97.1597C89.6887 97.1597 85.1987 99.7197 82.4987 102.27H75.2887C72.5887 99.7097 68.0987 97.1597 60.9387 97.1597Z" fill="#0080C7"/>
+            <path d="M60.9404 46.98C50.1804 46.98 39.9304 52.05 31.9004 53.21C30.1604 53.46 28.9004 54.78 28.9004 56.31V103.54C28.9004 104.76 30.1504 105.72 31.5404 105.54C39.6204 104.48 50.0204 99.26 60.9504 99.26C67.2204 99.26 71.4404 101.22 74.2004 103.42C74.9504 104.02 75.9104 104.37 76.9304 104.37H80.8704C81.8904 104.37 82.8504 104.01 83.6004 103.42C86.3704 101.22 90.5904 99.26 96.8504 99.26C107.78 99.26 118.17 104.48 126.26 105.54C127.65 105.72 128.9 104.76 128.9 103.54V56.31C128.9 54.78 127.64 53.46 125.9 53.21C117.87 52.05 107.62 46.98 96.8604 46.98C86.1004 46.98 81.6104 52.46 79.8204 55.4C79.4304 56.04 78.3804 56.04 77.9904 55.4C76.2004 52.47 71.4404 46.98 60.9504 46.98H60.9404Z" fill="#154768"/>
+            <path d="M71.689 59.1099C69.059 57.6699 65.559 56.6099 60.949 56.6099C53.459 56.6099 46.2091 59.0699 39.7891 60.9499" stroke="#0080C7" stroke-width="3" stroke-miterlimit="10" stroke-linecap="round"/>
+            <path d="M71.689 69.79C69.059 68.35 65.559 67.29 60.949 67.29C53.459 67.29 46.2091 69.75 39.7891 71.63" stroke="#96ECFF" stroke-width="3" stroke-miterlimit="10" stroke-linecap="round"/>
+            <path d="M71.689 80.46C69.059 79.02 65.559 77.96 60.949 77.96C53.459 77.96 46.2091 80.42 39.7891 82.3" stroke="#96ECFF" stroke-width="3" stroke-miterlimit="10" stroke-linecap="round"/>
+            <path d="M71.689 91.1299C69.059 89.6899 65.559 88.6299 60.949 88.6299C53.459 88.6299 46.2091 91.0899 39.7891 92.9699" stroke="#0080C7" stroke-width="3" stroke-miterlimit="10" stroke-linecap="round"/>
+            <path d="M117.58 60.9596C111.16 59.0796 103.91 56.6196 96.4197 56.6196C91.8097 56.6196 88.3097 57.6796 85.6797 59.1196" stroke="#96ECFF" stroke-width="3" stroke-miterlimit="10" stroke-linecap="round"/>
+            <path d="M117.58 71.63C111.16 69.75 103.91 67.29 96.4197 67.29C91.8097 67.29 88.3097 68.35 85.6797 69.79" stroke="#0080C7" stroke-width="3" stroke-miterlimit="10" stroke-linecap="round"/>
+            <path d="M117.58 82.3C111.16 80.42 103.91 77.96 96.4197 77.96C91.8097 77.96 88.3097 79.02 85.6797 80.46" stroke="#0080C7" stroke-width="3" stroke-miterlimit="10" stroke-linecap="round"/>
+            <path d="M117.58 92.9699C111.16 91.0899 103.91 88.6299 96.4197 88.6299C91.8097 88.6299 88.3097 89.6899 85.6797 91.1299" stroke="#96ECFF" stroke-width="3" stroke-miterlimit="10" stroke-linecap="round"/>
+            <path d="M113.59 53.5999L119.27 47.9199" stroke="#F2F4F8" stroke-width="2.5" stroke-miterlimit="10" stroke-linecap="round"/>
+            <path d="M118.189 52.5501L122.679 48.0601" stroke="#154768" stroke-width="2.5" stroke-miterlimit="10" stroke-linecap="round"/>
+            </svg>
+
+    </div>
+</div>
+    </section>
+{% endblock header %}
+
+{% block content %}
+<section class="w-full pt-16 bg-white md:flex items-start gap-20">
+    <div class="flex md:flex-col gap-6 md:gap-16 w-full md:max-w-[207px]">
+        <div class="inline-flex flex-col items-start gap-[15px] flex-1">
+            <h2 class="text-text-primary font-serif text-[20px] leading-[135%]">Categories</h2>
+            <div class="w-full flex py-4 flex-col items-start gap-3 border-t border-grey">
+                <div class="flex justify-center items-center gap-2 rounded-full cursor-pointer {% if case_study_category == None %}px-2 py-1 bg-[#0C304D] text-white{% else %}text-text-secondary{% endif %}" tabindex="0">
+                    <p class="font-sans text-[13px] font-medium leading-[130%]">
+                        <a href="{% url 'marketing:success_stories' %}">All</a>
+                    </p>
+                </div>
+                <p class="text-text-secondary font-sans text-[13px] leading-[130%] cursor-pointer {% if case_study_category == 'corporate' %}font-bold{% else %}font-medium{% endif %}" tabindex="0">
+                    <a href="{% url 'marketing:success_stories' %}?case_study_category=corporate">Corporate</a>
+                </p>
+                <p class="text-text-secondary font-sans text-[13px] leading-[130%] cursor-pointer {% if case_study_category == 'nonprofit' %}font-bold{% else %}font-medium{% endif %}" tabindex="0">
+                    <a href="{% url 'marketing:success_stories' %}?case_study_category=nonprofit">Nonprofit</a></a>
+                </p>
+                <p class="text-text-secondary font-sans text-[13px] leading-[130%] cursor-pointer {% if case_study_category == 'volunteer' %}font-bold{% else %}font-medium{% endif %}" tabindex="0">
+                    <a href="{% url 'marketing:success_stories' %}?case_study_category=volunteer">Volunteer</a></p>
+            </div>
+        </div>
+    </div>
+    <div class="w-full flex flex-col">
+        <div class="grid grid-cols-1 md:grid-cols-3 auto-rows-fr w-full gap-6">
+            {% for case_study in case_studies %}
+            {% include 'marketing/partials/success_story.html' %}
+            {% endfor %}
+        </div>
+
+        <div>
+            {% include 'partials/pagination.html' with url="marketing:success_stories" %}
+        </div>
+    </div>
+</section>
+{% endblock content %}
+
+{% block promo %}
+    <section class="w-full bg-[#F2F4F8] h-[300px] md:h-[424px] flex items-center justify-center mb-[-48px] mt-16 md:mt-11">
+        <div
+            class="w-full max-w-[1069px] py-6 flex justify-around xl:justify-between items-center shrink-0"
+          >
+            <div class="w-full max-w-[540px] h-[176px] xl:ml-0 shrink-0 px-6 md:px-0">
+              <h2
+                class="w-full max-w-[540px] font-sans text-2xl md:text-5xl font-medium leading-[113%] text-text-primary"
+              >
+                Let's work together to strengthen communities.
+            </h2>
+              <div class="w-full flex flex-col md:flex-row items-start gap-4 mt-8">
+                <a href="{% url 'marketing:get_started' %}" role="button"
+                  class="px-6 py-3.5 font-semibold rounded-full bg-brand-cyan text-primary"
+                >
+                  Get Started
+              </a>
+                <a href="{% url 'registration:signup' %}" role="button"
+                  class="px-6 py-3.5 font-semibold bg-white border border-[#BEC4CF] border-solid rounded-full text-text-primary"
+                >
+                  Sign Up for Taproot Plus
+              </a>
+              </div>
+            </div>
+            <div class="h-[376px] w-full max-w-[430px] mr-4 xl:mr-0 shrink-0 hidden md:block">
+              <img src="../../static/marketing/cta-svg.svg" alt="hands together"/>
+            </div>
+          </div>
+    </section>
+{% endblock promo%}

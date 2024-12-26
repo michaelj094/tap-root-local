@@ -1,0 +1,376 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}
+Press
+{% endblock title %}
+
+{% block header %}
+    <section class="bg-light-grey">
+      <div class="container py-16 px-6 w-full md:flex items-center gap-4 bg-light-grey">
+    <h1
+        class="w-full max-w-[200px] xl:max-w-[276px] shrink-0 text-text-primary font-sans text-4xl md:text-5xl font-medium leading-[113%]">
+        Press
+    </h1>
+          <div class="w-full max-w-[700px] xl:max-w-[915px] md:flex justify-between items-center shrink-0">
+            <h2 class="w-full max-w-[599px] shrink-0 text-text-secondary text-[20px] leading-[135%]">Explore an archive of press, news,
+            and blogs featuring Taproot.</h2>
+   <svg role="presentation"  width="150" height="120" viewBox="0 0 150 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M150 0H0V120H150V0Z" fill="#F2F4F8" />
+            <path fill-rule="evenodd" clip-rule="evenodd"
+                d="M32.691 63.0999V63.7499C29.881 64.2499 27.6311 65.3399 25.9711 67.0199C24.1911 68.7799 23.0811 71.1799 22.6211 74.2199H22.1211C21.6611 71.1899 20.5511 68.7799 18.7811 67.0199C16.9411 65.1499 14.3711 64.0199 11.1211 63.6099V63.2399C14.3711 62.8299 16.9311 61.6999 18.7811 59.8299C20.5611 58.0699 21.6711 55.6699 22.1211 52.6299H22.6211C23.0811 55.6599 24.1911 58.0699 25.9711 59.8299C27.6411 61.5099 29.881 62.5999 32.691 63.0999Z"
+                fill="#FFD15B" />
+            <path fill-rule="evenodd" clip-rule="evenodd"
+                d="M128.821 47.33V47.8C126.781 48.16 125.161 48.95 123.951 50.17C122.661 51.45 121.851 53.19 121.521 55.38H121.161C120.831 53.18 120.021 51.44 118.741 50.17C117.401 48.82 115.551 48 113.191 47.7V47.43C115.551 47.13 117.401 46.31 118.741 44.96C120.031 43.69 120.831 41.94 121.161 39.75H121.521C121.851 41.95 122.661 43.69 123.951 44.96C125.161 46.18 126.791 46.97 128.821 47.33Z"
+                fill="#F98543" />
+            <path
+                d="M122.182 24.8896C124.949 24.8896 127.192 22.6466 127.192 19.8796C127.192 17.1127 124.949 14.8696 122.182 14.8696C119.415 14.8696 117.172 17.1127 117.172 19.8796C117.172 22.6466 119.415 24.8896 122.182 24.8896Z"
+                stroke="#96ECFF" stroke-width="2.5" stroke-miterlimit="10" />
+            <path
+                d="M104.392 99.41H46.4521C42.7621 99.4 39.7822 96.43 39.7422 92.74V32.11C39.7422 29.71 41.6822 27.77 44.0822 27.77H97.7122C100.112 27.77 102.052 29.71 102.052 32.11V92.53C102.052 95.09 102.982 97.46 104.392 99.41Z"
+                fill="#154768" />
+            <path d="M109.102 91.4497H96.7422V99.3997H109.102V91.4497Z" fill="#154768" />
+            <path
+                d="M115.901 76.41V92.2C115.901 95.69 113.441 98.83 110.001 99.33C105.781 99.95 102.031 96.66 102.031 92.56V73.27H112.761C114.491 73.27 115.901 74.68 115.901 76.41Z"
+                fill="#0080C7" />
+            <path
+                d="M91.2399 35.96H50.8098C50.136 35.96 49.5898 36.5062 49.5898 37.18V58.22C49.5898 58.8938 50.136 59.44 50.8098 59.44H91.2399C91.9137 59.44 92.4598 58.8938 92.4598 58.22V37.18C92.4598 36.5062 91.9137 35.96 91.2399 35.96Z"
+                stroke="#96ECFF" stroke-width="3" stroke-miterlimit="10" stroke-linecap="round" />
+            <path d="M50.8711 68.23H87.5911" stroke="#0080C7" stroke-width="3" stroke-miterlimit="10"
+                stroke-linecap="round" />
+            <path d="M50.8711 77.3696H87.5911" stroke="#0080C7" stroke-width="3" stroke-miterlimit="10"
+                stroke-linecap="round" />
+            <path d="M50.8711 86.5098H72.431" stroke="#0080C7" stroke-width="3" stroke-miterlimit="10"
+                stroke-linecap="round" />
+            <path d="M47.9297 30.4601L54.5797 23.8101" stroke="#F2F4F8" stroke-width="2.5" stroke-miterlimit="10"
+                stroke-linecap="round" />
+            <path d="M53.5078 28.4398L57.6877 24.2598" stroke="#154768" stroke-width="2.5" stroke-miterlimit="10"
+                stroke-linecap="round" />
+            <path d="M77.5328 17.4897L74.1328 20.8997" stroke="#154768" stroke-width="2.5" stroke-miterlimit="10"
+                stroke-linecap="round" />
+        </svg>
+
+        </div>
+    </div>
+    </section>
+{% endblock header %}
+
+
+{% block content %}
+<section class="w-full bg-white pt-16 pb-[59px]">
+    <div class="md:flex justify-start items-start">
+        <div class="flex w-[160px] gap-2.5 items-center">
+            <svg role="presentation" width="9" height="9" viewBox="0 0 9 9" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="4.5" cy="4.5" r="4.5" fill="#FFD15B" />
+            </svg>
+            <h2 class="tracking-[1px] text-text-secondary text-[13px] font-semibold leading-[125%]">
+                OVERVIEW
+            </h2>
+        </div>
+        <div class="flex flex-col md:ml-[70px] md:-mt-1.5">
+            <a href="https://www.prnewswire.com/news-releases/taproot-welcomes-cat-ward-as-new-chief-executive-officer-to-lead-next-chapter-of-growth-and-impact-302326269.html" role="button" target="_blank" class="w-full md:md:min-w-[760px] max-w-[1039px] pb-6 flex flex-col items-start gap-4 group">
+                <div
+                    class="p-6 md:flex w-full items-start gap-16 rounded-r-lg bg-white border border-grey border-l-[3px] border-l-brand-yellow hover:border-brand-blue cursor-pointer">
+                    <p
+                        class="w-full max-w-[400px] xl:max-w-[660px] shrink-0 text-text-primary font-sans text-[24px] font-semibold leading-[125%]">
+                        Taproot Welcomes Cat Ward as New Chief Executive Officer </p>
+                    <p
+                        class="w-[100px] xl:w-[181px] flex flex-col justify-center shrink-0 self-stretch text-text-secondary font-serif text-[16px] leading-[140%]">
+                        December 2024 <br />
+                        PR Newswire
+                    </p>
+                    <div>
+                        <svg role="presentation"  width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="none"
+                            class=" group-hover:fill-brand-blue">
+                            <path
+                                d="M9.88417 18.9498L17.1156 11.6722L17.1156 18.3578L18.7972 18.3518V8.78392H9.28997L9.28997 10.4703L15.9272 10.4762L8.69577 17.7538L9.88417 18.9498Z" />
+                        </svg>
+                    </div>
+                </div>
+            </a>
+            <a href="https://www.prnewswire.com/news-releases/taproot-board-of-directors-welcomes-leslie-hardy-global-deib-strategy-social-responsibility-and-wellbeing-leader-302264835.html" role="button" target="_blank" class="w-full md:md:min-w-[760px] max-w-[1039px] pb-6 flex flex-col items-start gap-4 group">
+                <div
+                    class="p-6 md:flex w-full items-start gap-16 rounded-r-lg bg-white border border-grey border-l-[3px] border-l-brand-yellow hover:border-brand-blue cursor-pointer">
+                    <p
+                        class="w-full max-w-[400px] xl:max-w-[660px] shrink-0 text-text-primary font-sans text-[24px] font-semibold leading-[125%]">
+                        Taproot Board of Directors Welcomes Leslie Hardy </p>
+                    <p
+                        class="w-[100px] xl:w-[181px] flex flex-col justify-center shrink-0 self-stretch text-text-secondary font-serif text-[16px] leading-[140%]">
+                        October 2024 <br />
+                        PR Newswire
+                    </p>
+                    <div>
+                        <svg role="presentation"  width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="none"
+                            class=" group-hover:fill-brand-blue">
+                            <path
+                                d="M9.88417 18.9498L17.1156 11.6722L17.1156 18.3578L18.7972 18.3518V8.78392H9.28997L9.28997 10.4703L15.9272 10.4762L8.69577 17.7538L9.88417 18.9498Z" />
+                        </svg>
+                    </div>
+                </div>
+            </a>
+            <a href="https://www.prnewswire.com/news-releases/taproot-board-of-directors-welcomes-russatta-buford-timothy-mcclimon-and-junna-ro-302182067.html" role="button" target="_blank" class="w-full md:md:min-w-[760px] max-w-[1039px] pb-6 flex flex-col items-start gap-4 group">
+                <div
+                    class="p-6 md:flex w-full items-start gap-16 rounded-r-lg bg-white border border-grey border-l-[3px] border-l-brand-yellow hover:border-brand-blue cursor-pointer">
+                    <p
+                        class="w-full max-w-[400px] xl:max-w-[660px] shrink-0 text-text-primary font-sans text-[24px] font-semibold leading-[125%]">
+                        Taproot Board of Directors Welcomes Russata Buford, Timothy McClimon, and Junna Ro </p>
+                    <p
+                        class="w-[100px] xl:w-[181px] flex flex-col justify-center shrink-0 self-stretch text-text-secondary font-serif text-[16px] leading-[140%]">
+                        June 2024 <br />
+                        PR Newswire
+                    </p>
+                    <div>
+                        <svg role="presentation"  width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="none"
+                            class=" group-hover:fill-brand-blue">
+                            <path
+                                d="M9.88417 18.9498L17.1156 11.6722L17.1156 18.3578L18.7972 18.3518V8.78392H9.28997L9.28997 10.4703L15.9272 10.4762L8.69577 17.7538L9.88417 18.9498Z" />
+                        </svg>
+                    </div>
+                </div>
+            </a>
+            <a href="https://www.prnewswire.com/news-releases/taproot-announces-updated-hourly-value-of-pro-bono-service-an-18-increase-from-2019-302168543.html" role="button" target="_blank" class="w-full md:md:min-w-[760px] max-w-[1039px] pb-6 flex flex-col items-start gap-4 group">
+                <div
+                    class="p-6 md:flex w-full items-start gap-16 rounded-r-lg bg-white border border-grey border-l-[3px] border-l-brand-yellow hover:border-brand-blue cursor-pointer">
+                    <p
+                        class="w-full max-w-[400px] xl:max-w-[660px] shrink-0 text-text-primary font-sans text-[24px] font-semibold leading-[125%]">
+                        Taproot Announces Updated Hourly Value of Pro Bono Service, an 18% Increase from 2019 </p>
+                    <p
+                        class="w-[100px] xl:w-[181px] flex flex-col justify-center shrink-0 self-stretch text-text-secondary font-serif text-[16px] leading-[140%]">
+                        June 2024 <br />
+                        PR Newswire
+                    </p>
+                    <div>
+                        <svg role="presentation"  width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="none"
+                            class=" group-hover:fill-brand-blue">
+                            <path
+                                d="M9.88417 18.9498L17.1156 11.6722L17.1156 18.3578L18.7972 18.3518V8.78392H9.28997L9.28997 10.4703L15.9272 10.4762L8.69577 17.7538L9.88417 18.9498Z" />
+                        </svg>
+                    </div>
+                </div>
+            </a>
+            <a href="https://huntscanlon.com/drg-seeking-new-ceo-for-taproot-foundation/" role="button" target="_blank" class="w-full md:md:min-w-[760px] max-w-[1039px] pb-6 flex flex-col items-start gap-4 group">
+                <div
+                    class="p-6 md:flex w-full items-start gap-16 rounded-r-lg bg-white border border-grey border-l-[3px] border-l-brand-yellow hover:border-brand-blue cursor-pointer">
+                    <p
+                        class="w-full max-w-[400px] xl:max-w-[660px] shrink-0 text-text-primary font-sans text-[24px] font-semibold leading-[125%]">
+                        DRG Seeking New CEO for Taproot Foundation </p>
+                    <p
+                        class="w-[100px] xl:w-[181px] flex flex-col justify-center shrink-0 self-stretch text-text-secondary font-serif text-[16px] leading-[140%]">
+                        May 2024 <br />
+                        Hunt Scanlon Media
+                    </p>
+                    <div>
+                        <svg role="presentation"  width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="none"
+                            class=" group-hover:fill-brand-blue">
+                            <path
+                                d="M9.88417 18.9498L17.1156 11.6722L17.1156 18.3578L18.7972 18.3518V8.78392H9.28997L9.28997 10.4703L15.9272 10.4762L8.69577 17.7538L9.88417 18.9498Z" />
+                        </svg>
+                    </div>
+                </div>
+            </a>
+            <a href="https://www.rbccm.com/en/story/story.page?dcr=templatedata/article/story/data/2023/12/closing-the-expertise-gap-with-skills-based-volunteering" role="button" target="_blank" class="w-full md:md:min-w-[760px] max-w-[1039px] pb-6 flex flex-col items-start gap-4 group">
+                <div
+                    class="p-6 md:flex w-full items-start gap-16 rounded-r-lg bg-white border border-grey border-l-[3px] border-l-brand-yellow hover:border-brand-blue cursor-pointer">
+                    <p
+                        class="w-full max-w-[400px] xl:max-w-[660px] shrink-0 text-text-primary font-sans text-[24px] font-semibold leading-[125%]">
+                        Closing the Expertise Gap with Skills-Based Volunteering </p>
+                    <p
+                        class="w-[100px] xl:w-[181px] flex flex-col justify-center shrink-0 self-stretch text-text-secondary font-serif text-[16px] leading-[140%]">
+                        January 2024 <br />
+                        RBCCM
+                    </p>
+                    <div>
+                        <svg role="presentation"  width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="none"
+                            class=" group-hover:fill-brand-blue">
+                            <path
+                                d="M9.88417 18.9498L17.1156 11.6722L17.1156 18.3578L18.7972 18.3518V8.78392H9.28997L9.28997 10.4703L15.9272 10.4762L8.69577 17.7538L9.88417 18.9498Z" />
+                        </svg>
+                    </div>
+                </div>
+            </a>
+            <a href="https://www.pointsoflight.org/blog/5-questions-you-should-ask-to-strengthen-and-scale-your-pro-bono-program/" role="button" target="_blank" class="w-full md:md:min-w-[760px] max-w-[1039px] pb-6 flex flex-col items-start gap-4 group">
+                <div
+                    class="p-6 md:flex w-full items-start gap-16 rounded-r-lg bg-white border border-grey border-l-[3px] border-l-brand-yellow hover:border-brand-blue cursor-pointer">
+                    <p
+                        class="w-full max-w-[400px] xl:max-w-[660px] shrink-0 text-text-primary font-sans text-[24px] font-semibold leading-[125%]">
+                        5 Questions You Should Ask to Strengthen and Scale Your Pro Bono Program</p>
+                    <p
+                        class="w-[100px] xl:w-[181px] flex flex-col justify-center shrink-0 self-stretch text-text-secondary font-serif text-[16px] leading-[140%]">
+                        October 2023 <br />
+                        Points of Light
+                    </p>
+                    <div>
+                        <svg role="presentation"  width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="none"
+                            class=" group-hover:fill-brand-blue">
+                            <path
+                                d="M9.88417 18.9498L17.1156 11.6722L17.1156 18.3578L18.7972 18.3518V8.78392H9.28997L9.28997 10.4703L15.9272 10.4762L8.69577 17.7538L9.88417 18.9498Z" />
+                        </svg>
+                    </div>
+                </div>
+            </a>
+            <a href="https://commonpurpose.org/resources/blog/non-profit-leaders-from-across-the-americas-to-participate-in-2023-american-express-leadership-academy" role="button" target="_blank" class="w-full md:md:min-w-[760px] max-w-[1039px] pb-6 flex flex-col items-start gap-4 group">
+                <div
+                    class="p-6 md:flex w-full items-start gap-16 rounded-r-lg bg-white border border-grey border-l-[3px] border-l-brand-yellow hover:border-brand-blue cursor-pointer">
+                    <p
+                        class="w-full max-w-[400px] xl:max-w-[660px] shrink-0 text-text-primary font-sans text-[24px] font-semibold leading-[125%]">
+                        Non-Profit leaders from across the Americas to participate in 2023 American Express Leadership Academy</p>
+                    <p
+                        class="w-[100px] xl:w-[181px] flex flex-col justify-center shrink-0 self-stretch text-text-secondary font-serif text-[16px] leading-[140%]">
+                        February 2023 <br />
+                        Common Purpose
+                    </p>
+                    <div>
+                        <svg role="presentation"  width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="none"
+                            class=" group-hover:fill-brand-blue">
+                            <path
+                                d="M9.88417 18.9498L17.1156 11.6722L17.1156 18.3578L18.7972 18.3518V8.78392H9.28997L9.28997 10.4703L15.9272 10.4762L8.69577 17.7538L9.88417 18.9498Z" />
+                        </svg>
+                    </div>
+                </div>
+            </a>
+            <a href="https://www.americanexpress.com/en-us/newsroom/articles/corporate-sustainability/american-express-relaunches-leadership-academy-with-common-p.html" role="button" target="_blank" class="w-full md:md:min-w-[760px] max-w-[1039px] pb-6 flex flex-col items-start gap-4 group">
+                <div
+                    class="p-6 md:flex w-full items-start gap-16 rounded-r-lg bg-white border border-grey border-l-[3px] border-l-brand-yellow hover:border-brand-blue cursor-pointer">
+                    <p
+                        class="w-full max-w-[400px] xl:max-w-[660px] shrink-0 text-text-primary font-sans text-[24px] font-semibold leading-[125%]">
+                        American Express Relaunches Leadership Academy in Partnership With Common Purpose, TED Foundation, and Taproot Foundation </p>
+                    <p
+                        class="w-[100px] xl:w-[181px] flex flex-col justify-center shrink-0 self-stretch text-text-secondary font-serif text-[16px] leading-[140%]">
+                        December 2022 <br />
+                        Yahoo Finance
+                    </p>
+                    <div>
+                        <svg role="presentation"  width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="none"
+                            class=" group-hover:fill-brand-blue">
+                            <path
+                                d="M9.88417 18.9498L17.1156 11.6722L17.1156 18.3578L18.7972 18.3518V8.78392H9.28997L9.28997 10.4703L15.9272 10.4762L8.69577 17.7538L9.88417 18.9498Z" />
+                        </svg>
+                    </div>
+                </div>
+            </a>
+            <a href="https://www.ibtimes.com/business-leaders-must-authentically-engage-social-impact-now-3632581" role="button" target="_blank" class="w-full md:md:min-w-[760px] max-w-[1039px] pb-6 flex flex-col items-start gap-4 group">
+                <div
+                    class="p-6 md:flex w-full items-start gap-16 rounded-r-lg bg-white border border-grey border-l-[3px] border-l-brand-yellow hover:border-brand-blue cursor-pointer">
+                    <p
+                        class="w-full max-w-[400px] xl:max-w-[660px] shrink-0 text-text-primary font-sans text-[24px] font-semibold leading-[125%]">
+                        Business Leaders Must Authentically Engage In Social Impact Now </p>
+                    <p
+                        class="w-[100px] xl:w-[181px] flex flex-col justify-center shrink-0 self-stretch text-text-secondary font-serif text-[16px] leading-[140%]">
+                        November 2022 <br />
+                        International Business Times
+                    </p>
+                    <div>
+                        <svg role="presentation"  width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="none"
+                            class=" group-hover:fill-brand-blue">
+                            <path
+                                d="M9.88417 18.9498L17.1156 11.6722L17.1156 18.3578L18.7972 18.3518V8.78392H9.28997L9.28997 10.4703L15.9272 10.4762L8.69577 17.7538L9.88417 18.9498Z" />
+                        </svg>
+                    </div>
+                </div>
+            </a>
+            <a href="https://www.pwc.com/gx/en/about/corporate-sustainability/our-stories/pwc-uss-first-national-environmental-scopeathon-delivers-quick-fire-problem-solving-to-nonprofits.html" role="button" target="_blank" class="w-full md:md:min-w-[760px] max-w-[1039px] pb-6 flex flex-col items-start gap-4 group">
+                <div
+                    class="p-6 md:flex w-full items-start gap-16 rounded-r-lg bg-white border border-grey border-l-[3px] border-l-brand-yellow hover:border-brand-blue cursor-pointer">
+                    <p
+                        class="w-full max-w-[400px] xl:max-w-[660px] shrink-0 text-text-primary font-sans text-[24px] font-semibold leading-[125%]">
+                        PwC US’s first National Environmental ScopeAthon delivers quick fire problem solving to nonprofits </p>
+                    <p
+                        class="w-[100px] xl:w-[181px] flex flex-col justify-center shrink-0 self-stretch text-text-secondary font-serif text-[16px] leading-[140%]">
+                        March 2022 <br />
+                        PwC
+                    </p>
+                    <div>
+                        <svg role="presentation"  width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="none"
+                            class=" group-hover:fill-brand-blue">
+                            <path
+                                d="M9.88417 18.9498L17.1156 11.6722L17.1156 18.3578L18.7972 18.3518V8.78392H9.28997L9.28997 10.4703L15.9272 10.4762L8.69577 17.7538L9.88417 18.9498Z" />
+                        </svg>
+                    </div>
+                </div>
+            </a>
+            <a href="https://www.macquarie.com/au/en/about/community/our-stories/speed-consulting-to-tackle-non-profit-challenges.html" role="button" target="_blank" class="w-full md:md:min-w-[760px] max-w-[1039px] pb-6 flex flex-col items-start gap-4 group">
+                <div
+                    class="p-6 md:flex w-full items-start gap-16 rounded-r-lg bg-white border border-grey border-l-[3px] border-l-brand-yellow hover:border-brand-blue cursor-pointer">
+                    <p
+                        class="w-full max-w-[400px] xl:max-w-[660px] shrink-0 text-text-primary font-sans text-[24px] font-semibold leading-[125%]">
+                        Speed consulting to tackle non-profit challenges </p>
+                    <p
+                        class="w-[100px] xl:w-[181px] flex flex-col justify-center shrink-0 self-stretch text-text-secondary font-serif text-[16px] leading-[140%]">
+                        June 2020 <br />
+                        Macquarie
+                    </p>
+                    <div>
+                        <svg role="presentation"  width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="none"
+                            class=" group-hover:fill-brand-blue">
+                            <path
+                                d="M9.88417 18.9498L17.1156 11.6722L17.1156 18.3578L18.7972 18.3518V8.78392H9.28997L9.28997 10.4703L15.9272 10.4762L8.69577 17.7538L9.88417 18.9498Z" />
+                        </svg>
+                    </div>
+                </div>
+            </a>
+            <!--<div class="w-full md:flex justify-end items-center mt-10">
+                <div class="w-full md:max-w-[702px] h-[50px] shrink-0 md:flex justify-between">
+                    <div class="md:w-[290px] shrink-0 flex items-center">
+                        <p class="text-text-primary font-sans text-[16px] font-semibold leading-[140%] mr-[19px]">Current
+                            Page:</p>
+                        <div class="inline-flex items-start gap-2">
+                            <button
+                                class="py-3 px-6 flex justify-center gap-1 items-center rounded-full border border-grey">
+                                <p class="text-text-primary font-sans font-semibold leading-[140%] text-[16px]">Page 1</p>
+                                <svg role="presentation" width="16" height="16" viewBox="0 0 16 16" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <mask id="mask0_2025_3025" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0"
+                                        y="0" width="16" height="16">
+                                        <rect width="16" height="16" fill="#D9D9D9" />
+                                    </mask>
+                                    <g mask="url(#mask0_2025_3025)">
+                                        <path
+                                            d="M8 10.2666L4 6.26665L4.93333 5.33331L8 8.39998L11.0667 5.33331L12 6.26665L8 10.2666Z"
+                                            fill="#0C304D" />
+                                    </g>
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-text-primary font-sans text-[16px] font-semibold leading-[140%] ml-[11px]">of 12</p>
+                    </div>
+                    <button
+                        class="w-[125px] py-3 px-6 flex items-center justify-center rounded-full border border-grey text-text-primary font-sans font-semibold leading-[140%] text-[16px] whitespace-nowrap">Next
+                        Page</button>
+                </div>
+            </div>-->
+        </div>
+    </div>
+</section>
+
+{% endblock content %}
+
+
+{% block promo %}
+    <section class="w-full bg-[#F2F4F8] h-[300px] md:h-[424px] flex items-center justify-center mb-[-48px] mt-16 md:mt-11">
+        <div
+            class="w-full max-w-[1069px] py-6 flex justify-around xl:justify-between items-center shrink-0"
+          >
+            <div class="w-full max-w-[540px] h-[176px] xl:ml-0 shrink-0 px-6 md:px-0">
+              <h2
+                class="w-full max-w-[540px] font-sans text-2xl md:text-5xl font-medium leading-[113%] text-text-primary"
+              >
+                Let's work together to strengthen communities.
+            </h2>
+              <div class="w-full flex flex-col md:flex-row items-start gap-4 mt-8">
+                <a href="{% url 'marketing:get_started' %}" role="button"
+                  class="px-6 py-3.5 font-semibold rounded-full bg-brand-cyan text-primary"
+                >
+                  Get Started
+              </a>
+                <a href="{% url 'registration:signup' %}" role="button"
+                  class="px-6 py-3.5 font-semibold bg-white border border-[#BEC4CF] border-solid rounded-full text-text-primary"
+                >
+                  Sign Up for Taproot Plus
+              </a>
+              </div>
+            </div>
+            <div class="h-[376px] w-full max-w-[430px] mr-4 xl:mr-0 shrink-0 hidden md:block">
+              <img src="../../static/marketing/cta-svg.svg" alt="hands together"/>
+            </div>
+          </div>
+    </section>
+{% endblock promo%}

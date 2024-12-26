@@ -1,0 +1,174 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}
+Financials
+{% endblock title %}
+{% block content %}
+<section
+    class="container pt-3.5 pl-[30px] pr-[56px] pb-[30px] w-full md:flex items-center justify-between gap-4 bg-light-grey">
+    <div class="w-full max-w-[496px] pt-9 pb-6 inline-flex items-start flex-col gap-4">
+        <p class="w-full font-sans text-[#6c6c6c] text-[13px] font-semibold leading-[125%] translate-[1px]">ABOUT</p>
+        <h1 class="w-full font-sans text-4xl md:text-5xl text-text-primary font-medium leading-[113%]">Financials</h1>
+    </div>
+    <div class="shrink-0">
+        <svg width="150" height="120" viewBox="0 0 150 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0" role="presentation">
+            <path d="M150 0H0V120H150V0Z" fill="#F2F4F8"/>
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M40.5505 50.4597V51.1097C37.7405 51.6097 35.4904 52.6997 33.8304 54.3797C32.0504 56.1397 30.9405 58.5397 30.4805 61.5798H29.9805C29.5205 58.5497 28.4104 56.1397 26.6404 54.3797C24.8004 52.5097 22.2305 51.3797 18.9805 50.9697V50.5997C22.2305 50.1897 24.7904 49.0598 26.6404 47.1898C28.4204 45.4298 29.5305 43.0297 29.9805 39.9897H30.4805C30.9405 43.0197 32.0504 45.4298 33.8304 47.1898C35.5004 48.8698 37.7405 49.9597 40.5505 50.4597Z" fill="#FFD15B"/>
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M136.622 67.0898V67.5598C134.582 67.9198 132.962 68.7098 131.752 69.9298C130.462 71.2098 129.652 72.9498 129.322 75.1398H128.962C128.632 72.9398 127.822 71.1998 126.542 69.9298C125.202 68.5798 123.352 67.7598 120.992 67.4598V67.1898C123.352 66.8898 125.202 66.0698 126.542 64.7198C127.832 63.4498 128.632 61.6998 128.962 59.5098H129.322C129.652 61.7098 130.462 63.4498 131.752 64.7198C132.962 65.9398 134.592 66.7298 136.622 67.0898Z" fill="#F98543"/>
+            <path d="M118.572 34.4097C121.339 34.4097 123.582 32.1666 123.582 29.3997C123.582 26.6327 121.339 24.3896 118.572 24.3896C115.806 24.3896 113.562 26.6327 113.562 29.3997C113.562 32.1666 115.806 34.4097 118.572 34.4097Z" stroke="#96ECFF" stroke-width="2.5" stroke-miterlimit="10"/>
+            <path d="M69.7006 65.5198C73.5506 69.3698 75.3107 74.5298 74.9807 79.5798C69.9207 79.9098 64.7707 78.1498 60.9207 74.2998C57.0707 70.4498 55.3106 65.2898 55.6406 60.2398C60.7006 59.9098 65.8506 61.6698 69.7006 65.5198Z" fill="#154768"/>
+            <path d="M81.0685 56.36C77.6985 59.73 76.1585 64.24 76.4485 68.66C80.8685 68.95 85.3786 67.41 88.7486 64.04C92.1186 60.67 93.6586 56.16 93.3686 51.74C88.9486 51.45 84.4385 52.99 81.0685 56.36Z" fill="#154768"/>
+            <path d="M75.3906 92.8397V45.4097" stroke="#154768" stroke-width="3" stroke-miterlimit="10" stroke-linecap="round"/>
+            <path d="M74.5106 52.6199C85.0703 52.6199 93.6307 44.0596 93.6307 33.4999C93.6307 22.9402 85.0703 14.3799 74.5106 14.3799C63.9509 14.3799 55.3906 22.9402 55.3906 33.4999C55.3906 44.0596 63.9509 52.6199 74.5106 52.6199Z" fill="#FFD15B"/>
+            <path d="M91.079 85.7397L84.3491 104.17H65.2791L58.5391 85.7397H91.079Z" fill="#F98543"/>
+            <path d="M89.1422 106.48H60.4922C60.4922 105.84 60.8422 105.26 61.4122 104.84C61.9822 104.42 62.7622 104.16 63.6322 104.16H86.0222C87.7522 104.16 89.1522 105.2 89.1522 106.48H89.1422Z" fill="#F98543"/>
+            <path d="M91.079 85.7397L84.3491 104.17H65.2791L58.5391 85.7397H91.079Z" fill="#F98543"/>
+            <path d="M73.4087 43.9199V41.6899C71.8087 41.6599 70.1588 41.2799 69.0588 40.7199C68.8588 40.6199 68.7788 40.3699 68.8688 40.1599L69.2587 38.7499C69.3587 38.5099 69.6488 38.4099 69.8788 38.5299C70.9488 39.0499 72.3588 39.4399 73.8688 39.4399C76.0488 39.4399 77.5187 38.8099 77.5187 37.2999C77.5187 35.7899 76.3187 34.9399 74.0487 34.1499C70.9187 33.0899 68.9887 31.8699 68.9887 29.5699C68.9887 27.2699 70.7988 25.6999 73.6288 25.3099V23.0799C73.6288 22.8299 73.8287 22.6299 74.0787 22.6299H75.0887C75.3387 22.6299 75.5387 22.8299 75.5387 23.0799V25.1999C77.1087 25.2399 78.2588 25.5599 79.1188 25.9299C79.3488 26.0299 79.4587 26.2899 79.3587 26.5199L78.9487 27.8199C78.8487 28.0499 78.5887 28.1499 78.3587 28.0499C77.6487 27.7299 76.5087 27.3399 74.8987 27.3399C72.5387 27.3399 71.6487 28.1899 71.6487 29.2499C71.6487 30.6299 72.7887 31.3199 75.4587 32.2699C78.6187 33.3799 80.2187 34.7599 80.2187 37.1099C80.2187 39.1999 78.5288 41.1599 75.3688 41.6099V43.9199C75.3688 44.1699 75.1687 44.3699 74.9187 44.3699H73.8788C73.6288 44.3699 73.4288 44.1699 73.4288 43.9199H73.4087Z" fill="#154768"/>
+            <path d="M86.3984 24.48L92.0784 18.79" stroke="#F2F4F8" stroke-width="2.5" stroke-miterlimit="10" stroke-linecap="round"/>
+            <path d="M84.9688 29.4599L94.0588 20.3799" stroke="#FFD15B" stroke-width="2.5" stroke-miterlimit="10" stroke-linecap="round"/>
+            <path d="M101.367 20.2099L104.697 16.8799" stroke="#FFD15B" stroke-width="2.5" stroke-miterlimit="10" stroke-linecap="round"/>
+            </svg>
+            
+    </div>
+</section>
+<!--<section>
+    <nav>
+        <ul class="flex items-start w-full !border-b !border-grey gap-4 pt-2">
+            <li
+                class="flex justify-center items-center px-3 py-3 border-b-2 border-solid border-brand-yellow -mb-[1px]">
+                <a href="#overview" class="font-sans text-[16px] leading-[140%] font-semibold text-text-primary" role="button">Overview</a>
+            </li>
+            <li class="flex justify-center items-center px-3 py-3">
+                <a href="#forms" class="font-sans text-[16px] leading-[140%] font-semibold text-text-primary" role="button">Forms & Statements</a>
+            </li>
+        </ul>
+    </nav>
+</section>-->
+<section class="w-full bg-white pt-16 pb-[54px] border-b border-grey" id="overview">
+    <div class="md:flex justify-start items-start">
+        <div class="flex w-[160px] gap-2.5 items-center">
+            <svg role="presentation" width="9" height="9" viewBox="0 0 9 9" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="4.5" cy="4.5" r="4.5" fill="#FFD15B" />
+            </svg>
+            <h2 class="tracking-[1px] text-text-secondary text-[13px] font-semibold leading-[125%]">
+                OVERVIEW
+            </h2>
+        </div>
+        <div class="flex flex-col md:ml-[70px] md:-mt-1.5">
+            <h3
+                class="w-full max-w-[860px] shrink-0 text-text-primary font-sans text-[28px] font-semibold leading-[125%]">
+                Independent auditors are retained to audit our annual financial statements and report directly to our
+                Board’s Audit Committee. We post our audited financial statements and Form 990s as they become
+                available, which is typically in the spring and summer following the year reported.</h3>
+        </div>
+    </div>
+</section>
+<section class="w-full bg-white py-16" id="forms">
+    <div class="md:flex justify-start items-start">
+        <div class="flex w-[160px] gap-2.5 items-center">
+            <svg role="presentation"  width="9" height="9" viewBox="0 0 9 9" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="4.5" cy="4.5" r="4.5" fill="#FFD15B" />
+            </svg>
+            <h2 class="tracking-[1px] text-text-secondary text-[13px] font-semibold leading-[125%]">
+                FORMS & STATEMENTS
+            </h2>
+        </div>
+        <div class="flex flex-col md:ml-[70px] md:-mt-1.5">
+            <div class="inline-flex flex-col items-start">
+                <div class="w-full max-w-[936px] flex py-9 flex-col items-start gap-3 border-b border-grey">
+                    <p class="md:w-[936px] h-[39px] text-text-primary font-sans text-[28px] font-semibold leading-[125%]">2023</p>
+                    <div class="flex gap-3">
+                        <a href="https://drive.google.com/file/d/1Ac225wcdZl8zUKN8G0Qr8ur8jr4O0wLX/view" target="_blank" role="button" class="py-3 md:w-[120px] px-6 flex min-h-[50px] justify-center items-center gap-1 rounded-full border border-grey">
+                            <p class="text-text-primary font-sans text-[16px] font-semibold leading-[140%]">Form 990</p>
+                        </a>
+                        <a href="https://drive.google.com/file/d/1XKzz16JjAZQbf14az7QoT0vnQt4V2OUs/view?usp=sharing" target="_blank" role="button" class="py-3 md:w-[258px] px-6 flex min-h-[50px] justify-center items-center gap-1 rounded-full border border-grey">
+                            <p class="text-text-primary font-sans text-[16px] font-semibold leading-[140%]">Audited Financial Statement</p>
+                        </a></div>
+                </div>
+                <div class="w-full max-w-[936px] flex py-9 flex-col items-start gap-3 border-b border-grey">
+                    <p class="md:w-[936px] h-[39px] text-text-primary font-sans text-[28px] font-semibold leading-[125%]">2022</p>
+                    <div class="flex gap-3">
+                        <a href="https://taprootfoundation.org/wp-content/uploads/2023/12/Taproot-FY2022-Form-990-CA-199-Public.pdf" target="_blank" role="button" class="py-3 md:w-[120px] px-6 flex min-h-[50px] justify-center items-center gap-1 rounded-full border border-grey">
+                            <p class="text-text-primary font-sans text-[16px] font-semibold leading-[140%]">Form 990</p>
+                        </a>
+                        <a href="https://taprootfoundation.org/wp-content/uploads/2023/11/Issued-Financial-Statement-2022.pdf" target="_blank" role="button" class="py-3 md:w-[258px] px-6 flex min-h-[50px] justify-center items-center gap-1 rounded-full border border-grey">
+                            <p class="text-text-primary font-sans text-[16px] font-semibold leading-[140%]">Audited Financial Statement</p>
+                        </a></div>
+                </div>
+                <div class="w-full max-w-[936px] flex py-9 flex-col items-start gap-3 border-b border-grey">
+                    <p class="md:w-[936px] h-[39px] text-text-primary font-sans text-[28px] font-semibold leading-[125%]">2021</p>
+                    <div class="flex gap-3">
+                        <a href="https://taprootfoundation.org/wp-content/uploads/2023/02/Tapfound-Inc.-Exempt-Organization-2021-PUBLIC.pdf" target="_blank" role="button" class="py-3 md:w-[120px] px-6 flex min-h-[50px] justify-center items-center gap-1 rounded-full border border-grey">
+                            <p class="text-text-primary font-sans text-[16px] font-semibold leading-[140%]">Form 990</p>
+                        </a>
+                        <a href="https://taprootfoundation.org/wp-content/uploads/2022/07/Taproot_Audited_Financial_Report_12.31.21.pdf" target="_blank" role="button" class="py-3 md:w-[258px] px-6 flex min-h-[50px] justify-center items-center gap-1 rounded-full border border-grey">
+                            <p class="text-text-primary font-sans text-[16px] font-semibold leading-[140%]">Audited Financial Statement</p>
+                        </a></div>
+                </div>
+                <div class="w-full max-w-[936px] flex py-9 flex-col items-start gap-3 border-b border-grey">
+                    <p class="md:w-[936px] h-[39px] text-text-primary font-sans text-[28px] font-semibold leading-[125%]">2020</p>
+                    <div class="flex gap-3">
+                        <a href="https://taprootfoundation.org/wp-content/uploads/2021/12/TAPFOUNDINC.-2020-990-PUBLIC.pdf" target="_blank" role="button" class="py-3 md:w-[120px] px-6 flex min-h-[50px] justify-center items-center gap-1 rounded-full border border-grey">
+                            <p class="text-text-primary font-sans text-[16px] font-semibold leading-[140%]">Form 990</p>
+                        </a>
+                        <a href="https://taprootfoundation.org/wp-content/uploads/2021/08/2020-Audited-Financial-Statements.pdf" target="_blank" role="button" class="py-3 md:w-[258px] px-6 flex min-h-[50px] justify-center items-center gap-1 rounded-full border border-grey">
+                            <p class="text-text-primary font-sans text-[16px] font-semibold leading-[140%]">Audited Financial Statement</p>
+                        </a></div>
+                </div>
+                <div class="w-full max-w-[936px] flex py-9 flex-col items-start gap-3 border-b border-grey">
+                    <p class="md:w-[936px] h-[39px] text-text-primary font-sans text-[28px] font-semibold leading-[125%]">2019</p>
+                    <div class="flex gap-3">
+                        <a href="https://taprootfoundation.org/wp-content/uploads/2020/09/Taproot-12-31-19-990-public.pdf" target="_blank" role="button" class="py-3 md:w-[120px] px-6 flex min-h-[50px] justify-center items-center gap-1 rounded-full border border-grey">
+                            <p class="text-text-primary font-sans text-[16px] font-semibold leading-[140%]">Form 990</p>
+                        </a>
+                        <a href="https://taprootfoundation.org/wp-content/uploads/2020/06/TAPROOT-FINAL-Audited-FS-12-31-19.pdf" target="_blank" role="button" class="py-3 md:w-[258px] px-6 flex min-h-[50px] justify-center items-center gap-1 rounded-full border border-grey">
+                            <p class="text-text-primary font-sans text-[16px] font-semibold leading-[140%]">Audited Financial Statement</p>
+                        </a></div>
+                </div>
+                <div class="w-full max-w-[936px] flex py-9 flex-col items-start gap-3 border-b border-grey">
+                    <p class="md:w-[936px] h-[39px] text-text-primary font-sans text-[28px] font-semibold leading-[125%]">2018</p>
+                    <div class="flex gap-3">
+                        <a href="https://taprootfoundation.org/taproot-fy18_990/" target="_blank" role="button" class="py-3 md:w-[120px] px-6 flex min-h-[50px] justify-center items-center gap-1 rounded-full border border-grey">
+                            <p class="text-text-primary font-sans text-[16px] font-semibold leading-[140%]">Form 990</p>
+                        </a>
+                        <a href="https://taprootfoundation.org/taproot-audited-financial-statements-2018/" target="_blank" role="button" class="py-3 md:w-[258px] px-6 flex min-h-[50px] justify-center items-center gap-1 rounded-full border border-grey">
+                            <p class="text-text-primary font-sans text-[16px] font-semibold leading-[140%]">Audited Financial Statement</p>
+                        </a></div>
+                </div>
+                <div class="w-full max-w-[936px] flex py-9 flex-col items-start gap-3 border-b border-grey">
+                    <p class="md:w-[936px] h-[39px] text-text-primary font-sans text-[28px] font-semibold leading-[125%]">2017</p>
+                    <div class="flex gap-3">
+                        <a href="https://taprootfoundation.org/wp-content/uploads/2018/08/2017_990.pdf" target="_blank" role="button" class="py-3 md:w-[120px] px-6 flex min-h-[50px] justify-center items-center gap-1 rounded-full border border-grey">
+                            <p class="text-text-primary font-sans text-[16px] font-semibold leading-[140%]">Form 990</p>
+                        </a>
+                        <a href="https://taprootfoundation.org/wp-content/uploads/2018/08/Taproot-Fdn-Audited-Financial-Statements-2017.pdf" target="_blank" role="button" class="py-3 md:w-[258px] px-6 flex min-h-[50px] justify-center items-center gap-1 rounded-full border border-grey">
+                            <p class="text-text-primary font-sans text-[16px] font-semibold leading-[140%]">Audited Financial Statement</p>
+                        </a></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="w-full bg-[#F2F4F8] md:h-[424px] flex items-center justify-center mt-16 md:mt-0">
+    <div class="w-full max-w-[1069px] py-6 flex justify-around xl:justify-between items-center shrink-0">
+      <div class="w-full max-w-[540px] md:h-[176px] ml-4 xl:ml-0 shrink-0">
+        <h2 class="w-full max-w-[540px] font-sans text-2xl md:text-5xl font-medium leading-[113%] text-text-primary">
+          Let's work together to strengthen communities.
+        </h2>
+        <div class="w-full flex items-start gap-4 mt-8">
+          <a href="{% url 'marketing:get_started' %}" role="button"
+            class="px-6 py-3.5 font-semibold rounded-full bg-brand-cyan text-primary">
+            Get Started
+          </a>
+          <a href="{% url 'registration:signup' %}" role="button"
+            class="px-6 py-3.5 font-semibold bg-white border border-[#BEC4CF] border-solid rounded-full text-text-primary">
+            Sign Up for Taproot Plus
+          </a>
+        </div>
+      </div>
+      <div class="h-[376px] w-full max-w-[430px] mr-4 xl:mr-0 shrink-0 hidden md:block">
+        <img src="../../static/marketing/cta-svg.svg" alt="hands together" />
+      </div>
+    </div>
+  </section>
+{% endblock content %}

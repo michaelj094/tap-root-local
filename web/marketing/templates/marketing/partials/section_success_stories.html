@@ -1,0 +1,44 @@
+{% load custom_tags %}
+{% get_case_studies as case_studies %}
+
+<section class="md:grid md:grid-cols-12" id="success">
+  <div class="flex items-center self-start col-span-2 gap-2 mt-6 md:mt-20 ml-2">
+    <svg role="presentation" width="9" height="17" viewBox="0 0 9 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="4.5" cy="8.5" r="4.5" fill="#FFD15B" />
+    </svg>
+    <h2 class="font-sans text-[13px] font-semibold leading-[135%] tracking-[1px] uppercase text-text-secondary">SUCCESS
+      STORIES</h2>
+  </div>
+  <div class="md:col-span-10 md:mt-20">
+    <div class="flex md:justify-end">
+      <a href="{% url 'marketing:success_stories' %}"
+        class="md:flex items-center gap-1 text-lg font-medium text-text-primary hidden" role="button">See All
+        <svg role="presentation" width="16" height="16" viewBox="0 0 16 16" fill="none"
+          xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M12.0475 8.00004L11.6225 8.42504L6.82505 13.225L6.40005 13.65L5.55255 12.8L5.97755 12.375L10.3525 8.00004L5.97505 3.62504L5.55005 3.20004L6.40005 2.35254L6.82505 2.77754L11.625 7.57504L12.05 8.00004H12.0475Z"
+            fill="#0C304D" />
+        </svg>
+      </a>
+    </div>
+    <div class="md:grid md:grid-cols-3 gap-6 mt-4">
+      {% for case_study in case_studies %}
+      <a role="button" href="{% url 'marketing:show_success_story' case_study.slug %}"
+        class="overflow-hidden md:border rounded-lg cursor-pointer md:border-grey hover:border-brand-blue">
+        <div class="w-full h-56">
+          <img src="{{ case_study.featured_image }}" alt="A stock photo of an event"
+            class="object-cover w-full h-full border-b border-grey" />
+        </div>
+        <div class="p-4">
+          <h3 class="mt-3 text-xl font-semibold text-text-primary text-balance">
+            {{ case_study.title }}
+          </h3>
+          <p class="mt-4 font-serif text-base text-text-secondary">
+            {{ case_study.excerpt|safe }}
+          </p>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>

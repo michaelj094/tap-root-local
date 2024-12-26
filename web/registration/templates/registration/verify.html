@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-8 max-w-2xl">
+    <svg width="160" height="160" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg" class="mx-auto mb-9">
+        <g clip-path="url(#clip0_4712_13935)">
+            <path
+                d="M80 160C124.183 160 160 124.183 160 80C160 35.8172 124.183 0 80 0C35.8172 0 0 35.8172 0 80C0 124.183 35.8172 160 80 160Z"
+                fill="#FFD15B" />
+            <path fill-rule="evenodd" clip-rule="evenodd"
+                d="M70.73 30.17V30.81C67.96 31.3 65.75 32.37 64.1 34.03C62.35 35.77 61.25 38.13 60.8 41.12H60.31C59.86 38.13 58.76 35.76 57.01 34.03C55.19 32.19 52.67 31.08 49.46 30.67V30.31C52.67 29.9 55.19 28.79 57.01 26.95C58.76 25.22 59.85 22.85 60.31 19.86H60.8C61.25 22.85 62.35 25.22 64.1 26.95C65.74 28.61 67.96 29.68 70.73 30.17Z"
+                fill="#0080C7" />
+            <path fill-rule="evenodd" clip-rule="evenodd"
+                d="M91.8601 138.07V138.57C89.7101 138.95 87.9801 139.79 86.7101 141.07C85.3501 142.42 84.4901 144.26 84.1401 146.58H83.7601C83.4101 144.25 82.5601 142.41 81.2001 141.07C79.7901 139.64 77.8201 138.77 75.3301 138.46V138.18C77.8201 137.86 79.7901 137 81.2001 135.57C82.5601 134.22 83.4101 132.38 83.7601 130.06H84.1401C84.4901 132.39 85.3401 134.23 86.7101 135.57C87.9901 136.86 89.7101 137.69 91.8601 138.07Z"
+                fill="#F98543" />
+            <path
+                d="M115.45 37.21C118.582 37.21 121.12 34.6714 121.12 31.54C121.12 28.4085 118.582 25.87 115.45 25.87C112.319 25.87 109.78 28.4085 109.78 31.54C109.78 34.6714 112.319 37.21 115.45 37.21Z"
+                stroke="white" stroke-width="2.5" stroke-miterlimit="10" />
+            <path
+                d="M25.8501 84.21C25.8501 83.11 24.9501 82.21 23.8501 82.21H11.1201C10.0201 82.21 9.12012 83.11 9.12012 84.21C9.12012 85.31 10.0201 86.21 11.1201 86.21H23.8501C24.9501 86.21 25.8501 85.31 25.8501 84.21ZM91.0701 86.65C88.9101 87.99 86.1601 87.84 84.1601 86.28L74.4801 78.69C75.1701 77.68 75.5801 76.46 75.5801 75.14C75.5801 71.68 72.7801 68.88 69.3201 68.88C67.4601 68.88 65.8001 69.69 64.6501 70.98L43.0401 54.03C42.6101 54.62 42.2801 55.3 42.1001 56.07L38.4401 71.26L32.3901 95.51H44.1201C45.2201 95.51 46.1201 96.41 46.1201 97.51C46.1201 98.61 45.2201 99.51 44.1201 99.51H39.8901H22.8701C21.7701 99.51 20.8701 100.41 20.8701 101.51C20.8701 102.61 21.7701 103.51 22.8701 103.51H30.4101L29.8501 105.74L27.9701 113.29C27.4101 115.53 29.1101 117.68 31.4101 117.68H120.91C123.62 117.68 125.96 115.86 126.6 113.23L140.55 56.64C140.63 56.28 140.68 55.9 140.67 55.56L91.0701 86.67V86.65Z"
+                fill="white" />
+            <path
+                d="M136.61 51.58H47.8003C45.8603 51.58 44.1003 52.53 43.0303 54.03L62.4403 69.25H60.0903C58.9903 69.25 58.0903 70.15 58.0903 71.25C58.0903 72.35 58.9403 73.19 60.0003 73.24H71.7003C72.8003 73.24 73.7003 74.14 73.7003 75.24C73.7003 76.08 73.1803 76.8 72.4403 77.09L84.1503 86.27C86.1503 87.84 88.9003 87.98 91.0603 86.64L140.66 55.53C140.61 53.39 138.84 51.57 136.59 51.57L136.61 51.58Z"
+                fill="#154768" />
+        </g>
+        <defs>
+            <clipPath id="clip0_4712_13935">
+                <rect width="160" height="160" fill="white" />
+            </clipPath>
+        </defs>
+    </svg>
+
+    <h1 class="text-[2.813rem] leading-[113%] font-medium text-center text-text-primary font-sans mb-2">Verify Your Email to Proceed</h1>
+
+    <!-- <p class="text-xl mb-2 text-center">
+        {{ user.email }} <a href="" class="text-blue-600 hover:underline">Edit</a>
+    </p> -->
+    <!-- Not sure if this is removed from design or not judging from above commented out line -->
+     <p class="mx-auto text-center text-text-primary font-sans text-[1.125rem] leading-[145%] font-semibold">{{ user.email }}</p>
+
+    <p class="text-[1.125rem] leading-[145%] my-6 text-center text-text-secondary">
+        We've sent a verification email to {{ user.email }}.
+    </p>
+
+    <p class="text-[1.125rem] leading-[145%] mb-8 text-center text-text-secondary">
+        Please check your inbox and click the link in the email to verify your email address. If you can't find it,
+        check your spam folder or click the button below to resend the email.
+    </p>
+
+    <div class="flex justify-center mb-8">
+        <form method="post" action="{% url 'registration:resend_verification' %}">
+            {% csrf_token %}
+            <button type="submit"
+                class="py-3 px-6 flex items-center justify-center whitespace-nowrap gap-1 rounded-full border border-[#BEC4CF] text-text-primary font-semibold text-[1rem] leading-[140%]">
+                Resend Verification
+            </button>
+        </form>
+    </div>
+
+    <p class="text-center text-text-secondary text-[1rem] leading-[140%] font-serif]">
+        Still having trouble confirming your email? <a href="mailto:help@taprootplus.org" class="text-brand-blue underline font-medium">Contact our
+            user support team!</a>
+    </p>
+</div>
+{% endblock %}

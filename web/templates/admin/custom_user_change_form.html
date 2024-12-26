@@ -1,0 +1,20 @@
+{% extends 'admin/change_form.html' %}
+{% load i18n %}
+
+{% block submit_buttons_bottom %}
+    {{ block.super }}
+    <div class="submit-row flex" style="margin-top: -20px; padding-bottom: 40px; margin-bottom: 60px;">
+        <input type="button" value="{% trans 'Resend Verification Email' %}" 
+               onclick="if (confirm('Send a new verification email to this user?')) { 
+                   window.location.href='resend-verification/'; 
+               }"
+               class="bg-neutral-600 flex items-center text-cursor justify-center font-medium h-9.5 px-3 py-2 rounded-md text-white dark:bg-red-500/20 dark:text-red-500"
+               style="background-color: #aaaaaa; color: white; margin-right: 8px;">
+        <input type="button" value="{% trans 'Close Account' %}" 
+               onclick="if (confirm('Are you sure you want to close this account? This action cannot be undone.')) { 
+                   window.location.href='close-account/'; 
+               }"
+               class="bg-red-600 flex items-center text-cursor justify-center font-medium h-9.5 px-3 py-2 rounded-md text-white dark:bg-red-500/20 dark:text-red-500"
+               style="background-color: #ba2121; color: white;">
+    </div>
+{% endblock %}

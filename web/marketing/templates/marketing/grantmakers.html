@@ -1,0 +1,613 @@
+{% extends "base.html" %} {% load static %} {% block title %}
+Grantmakers
+{% endblock title %}{% block content %}
+
+<section class="container px-6 pt-16 pb-32 bg-local bg-no-repeat bg-cover border bg-text-primary md:bg-[url(/static/marketing/production/Banner-Provide-Support-Grantmakers.webp)]">
+  <div class="w-full max-w-[568px] bg-white rounded-lg p-9" role="main">
+    <h2 class="font-sans uppercase text-sm text-[#6c6c6c] mt-4">
+      Build a Program
+    </h2>
+    <h1 class="mt-4 font-sans text-2xl md:text-5xl font-medium text-text-primary">
+      Grantmakers
+    </h1>
+    <p class="mt-4 font-serif text-xl text-text-secondary w-full max-w-[496px]">
+      We help you provide beyond-the-grant support to your grantees, bolstering
+      their capacity with the expertise and resources they need to fulfill their
+      missions.
+    </p>
+    <div class="flex gap-2 mt-4">
+      <a href="{% url 'marketing:contact' %}" role="button"
+        class="px-6 py-3.5 font-semibold rounded-full bg-brand-cyan text-primary"
+      >
+        Contact Us
+    </a>
+    </div>
+  </div>
+</section>
+
+<section class="hidden md:block">
+  <nav>
+    <ul class="flex w-full mt-1 border-b border-solid border-grey">
+      <li class="p-4 ml-3 border-b-2 border-solid border-brand-yellow">
+        <a href="#overview" class="font-sans text-lg font-semibold text-primary" role="button"
+          >Overview</a
+        >
+      </li>
+      <li class="p-4 ">
+        <a href="#solutions" class="font-sans text-lg font-semibold text-primary" role="button"
+          >Solutions</a
+        >
+      </li>
+      <li class="p-4 ">
+        <a href="#impact" class="font-sans text-lg font-semibold text-primary" role="button"
+          >Impact</a
+        >
+      </li>
+      <li class="p-4">
+        <a href="#research" class="font-sans text-lg font-semibold text-primary" role="button"
+          >Research</a
+        >
+      </li>
+      <li class="p-4">
+        <a href="#success-stories" class="font-sans text-lg font-semibold text-primary" role="button"
+          >Success Stories</a
+        >
+      </li>
+      <li class="p-4">
+        <a href="#events" class="font-sans text-lg font-semibold text-primary" role="button"
+          >Events</a
+        >
+      </li>
+    </ul>
+  </nav>
+</section>
+
+<section class="md:grid grid-cols-12 mt-16" id="overview">
+  <div class="flex items-center self-start col-span-2 gap-2 ml-2">
+    <svg role="button" 
+      width="9"
+      height="17"
+      viewBox="0 0 9 17"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <circle cx="4.5" cy="8.5" r="4.5" fill="#FFD15B" />
+    </svg>
+    <h2 class="font-sans text-[13px] font-semibold leading-[135%] tracking-[1px] uppercase text-text-secondary">OVERVIEW</h2>
+  </div>
+
+  <div class="col-span-10 rounded-lg bg-text-primary p-11">
+    <div class="md:grid grid-cols-12 gap-10 gap-y-7">
+      <div class="col-span-12 gap-y-10">
+        <h3 class="text-[28px] leading-[125%] w-full max-w-[860px] font-sans font-semibold text-brand-cyan">
+          Augment your giving with capacity-building expertise from skilled volunteers.
+        </h3>
+      </div>
+
+      <div class="col-span-6 my-6 md:my-0">
+        <img st src="{% static 'marketing/production/Feature Photo - Grantmakers.png' %}" alt="two people smiling in a coworking space" />
+      </div>
+
+      <div class="col-span-6">
+        <p class="font-serif text-[18px] leading-[145%] text-primary-invert">
+          Taproot helps foundations go beyond the grant through skills-based
+          volunteer programming that complements traditional funding
+          strategies—amplifying impact and advancing resource equity for your
+          grantees and communities you care about.
+        </p>
+
+        <p class="mt-6 font-serif text-[18px] leading-[145%] text-primary-invert">
+          From our 20+ years of leadership in pro bono and nonprofit capacity
+          building, we know how transformational access to subject-matter
+          expertise and bandwidth is for social good organizations’ reach,
+          impact, and efficiency. By adding pro bono support to your resource
+          toolkit, you can narrow equity and power gaps, unlock and expand the
+          potential of your grantees, and better support the communities they
+          serve.
+        </p>
+
+        <a href="{% url 'marketing:contact' %}" class="text-center flex items-center justify-center w-fit px-6 py-4 mt-6 rounded-full bg-brand-cyan">
+          Chat with our Effective Philanthropy Team
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="md:grid grid-cols-12 pt-16 mt-16 pb-1 md:pb-0 bg-light-grey" id="solutions">
+  <div class="flex items-center self-start col-span-2 gap-2 ml-2">
+    <svg role="button" 
+      width="9"
+      height="17"
+      viewBox="0 0 9 17"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <circle cx="4.5" cy="8.5" r="4.5" fill="#FFD15B" />
+    </svg>
+    <h2 class="font-sans text-[13px] font-semibold leading-[135%] tracking-[1px] uppercase text-text-secondary">SOLUTIONS</h2>
+  </div>
+
+  <div class="col-span-10 p-4 md:p-10 mx-4 md:mx-10 mb-16 bg-white rounded-lg">
+    <div class="md:grid grid-cols-12 gap-y-10">
+      <div class="col-span-6 order-1 md:order-1">
+        <h2 class="w-full max-w-[450px] font-sans text-[28px] leading-[125%] text-text-primary font-semibold">
+          Let’s work together to create bespoke programming targeted to your grantees’ needs.
+        </h2>
+      </div>
+      <div class="flex col-span-6 gap-5 pr-5 order-2 md:order-3">
+        <div class="col-span-6">
+          <p class="font-serif w-full max-w-[450px] text-[18px] leading-[145%] text-text-secondary">
+            Our programs align your grantees’ challenges with expertise from our highly skilled volunteer network. In building these programs, we consider your vision for impact while centering the experience of the organizations you serve.
+          </p>
+        </div>
+      </div>
+      <div class="md:flex col-span-6 gap-5 pr-5 my-4 md:my-0 order-3 md:order-2">
+        <svg role="button"
+          class="flex-none"
+          width="30"
+          height="30"
+          viewBox="0 0 30 30"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <circle cx="15" cy="15" r="15" fill="#FFD15B" />
+          <mask
+            id="mask0_4265_8805"
+            style="mask-type: alpha"
+            maskUnits="userSpaceOnUse"
+            x="3"
+            y="3"
+            width="24"
+            height="24"
+          >
+            <rect x="3" y="3" width="24" height="24" fill="#D9D9D9" />
+          </mask>
+          <g mask="url(#mask0_4265_8805)">
+            <path
+              d="M12.5496 21L6.84961 15.3L8.27461 13.875L12.5496 18.15L21.7246 8.97498L23.1496 10.4L12.5496 21Z"
+              fill="#0C304D"
+            />
+          </g>
+        </svg>
+        <div>
+          <h2 class="self-stretch font-sans text-[20px] leading-[125%] font-semibold text-text-primary">On-demand pro bono resources</h2>
+          <p class="self-stretch text-text-primary font-serif text-[18px] leading-[145%] mt-1">
+            World-class nonprofit readiness support for grantees through our innovative Taproot Plus platform.
+          </p>
+        </div>
+      </div>
+      <div class="md:flex col-span-6 gap-5 pr-5 my-4 md:my-0 order-4 md:order-4">
+        <svg role="button"
+          class="flex-none"
+          width="30"
+          height="30"
+          viewBox="0 0 30 30"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <circle cx="15" cy="15" r="15" fill="#FFD15B" />
+          <mask
+            id="mask0_4265_8805"
+            style="mask-type: alpha"
+            maskUnits="userSpaceOnUse"
+            x="3"
+            y="3"
+            width="24"
+            height="24"
+          >
+            <rect x="3" y="3" width="24" height="24" fill="#D9D9D9" />
+          </mask>
+          <g mask="url(#mask0_4265_8805)">
+            <path
+              d="M12.5496 21L6.84961 15.3L8.27461 13.875L12.5496 18.15L21.7246 8.97498L23.1496 10.4L12.5496 21Z"
+              fill="#0C304D"
+            />
+          </g>
+        </svg>
+        <div>
+          <h2 class="self-stretch font-sans text-[20px] leading-[125%] font-semibold text-text-primary">Invest in equitable nonprofit resource access</h2>
+          <p class="font-serif w-full max-w-[450px] text-[18px] leading-[145%] text-text-secondary mt-1">
+            Partner with Taproot for sector- and need-based programming.
+          </p>
+        </div>
+      </div>
+      <div class="md:flex col-span-6 gap-5 pr-5 my-4 md:my-0 order-5 md:order-5">
+        <svg role="button"
+          class="flex-none"
+          width="30"
+          height="30"
+          viewBox="0 0 30 30"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <circle cx="15" cy="15" r="15" fill="#FFD15B" />
+          <mask
+            id="mask0_4265_8805"
+            style="mask-type: alpha"
+            maskUnits="userSpaceOnUse"
+            x="3"
+            y="3"
+            width="24"
+            height="24"
+          >
+            <rect x="3" y="3" width="24" height="24" fill="#D9D9D9" />
+          </mask>
+          <g mask="url(#mask0_4265_8805)">
+            <path
+              d="M12.5496 21L6.84961 15.3L8.27461 13.875L12.5496 18.15L21.7246 8.97498L23.1496 10.4L12.5496 21Z"
+              fill="#0C304D"
+            />
+          </g>
+        </svg>
+        <div>
+          <h2 class="self-stretch font-sans text-[20px] leading-[125%] font-semibold text-text-primary">Customized capacity-building programs for groups
+          </h2>
+          <p class="font-serif w-full max-w-[450px] text-[18px] leading-[145%] text-text-secondary mt-1">
+            From half-day to multi-week models and everything in between—programs are tailored to meet the needs of your grantee cohort.
+          </p>
+        </div>
+      </div>
+      <div class="md:flex col-span-6 gap-5 pr-5 order-6 md:order-4">
+        <div class="md:flex items-center justify-end gap-3">
+          <a href="{% url 'marketing:contact' %}" role="button"
+            class="text-center my-4 md:my-0 px-6 py-4 h-[50px] text-[16px] font-bold border rounded-full bg-brand-cyan text-text-primary flex justify-center items-center"
+          >
+            Contact Us
+          </a>
+          <a href="{% url 'marketing:support_taproot' %}" role="button"
+            class="text-center my-4 md:my-0 px-6 py-4 h-[50px] text-[16px] font-bold bg-white border rounded-full border-primary-invert text-text-primary flex items-center"
+          >
+            More Ways to Support Taproot
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  
+  
+</section>
+
+<section class="md:grid grid-cols-12" id="impact">
+  <div class="flex items-center self-start col-span-2 gap-2 mt-12 ml-2">
+    <svg role="button" 
+      width="9"
+      height="17"
+      viewBox="0 0 9 17"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <circle cx="4.5" cy="8.5" r="4.5" fill="#FFD15B" />
+    </svg>
+    <h2 class="font-sans text-[13px] font-semibold leading-[135%] tracking-[1px] uppercase text-text-secondary">IMPACT</h2>
+  </div>
+
+  <div class="col-span-10">
+    <p class="col-span-10 gap-2 pt-16 text-xl font-semibold hidden md:block">Testimonials</p>
+
+    <div
+      class="hidden md:flex flex-col items-center justify-between gap-5 py-12 mt-4 rounded-lg md:flex-row bg-text-primary px-14"
+    >
+      <div class="grid items-center w-full grid-cols-3 gap-20">
+        <div class="flex col-span-2 gap-4">
+          <div>
+            <svg role="button" 
+              width="37"
+              height="28"
+              viewBox="0 0 37 28"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M17.2374 3.83562C13.6508 5.40639 11.2171 6.92238 9.9362 8.38356C8.65529 9.80822 8.01484 11.3607 8.01484 13.0411C8.01484 14.1005 8.38081 15.0137 9.11276 15.7808C9.84471 16.5479 10.6864 17.2237 11.638 17.8082C12.5895 18.3927 13.4313 18.9406 14.1632 19.4521C14.8952 19.9635 15.2611 20.4932 15.2611 21.0411C15.2611 23.0502 14.6024 24.7123 13.2849 26.0274C12.004 27.3425 10.229 28 7.95994 28C5.6177 28 3.69634 27.2329 2.19585 25.6986C0.731949 24.1644 0 21.9909 0 19.1781C0 16.3288 0.475766 13.79 1.4273 11.5616C2.41543 9.33333 4.02572 7.28767 6.25816 5.42466C8.4906 3.52512 11.5282 1.7169 15.3709 0L17.2374 3.83562ZM37 3.83562C33.4135 5.40639 30.9797 6.92238 29.6988 8.38356C28.4179 9.80822 27.7774 11.3607 27.7774 13.0411C27.7774 14.1005 28.1434 15.0137 28.8754 15.7808C29.6073 16.5479 30.4491 17.2237 31.4006 17.8082C32.3521 18.3927 33.1939 18.9406 33.9258 19.4521C34.6578 19.9635 35.0237 20.4932 35.0237 21.0411C35.0237 23.0502 34.365 24.7123 33.0475 26.0274C31.7666 27.3425 29.9916 28 27.7226 28C25.3803 28 23.459 27.2329 21.9585 25.6986C20.4946 24.1644 19.7626 21.9909 19.7626 19.1781C19.7626 16.3288 20.2384 13.79 21.1899 11.5616C22.178 9.33333 23.7883 7.28767 26.0208 5.42466C28.2532 3.52512 31.2908 1.7169 35.1335 0L37 3.83562Z"
+                fill="white"
+              />
+            </svg>
+          </div>
+          <blockquote class="text-2xl text-balance">
+            <h3>
+              <span class="text-brand-cyan">
+                Taproot plays an important role in Porticus’ commitment to offer our partners support that goes beyond funding. Via their diverse pool of skilled-based volunteers, Taproot is equipped to respond to the dreams and challenges of our partners.
+              </span>
+
+              <span class="text-white">
+                We enjoy collaborating with Taproot and greatly appreciate their efforts in getting to know our partners. Taproot’s support – whether it’s through coordinated events or volunteer engagement – has made it possible for partners to increase their organizational capacity and efficiency, all which enables them to better serve their communities.”
+              </span>
+            </h3>
+          </blockquote>
+        </div>
+        <div>
+          <img
+            src="{% static 'marketing/production/testimonials/daisy vazquez.png' %}"
+            alt="Michelle Simons Avatar"
+          />
+          <p class="mt-3 text-lg font-semibold text-primary-invert">
+            Daisy Vazquez
+          </p>
+          <p class="mt-1 text-grey">
+            Programme Manager, Porticus
+          </p>
+
+          <div class="flex items-center justify-end gap-10 mt-10">
+           <!--<div class="text-sm font-semibold text-grey">1 | 4</div>
+            <div class="flex gap-2.5">
+              <button>
+                <svg role="button" 
+                  width="52"
+                  height="52"
+                  viewBox="0 0 52 52"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <g opacity="0.2">
+                    <circle
+                      cx="26"
+                      cy="26"
+                      r="25.5"
+                      fill="#96ECFF"
+                      stroke="#96ECFF"
+                    />
+                    <path
+                      d="M19.929 26L20.5665 25.3625L27.7628 18.1625L28.4003 17.525L29.6715 18.8L29.034 19.4375L22.4715 26L29.0378 32.5625L29.6753 33.2L28.4003 34.4713L27.7628 33.8338L20.5628 26.6375L19.9253 26L19.929 26Z"
+                      fill="#0C304D"
+                    />
+                  </g>
+                </svg>
+              </button>
+              <button>
+                <svg role="button" 
+                  width="52"
+                  height="52"
+                  viewBox="0 0 52 52"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <circle
+                    cx="26"
+                    cy="26"
+                    r="25.5"
+                    transform="matrix(-1 0 0 1 52 0)"
+                    fill="#96ECFF"
+                    stroke="#96ECFF"
+                  />
+                  <rect
+                    width="24"
+                    height="24"
+                    transform="matrix(1 -8.74228e-08 -8.74228e-08 -1 14 38)"
+                    fill="#96ECFF"
+                  />
+                  <path
+                    d="M32.071 26L31.4335 25.3625L24.2372 18.1625L23.5997 17.525L22.3285 18.8L22.966 19.4375L29.5285 26L22.9622 32.5625L22.3247 33.2L23.5997 34.4713L24.2372 33.8338L31.4372 26.6375L32.0747 26L32.071 26Z"
+                    fill="#0C304D"
+                  />
+                </svg>
+              </button>
+            </div>-->
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-span-10 p-6 rounded-lg bg-brand-yellow mt-9">
+      <div class="flex justify-between">
+        <h2 class="text-xl text-text-primary font-semibold">Impact</h2>
+        <div>
+          <svg role="button" 
+            width="40"
+            height="38"
+            viewBox="0 0 40 38"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M14 12.54V12.95C12.24 13.26 10.84 13.94 9.80002 14.99C8.69002 16.09 7.99002 17.59 7.71002 19.49H7.40002C7.11002 17.59 6.42003 16.09 5.31003 14.99C4.16003 13.82 2.56002 13.12 0.52002 12.86V12.63C2.55002 12.37 4.15003 11.66 5.31003 10.5C6.42003 9.4 7.11002 7.9 7.40002 6H7.71002C8.00002 7.9 8.69002 9.4 9.80002 10.5C10.84 11.55 12.25 12.23 14 12.54Z"
+              fill="white"
+            />
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M40 6.54001V6.95C38.24 7.26 36.84 7.94001 35.8 8.99001C34.69 10.09 33.99 11.59 33.71 13.49H33.4C33.11 11.59 32.42 10.09 31.31 8.99001C30.16 7.82001 28.56 7.12 26.52 6.86V6.63C28.55 6.37 30.15 5.66 31.31 4.5C32.42 3.4 33.11 1.9 33.4 0H33.71C34 1.9 34.69 3.4 35.8 4.5C36.84 5.55 38.25 6.23001 40 6.54001Z"
+              fill="#4D9CC8"
+            />
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M30.52 28.2113V28.7887C28.0393 29.2253 26.066 30.1831 24.6001 31.662C23.0356 33.2113 22.0489 35.3239 21.6543 38H21.2173C20.8086 35.3239 19.836 33.2113 18.2715 31.662C16.6506 30.0141 14.3954 29.0282 11.52 28.662V28.338C14.3813 27.9718 16.6365 26.9718 18.2715 25.338C19.836 23.7887 20.8086 21.6761 21.2173 19H21.6543C22.063 21.6761 23.0356 23.7887 24.6001 25.338C26.066 26.8169 28.0534 27.7747 30.52 28.2113Z"
+              fill="#F98543"
+            />
+          </svg>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 mt-2">
+        <div class="py-6">
+          <h3 class="text-5xl text-text-primary font-medium">95%</h3>
+          <p class="mt-1 font-serif text-base text-text-secondary">
+            of nonprofits indicated that their Taproot program experience met or
+            exceeded their project goals
+          </p>
+        </div>
+
+        <div class="md:p-6 md:border-l border-white border-solid">
+          <h3 class="text-5xl text-text-primary font-medium">94%</h3>
+          <p class="mt-1 font-serif text-base text-text-secondary">
+            of nonprofits reported that the quality of the deliverable they
+            received from Taproot programming was good or excellent
+          </p>
+        </div>
+
+        <div class="md:p-6 md:border-l border-white border-solid">
+          <h3 class="text-5xl text-text-primary font-medium">89%</h3>
+          <p class="mt-1 font-serif text-base text-text-secondary">
+            of nonprofits shared that their Taproot pro bono experience
+            contributed towards increased organizational effectiveness
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<hr class="mt-12 border-solid bg-primary-invert" />
+
+{% include "partials/tools_research.html" %}
+
+<div class="w-full max-w-[1380px] min-h-[123px] rounded-lg bg-[#0C304D] py-7 pl-6 pr-[37px] my-[49px]">
+  <div class="flex flex-col md:flex-row gap-4 md:gap-0 items-center justify-between">
+    <svg role="button"  width="80" height="63" viewBox="0 0 80 63" fill="none" xmlns="http://www.w3.org/2000/svg"
+          class="shrink-0">
+          <path fill-rule="evenodd" clip-rule="evenodd"
+              d="M79.48 6.54001V6.95C77.72 7.26 76.32 7.94001 75.28 8.99001C74.17 10.09 73.47 11.59 73.19 13.49H72.88C72.59 11.59 71.9 10.09 70.79 8.99001C69.64 7.82001 68.04 7.12 66 6.86V6.63C68.03 6.37 69.63 5.66 70.79 4.5C71.9 3.4 72.59 1.9 72.88 0H73.19C73.48 1.9 74.17 3.4 75.28 4.5C76.32 5.55 77.73 6.23001 79.48 6.54001Z"
+              fill="#F98543" />
+          <path fill-rule="evenodd" clip-rule="evenodd"
+              d="M19 23.2113V23.7887C16.5193 24.2253 14.546 25.1831 13.0801 26.662C11.5156 28.2113 10.5289 30.3239 10.1343 33H9.69733C9.28858 30.3239 8.31603 28.2113 6.75149 26.662C5.13057 25.0141 2.87537 24.0282 0 23.662V23.338C2.86127 22.9718 5.11648 21.9718 6.75149 20.338C8.31603 18.7887 9.28858 16.6761 9.69733 14H10.1343C10.543 16.6761 11.5156 18.7887 13.0801 20.338C14.546 21.8169 16.5334 22.7747 19 23.2113Z"
+              fill="#96ECFF" />
+          <path fill-rule="evenodd" clip-rule="evenodd"
+              d="M29 7.81765V8.18235C27.4332 8.45811 26.1869 9.06301 25.2611 9.99704C24.273 10.9755 23.6498 12.3099 23.4006 14H23.1246C22.8665 12.3099 22.2522 10.9755 21.2641 9.99704C20.2404 8.95627 18.816 8.33358 17 8.1023V7.8977C18.8071 7.66642 20.2315 7.03484 21.2641 6.00296C22.2522 5.02446 22.8665 3.69014 23.1246 2H23.4006C23.6588 3.69014 24.273 5.02446 25.2611 6.00296C26.1869 6.93699 27.4421 7.54189 29 7.81765Z"
+              fill="#0080C7" />
+          <g clip-path="url(#clip0_2031_11172)">
+              <path
+                  d="M52.36 62.72C66.9182 62.72 78.72 50.9182 78.72 36.36C78.72 21.8018 66.9182 10 52.36 10C37.8018 10 26 21.8018 26 36.36C26 50.9182 37.8018 62.72 52.36 62.72Z"
+                  fill="#FFD15B" />
+              <path d="M40.1201 39.3799L40.6701 37.1299" stroke="#0C304D" stroke-width="1.5"
+                  stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M41.57 33.5899L42.81 28.4399H68.6L64.34 45.7299H38.54L39.32 42.5999" stroke="#0C304D"
+                  stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M43.04 28.8599L54.18 37.5999L68.46 28.6499" stroke="#0C304D" stroke-width="1.5"
+                  stroke-linejoin="round" />
+              <path d="M46.4301 42.3501H34.3401" stroke="#0C304D" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              <path d="M36.75 36.75H43.22" stroke="#0C304D" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              <path d="M37.3199 32.1699H32.3999" stroke="#0C304D" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" />
+          </g>
+          <circle cx="13" cy="51" r="2" fill="#F98543" />
+          <defs>
+              <clipPath id="clip0_2031_11172">
+                  <rect width="52.73" height="52.73" fill="white" transform="translate(26 10)" />
+              </clipPath>
+          </defs>
+      </svg>
+      <p
+          class="ml-2 w-full max-w-[306.968px] text-brand-cyan font-sans text-[16px] font-semibold leading-[140%]">
+          Get the latest Taproot blogs, resources, and events sent to your inbox.</p>
+      <div
+          class="md:ml-10 w-full max-w-[300px] xl:max-w-[429.755px] h-16 shrink-0 rounded-full bg-[#154768] py-[7px] pr-[6px] pl-6 flex justify-between items-center">
+          <input type="email"
+              class="p-0 m-0 appearance-none w-[80%] outline-none bg-[#154768] border-none ring-0 placeholder:text-brand-cyan placeholder:text-[18px] placeholder:font-serif text-brand-cyan text-[18px] font-serif leading-[145%]"
+              placeholder="Your email address" aria-label="Email"/>
+          <button class="">
+            <svg role="button"  width="51" height="50" viewBox="0 0 51 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path
+                      d="M0.400391 25C0.400391 11.1929 11.7546 0 25.5617 0V0C39.3688 0 50.723 11.1929 50.723 25V25C50.723 38.8071 39.3688 50 25.5617 50V50C11.7546 50 0.400391 38.8071 0.400391 25V25Z"
+                      fill="#96ECFF" />
+                  <path
+                      d="M29.6108 25L29.1858 25.425L24.3883 30.225L23.9633 30.65L23.1158 29.8L23.5408 29.375L27.9158 25L23.5383 20.625L23.1133 20.2L23.9633 19.3525L24.3883 19.7775L29.1883 24.575L29.6133 25H29.6108Z"
+                      fill="#0C304D" />
+              </svg>
+          </button>
+      </div>
+  </div>
+</div>
+
+{% include "marketing/partials/section_success_stories_custom.html" %}
+
+{% include "partials/events.html" %}
+
+<!-- <section class="md:grid grid-cols-12 mt-16" id="events">
+  <div class="flex items-center self-start col-span-2 gap-2 ml-2">
+    <svg role="button" 
+      width="9"
+      height="17"
+      viewBox="0 0 9 17"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <circle cx="4.5" cy="8.5" r="4.5" fill="#FFD15B" />
+    </svg>
+    <h2 class="font-sans text-[13px] font-semibold leading-[135%] tracking-[1px] uppercase text-text-secondary">EVENTS</h2>
+  </div>
+
+  <div class="col-span-10">
+    <div class="flex justify-end gap-4">
+      <a href="{% url 'event:index' %}" class="text-base font-semibold text-text-primary" role="button">See All</a>
+      <div class="flex items-center">
+        <svg role="button" 
+          width="8"
+          height="12"
+          viewBox="0 0 8 12"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M7.0473 6.00004L6.6223 6.42504L1.8248 11.225L1.3998 11.65L0.552305 10.8L0.977305 10.375L5.3523 6.00004L0.974805 1.62504L0.549805 1.20004L1.3998 0.352539L1.8248 0.777539L6.6248 5.57504L7.0498 6.00004H7.0473Z"
+            fill="#0C304D"
+          />
+        </svg>
+      </div>
+    </div>
+    <div class="md:grid grid-cols-2 gap-6 mt-4">
+      <div class="col-span-1 p-6 border rounded-lg">
+        <div class="md:grid grid-cols-3">
+          <div class="col-span-1">
+            <img src="{% static 'marketing/grantmaker-img-2.png' %}" alt="Two people collaborating at work" />
+          </div>
+          <div class="flex flex-col col-span-2 gap-4">
+            <p class="text-base font-semibold text-text-secondary">
+              May 8, 2024
+            </p>
+            <h3 class="text-xl font-semibold text-text-primary">
+              Tapping into Under-Utilized Volunteer Skills
+            </h3>
+            <p class="font-serif text-base text-text-secondary">
+              Let’s talk about the volunteer skills that aren’t being fully
+              utilized by Taproot’s network and how your nonprofit can take
+              advantage of these resources.
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="col-span-1 p-6 border rounded-lg">
+        <div class="md:grid grid-cols-3">
+          <div class="col-span-1">
+            <img src="{% static 'marketing/grantmaker-img-2.png' %}" alt="Two people collaborating at work" />
+          </div>
+          <div class="flex flex-col col-span-2 gap-4">
+            <p class="text-base font-semibold text-text-secondary">
+              May 23, 2024
+            </p>
+            <h3 class="text-xl font-semibold text-text-primary">
+              Your Guide to Virtual Volunteering
+            </h3>
+            <p class="font-serif text-base text-text-secondary">
+              You have the power to make a difference using your professional
+              skills, all from the safety and comfort of your own home...
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section> -->
+
+<section class="w-full bg-[#F2F4F8] md:h-[424px] flex items-center justify-center mt-11 pl-6 md:pl-0">
+  <div class="w-full max-w-[1069px] py-6 flex justify-around xl:justify-between items-center shrink-0">
+      <div class="w-full max-w-[540px] md:h-[176px] md:ml-4 xl:ml-0 shrink-0">
+          <h2 class="md:w-full max-w-[540px] font-sans text-2xl md:text-5xl font-medium leading-[113%] text-text-primary">
+              Together, we can amplify your impact on grantees and their communities.
+          </h2>
+          <div class="w-full flex items-start gap-4 mt-8">
+              <a role="button" href="{% url 'marketing:contact' %}" class="px-6 py-3.5 font-semibold rounded-full bg-brand-cyan text-primary">
+                  Contact Us
+              </a>
+          </div>
+      </div>
+      <div class="h-[376px] w-full max-w-[430px] mr-4 xl:mr-0 shrink-0 hidden md:block">
+          <img src="../../static/marketing/cta-svg.svg" alt="hands together" class="" />
+      </div>
+  </div>
+</section>
+{% endblock content %} {% block promo %}
+{% endblock %}

@@ -1,0 +1,238 @@
+{% extends "base.html" %} {% block content %}
+<form method="post" action="{% url 'application:apply' opportunity.type opportunity.id %}">
+    {% csrf_token %}
+    <div class="grid grid-cols-12">
+        <div class="col-span-3">
+            <div class="flex w-[160px] gap-2.5 items-center">
+                <svg
+                    role="presentation"
+                    width="9"
+                    height="9"
+                    viewBox="0 0 9 9"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                >
+                    <circle cx="4.5" cy="4.5" r="4.5" fill="#FFD15B"></circle>
+                </svg>
+                <h2
+                    class="tracking-[1px] text-text-secondary text-[13px] font-semibold leading-[125%]"
+                >
+                    OVERVIEW
+                </h2>
+            </div>
+        </div>
+        <div class="col-span-6 space-y-4">
+            <p class="text-[28px] text-text-primary font-semibold leading-[125%] font-sans w-full">
+                {{ opportunity.type|title }}
+            </p>
+
+            <div class="flex flex-wrap gap-2">
+                <span class="bg-gray-200 text-gray-700 px-3 py-1 rounded-full text-sm">{{opportunity.category}}</span>
+            </div>
+
+            <div class="flex flex-wrap items-center space-x-4 mb-4 text-gray-600">
+                <div class="flex items-center mb-2">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    {{ opportunity.name }}
+                </div>
+                <div class="flex items-center mb-2">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+                    {{ opportunity.organization_name }}
+                </div>
+            </div>
+
+            <p class="font-serif leading-[145%] text-[18px] text-text-secondary">
+                {{ opportunity.short_description }}
+            </p>
+        </div>
+        <div class="col-span-3">
+
+        </div>
+    </div>
+
+    <div class="grid grid-cols-12 mt-8 pt-8 border-t border-neutral-200">
+        <div class="col-span-3">
+            <div class="flex w-[160px] gap-2.5 items-center">
+                <svg
+                    role="presentation"
+                    width="9"
+                    height="9"
+                    viewBox="0 0 9 9"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                >
+                    <circle cx="4.5" cy="4.5" r="4.5" fill="#FFD15B"></circle>
+                </svg>
+                <h2
+                    class="tracking-[1px] text-text-secondary text-[13px] font-semibold leading-[125%]"
+                >
+                    REQUIREMENTS
+                </h2>
+            </div>
+        </div>
+        <div class="col-span-6">
+            <p class="text-[28px] text-text-primary font-semibold leading-[125%] font-sans w-full">
+                Let's make sure you're a great fit!
+            </p>
+
+            <p class="mt-4 font-serif leading-[145%] text-[18px] text-text-secondary">
+                Thanks for offering to donate your time and talent to an important cause! We want you and your pro bono partner have the best possible experience working together during this Taproot Plus Session. We need your help and commitment to make that a reality. Please confirm the following:
+            </p>
+
+            <div class="flex items-start mt-4">
+                <div class="flex items-center h-5">
+                    <input id="{{ form.professional_experience.id_for_label }}"
+                           name="{{ form.professional_experience.html_name }}"
+                           type="checkbox"
+                           class="focus:ring-indigo-500 h-4 w-4 text-indigo-600 border-gray-300 rounded"
+                           {% if form.professional_experience.value %}checked{% endif %}>
+                </div>
+                <div class="ml-3 text-sm">
+                    <label for="{{ form.professional_experience.id_for_label }}" class="font-medium text-text-secondary text-base font-serif">
+                        {{ form.professional_experience.label }}
+                    </label>
+                    {% if form.professional_experience.errors %}
+                        <p class="text-red-500 text-sm mt-1">{{ form.professional_experience.errors|join:", " }}</p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="flex items-start mt-4">
+                <div class="flex items-center h-5">
+                    <input id="{{ form.attendance_commitment.id_for_label }}"
+                           name="{{ form.attendance_commitment.html_name }}"
+                           type="checkbox"
+                           class="focus:ring-indigo-500 h-4 w-4 text-indigo-600 border-gray-300 rounded"
+                           {% if form.attendance_commitment.value %}checked{% endif %}>
+                </div>
+                <div class="ml-3 text-sm">
+                    <label for="{{ form.attendance_commitment.id_for_label }}" class="font-medium text-text-secondary text-base font-serif">
+                        {{ form.attendance_commitment.label }}
+                    </label>
+                    {% if form.attendance_commitment.errors %}
+                        <p class="text-red-500 text-sm mt-1">{{ form.attendance_commitment.errors|join:", " }}</p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="flex items-start mt-4">
+                <div class="flex items-center h-5">
+                    <input id="{{ form.respect_commitment.id_for_label }}"
+                           name="{{ form.respect_commitment.html_name }}"
+                           type="checkbox"
+                           class="focus:ring-indigo-500 h-4 w-4 text-indigo-600 border-gray-300 rounded"
+                           {% if form.respect_commitment.value %}checked{% endif %}>
+                </div>
+                <div class="ml-3 text-sm">
+                    <label for="{{ form.respect_commitment.id_for_label }}" class="font-medium text-text-secondary text-base font-serif">
+                        {{ form.respect_commitment.label }}
+                    </label>
+                    {% if form.respect_commitment.errors %}
+                        <p class="text-red-500 text-sm mt-1">{{ form.respect_commitment.errors|join:", " }}</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-12 mt-8 pt-8 border-t border-neutral-200">
+        <div class="col-span-3">
+            <div class="flex w-[160px] gap-2.5 items-center">
+                <svg
+                    role="presentation"
+                    width="9"
+                    height="9"
+                    viewBox="0 0 9 9"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                >
+                    <circle cx="4.5" cy="4.5" r="4.5" fill="#FFD15B"></circle>
+                </svg>
+                <h2
+                    class="tracking-[1px] text-text-secondary text-[13px] font-semibold leading-[125%]"
+                >
+                    YOUR INTEREST
+                </h2>
+            </div>
+        </div>
+        <div class="col-span-6">
+            <div>
+                <label for="{{ form.experience_description.id_for_label }}" class="block text-[18px] font-semibold text-text-primary mb-2">
+                    {{ form.experience_description.label }}
+                </label>
+                <textarea id="{{ form.experience_description.id_for_label }}"
+                    name="{{ form.experience_description.html_name }}"
+                    rows="4"
+                    class="w-full px-3 py-2 text-gray-700 text-base border rounded-lg focus:outline-none focus:border-indigo-500 font-serif"
+                    placeholder="I am excited to share my experience with you because...">{{ form.experience_description.value|default_if_none:'' }}</textarea>
+                {% if form.experience_description.errors %}
+                    <p class="text-red-500 text-sm mt-1">{{ form.experience_description.errors|join:", " }}</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-12 mt-8 pt-8 border-t border-neutral-200">
+        <div class="col-span-3">
+            <div class="flex w-[160px] gap-2.5 items-center">
+                <svg
+                    role="presentation"
+                    width="9"
+                    height="9"
+                    viewBox="0 0 9 9"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                >
+                    <circle cx="4.5" cy="4.5" r="4.5" fill="#FFD15B"></circle>
+                </svg>
+                <h2
+                    class="tracking-[1px] text-text-secondary text-[13px] font-semibold leading-[125%]"
+                >
+                    AVAILABILITY
+                </h2>
+            </div>
+        </div>
+        
+        <div class="col-span-9">
+            <p class="font-serif leading-[145%] text-[18px] text-text-secondary">
+                Let us know your availability. Select 5-10 times over at least 3 days for your Taproot Session. Please note that we adjust the time zone automatically based on your IP address.
+            </p>
+
+            {% if form.non_field_errors %}
+            <div class="mt-4 mb-4 text-red-500 relative" role="alert">
+                <ul class="">
+                    {% for error in form.non_field_errors %}
+                    <li class="text-sm">{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+
+            <div class="mt-8 bg-neutral-200 py-3 px-6 font-medium rounded-full inline-block" id="user_timezone_visible"></div>
+
+            <div id="calendar-container" data-type="{{ opportunity.type }}" data-id="{{ opportunity.id }}">
+                {% include "application/partials/calendar.html" %}
+            </div>
+        </div>
+    </div>
+
+    <input type="hidden" name="user_timezone" id="user_timezone" />
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const timezoneInput = document.getElementById("user_timezone");
+            timezoneInput.value = Intl.DateTimeFormat().resolvedOptions().timeZone;
+
+            const timezoneInputVisible = document.getElementById("user_timezone_visible");
+            timezoneInputVisible.innerText = Intl.DateTimeFormat().resolvedOptions().timeZone;
+        });
+    </script>
+
+    <div class="grid grid-cols-12 mt-8">
+        <div class="col-start-4 col-span-7">
+            <button type="submit" class="inline-block px-6 py-3.5 font-semibold rounded-full bg-brand-cyan text-text-primary text-center">
+                Apply Now
+            </button>
+        </div>
+    </div>
+</form>
+{% endblock %}

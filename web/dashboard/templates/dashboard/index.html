@@ -1,0 +1,90 @@
+{% extends "dashboard.html" %}
+{% load static %}
+
+{% block content %}
+<div class="">
+    <!-- Top row -->
+    <!-- <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+        <div class="bg-white p-4 rounded-lg shadow">
+            <h2 class="text-lg font-semibold mb-2">Manage Active Partnership(s)</h2>
+            <a href="{% url 'dashboard:index' %}" class="text-blue-600 hover:underline">View details &gt;</a>
+        </div>
+        <div class="bg-white p-4 rounded-lg shadow">
+            <h2 class="text-lg font-semibold mb-2">Check Open Application(s)</h2>
+            <a href="{% url 'dashboard:index' %}" class="text-blue-600 hover:underline">View details &gt;</a>
+        </div>
+    </div> -->
+
+    <!-- Main content area -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Left column (2/3 width on large screens) -->
+        <div class="lg:col-span-2">
+            <div class="bg-white rounded-xl border border-neutral-200 shadow-xs">
+                <div class="flex p-8 justify-between items-center mb-4">
+                    <h2 class="text-2xl font-medium">Your Listings</h2>
+                    <div class="space-x-2 flex">
+                        {% if user_profile.user_role != 3 %}
+                        <a href="{% url 'dashboard:create_project' %}" class="block font-medium items-center justify-center px-7 py-3 gap-2 rounded-full whitespace-nowrap text-text-primary bg-brand-cyan">
+                            Create Project
+                        </a>
+                        {% endif %}
+                        <a href="{% url 'dashboard:create_session' %}" class="block font-medium items-center justify-center px-7 py-3 gap-2 rounded-full whitespace-nowrap text-text-primary bg-brand-cyan">
+                            Create Session
+                        </a>
+                    </div>
+                </div>
+
+                <div id="tab-content">
+                    <div class="px-8 text-sm font-medium text-center text-gray-500 border-b border-gray-200 dark:text-gray-400 dark:border-gray-700">
+                        <ul class="flex flex-wrap -mb-px">
+                            <li class="me-2">
+                                <button hx-get="{% url 'dashboard:index' %}" hx-replace-url="true" hx-select="#tab-content" hx-target="#tab-content" hx-swap="outerHTML" 
+                                    class="inline-block p-4 border-b-2 rounded-t-lg {% if not state %}text-black border-brand-yellow active{% else %}border-transparent hover:text-gray-600 hover:border-gray-300{% endif %}">
+                                    All
+                                </button>
+                            </li>
+                            <li class="me-2">
+                                <button hx-get="{% url 'dashboard:index' %}?state=published" hx-replace-url="true" hx-select="#tab-content" hx-target="#tab-content" hx-swap="outerHTML" 
+                                    class="inline-block p-4 border-b-2 rounded-t-lg {% if state == 'published' %}text-black border-brand-yellow active{% else %}border-transparent hover:text-gray-600 hover:border-gray-300{% endif %}">
+                                    Published
+                                </button>
+                            </li>
+                            <li class="me-2">
+                                <button hx-get="{% url 'dashboard:index' %}?state=completed" hx-replace-url="true" hx-select="#tab-content" hx-target="#tab-content" hx-swap="outerHTML" 
+                                    class="inline-block p-4 border-b-2 rounded-t-lg {% if state == 'completed' %}text-black border-brand-yellow active{% else %}border-transparent hover:text-gray-600 hover:border-gray-300{% endif %}">
+                                    Completed
+                                </button>
+                            </li>
+                            <li class="me-2">
+                                <button hx-get="{% url 'dashboard:index' %}?state=draft" hx-replace-url="true" hx-select="#tab-content" hx-target="#tab-content" hx-swap="outerHTML" 
+                                    class="inline-block p-4 border-b-2 rounded-t-lg {% if state == 'draft' %}text-black border-brand-yellow active{% else %}border-transparent hover:text-gray-600 hover:border-gray-300{% endif %}">
+                                    Draft
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+
+                    {% include "dashboard/partials/listings.html" with hide_controls=True %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Right column (1/3 width on large screens) -->
+        <div>
+            <!-- <div class="bg-white p-8 rounded-xl border border-neutral-200 shadow-xs">
+                <h2 class="text-2xl font-medium">Impact Report</h2>
+                <div class="flex justify-between divide-x mt-6">
+                    <div class="flex-1 text-center">
+                        <p class="text-4xl font-bold">0</p>
+                        <p class="text-sm text-gray-600 font-medium">Engagements</p>
+                    </div>
+                    <div class="flex-1 text-center">
+                        <p class="text-4xl font-bold">0</p>
+                        <p class="text-sm text-gray-600 font-medium">Hours Donated</p>
+                    </div>
+                </div>
+            </div> -->
+        </div>
+    </div>
+</div>
+{% endblock %}

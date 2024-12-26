@@ -1,0 +1,44 @@
+{% load static %}
+
+<section class="md:grid md:grid-cols-12" id="research">
+  <div class="flex items-center self-start col-span-2 gap-2 mt-20 ml-2">
+    <svg width="9" height="17" viewBox="0 0 9 17" fill="none" xmlns="http://www.w3.org/2000/svg" role="presentation">
+      <circle cx="4.5" cy="8.5" r="4.5" fill="#FFD15B" />
+    </svg>
+    <h2
+      class="font-sans text-[13px] font-semibold leading-[135%] tracking-[1px] uppercase text-text-secondary max-w-[160px]">
+      TOOLS &amp; RESEARCH</h2>
+  </div>
+  <div class="md:col-span-10 md:mt-20">
+    <div class="flex justify-end">
+      <a href="{% url 'marketing:research' %}" class="flex items-center gap-1 text-lg font-medium  text-text-primary"
+        role="button">See All
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"
+          role="presentation">
+          <path
+            d="M12.0475 8.00004L11.6225 8.42504L6.82505 13.225L6.40005 13.65L5.55255 12.8L5.97755 12.375L10.3525 8.00004L5.97505 3.62504L5.55005 3.20004L6.40005 2.35254L6.82505 2.77754L11.625 7.57504L12.05 8.00004H12.0475Z"
+            fill="#0C304D" />
+        </svg>
+      </a>
+    </div>
+    <div class="md:grid md:grid-cols-3 gap-6 mt-4">
+      {% for post in tools_and_resources %}
+      <a href="{% if post.endpoint == 'resources' %}{% url 'marketing:show_resource' post.slug %}{% elif post.endpoint == 'case-studies' %}{% url 'marketing:show_success_story' post.slug %}{% else %}{% url 'blog:show' post.slug %}{% endif %}"
+        class="overflow-hidden md:border rounded-lg cursor-pointer md:border-grey hover:border-brand-blue"
+        role="button">
+        <div class="h-56 object-cover w-full border-b border-grey bg-center bg-cover" style="background-image: url({{ post.featured_image }})">
+
+        </div>
+        <div class="p-4">
+          <h3 class="text-xl font-semibold text-text-primary text-balance">
+            {{ post.title|safe }}
+          </h3>
+          <p class="mt-4 font-serif text-base text-text-secondary">
+            {{ post.excerpt|safe|truncatechars:100 }}
+          </p>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,167 @@
+{% extends "base.html" %} {% load static %}{% block title %} FAQs
+{% endblock title %} {% block header %}
+<section class="py-16 bg-light-grey">
+  <div class="container md:grid items-center grid-cols-12 px-6 mx-auto">
+    <h1 class="col-span-3 text-5xl text-primary break-words">FAQs</h1>
+    <div class="flex items-center justify-between col-span-9">
+      <p class="w-full max-w-[599px] font-serif text-xl text-text-secondary">
+        Have questions? We have answers! Get to know our nonprofit and how you
+        can participate in or support our programs.
+      </p>
+      <svg role="presentation" width="156" height="114" viewBox="0 0 156 114" fill="none"
+        xmlns="http://www.w3.org/2000/svg">
+        <g clip-path="url(#clip0_4002_23126)">
+          <path
+            d="M84.6287 44.4358H113.38C118.772 44.4358 123.135 48.8043 123.135 54.2022V88.524C123.135 93.922 118.772 98.2904 113.38 98.2904H110.851C108.975 98.2904 107.46 99.8208 107.46 101.685V111.966C107.46 113.274 105.779 113.83 105.015 112.759L95.4956 99.7095L95.4539 99.6677C95.4539 99.6677 95.3844 99.5564 95.3288 99.5147C95.3149 99.473 95.2732 99.4591 95.2593 99.4312C95.2454 99.4173 95.2176 99.3895 95.2037 99.3756C95.1482 99.306 95.0926 99.2504 95.0231 99.1947L94.9397 99.1112C94.9397 99.1112 94.8841 99.0556 94.8563 99.0417C94.8424 99.0278 94.8007 99 94.7869 98.986C94.7313 98.9443 94.7035 98.9165 94.6618 98.8747L94.6201 98.833C94.6201 98.833 94.5367 98.7774 94.4811 98.7495L94.4394 98.7078C94.4394 98.7078 94.3978 98.6939 94.3839 98.666C94.37 98.6382 94.3422 98.6521 94.3144 98.6243C94.2866 98.5965 94.231 98.6104 94.2032 98.5687C94.1893 98.5548 94.1615 98.5548 94.1476 98.5269H94.1059C93.9253 98.4156 93.7446 98.3461 93.5501 98.3182C93.5362 98.3182 93.5084 98.3182 93.4945 98.3043C93.4528 98.2904 93.425 98.2904 93.3833 98.2904C93.3277 98.2765 93.2999 98.2765 93.2583 98.2765H93.2166C93.2166 98.2765 93.161 98.2765 93.1471 98.2626C93.0637 98.2209 92.9942 98.2209 92.9248 98.2209H61.1439C55.7521 98.2209 51.3887 93.8524 51.3887 88.4544V85.9919"
+            fill="#FFD15B" />
+          <path
+            d="M91.6156 36.6727V77.7836C91.6156 82.6947 87.6413 86.6597 82.7498 86.6597H41.2137C41.2137 86.6597 41.1164 86.6597 41.0608 86.6736C41.0192 86.6736 40.9636 86.6875 40.908 86.6875C40.8663 86.6875 40.8107 86.7014 40.769 86.7014C40.7273 86.7293 40.6579 86.7293 40.6162 86.7293L40.4911 86.7571C40.4911 86.7571 40.3799 86.7849 40.3382 86.7988C40.3104 86.8266 40.2688 86.8266 40.241 86.8266L40.2132 86.8545C40.2132 86.8545 40.1159 86.8823 40.0742 86.8962C40.0325 86.924 39.9908 86.9658 39.9491 86.9658C39.9075 86.9936 39.8519 87.0075 39.8102 87.0492C39.7685 87.0771 39.7268 87.1188 39.6851 87.1466C39.6434 87.1605 39.6017 87.1884 39.56 87.2301C39.5184 87.2579 39.4628 87.2997 39.4489 87.3136L39.3099 87.4388C39.3099 87.4388 39.2404 87.4805 39.2126 87.5223C39.1987 87.5501 39.1709 87.5918 39.1293 87.6196L39.0181 87.7309C39.0181 87.7309 38.9486 87.8144 38.9208 87.8422C38.9069 87.8562 38.893 87.8701 38.8791 87.884L38.8513 87.9118L30.3885 99.5147C29.6103 100.572 27.9427 100.029 27.9427 98.7217V89.7482C27.9427 88.037 26.567 86.6597 24.8577 86.6597H21.7311C16.8535 86.6597 12.8652 82.6669 12.8652 77.7836V36.6449H12.893C12.893 31.7477 16.8674 27.7688 21.7589 27.7688H82.7915C87.6969 27.7688 91.6573 31.7477 91.6573 36.6449L91.6156 36.6727Z"
+            fill="#154768" />
+          <path
+            d="M49.9301 64.4698C49.4021 64.4698 48.9852 64.0385 48.9852 63.5238V61.423C48.9852 60.5187 49.0546 59.7814 49.1797 59.1831C49.3187 58.5849 49.5132 58.0423 49.7773 57.5554C50.0413 57.0684 50.4026 56.6093 50.8473 56.1641C51.292 55.719 51.8478 55.1764 52.5148 54.5364C53.0429 54.0356 53.5848 53.5347 54.1129 53.006C54.641 52.4913 55.1273 51.9626 55.5581 51.4061C55.9889 50.8496 56.3502 50.2792 56.6281 49.6532C56.9061 49.041 57.0589 48.3454 57.0589 47.5802C57.0589 46.8151 56.92 46.1055 56.6281 45.4517C56.3502 44.8117 55.975 44.2552 55.5025 43.7822C55.044 43.3092 54.4881 42.9474 53.835 42.6831C53.1819 42.4188 52.5009 42.2796 51.7644 42.2796C50.1386 42.2796 48.8184 42.7944 47.804 43.8239C46.9285 44.7143 46.3727 45.8273 46.0947 47.1629C46.0114 47.5524 45.6778 47.8307 45.2887 47.7889L41.7313 47.4411C41.2866 47.3994 40.967 46.9681 41.0504 46.5368C41.5784 44.0326 42.7318 42.0431 44.5106 40.5406C46.4838 38.8989 48.9435 38.0642 51.8617 38.0642C53.2513 38.0642 54.5576 38.2729 55.7805 38.6903C56.9894 39.1076 58.0456 39.7059 58.9488 40.485C59.8521 41.264 60.5469 42.2379 61.075 43.3787C61.5891 44.5195 61.8531 45.8273 61.8531 47.302C61.8531 48.568 61.6725 49.681 61.2973 50.627C60.936 51.5731 60.4218 52.4635 59.7548 53.2982L56.7671 56.4007L56.2668 56.8459C55.7388 57.3467 55.308 57.778 54.9884 58.1258C54.6688 58.4736 54.4186 58.8353 54.238 59.2249C54.0573 59.6005 53.9323 60.0318 53.8628 60.4909C53.8211 60.797 53.7933 62.4386 53.7794 63.5099C53.7794 64.0246 53.3486 64.442 52.8344 64.442H49.9301V64.4698ZM48.0402 71.3564C48.0402 70.4521 48.3598 69.6869 49.013 69.0331C49.6661 68.3931 50.4304 68.0592 51.3336 68.0592C52.2369 68.0592 53.0012 68.3792 53.6543 69.0331C54.3075 69.6869 54.6271 70.466 54.6271 71.3564C54.6271 72.2468 54.3075 73.0259 53.6543 73.6798C53.0012 74.3336 52.2369 74.6536 51.3336 74.6536C50.4304 74.6536 49.6661 74.3336 49.013 73.6798C48.3598 73.0259 48.0402 72.2607 48.0402 71.3564Z"
+            fill="#F2F4F8" />
+          <path fill-rule="evenodd" clip-rule="evenodd"
+            d="M112.698 11.1855V11.8811C109.696 12.4098 107.306 13.5784 105.527 15.3731C103.624 17.2513 102.442 19.8251 101.956 23.0666H101.428C100.942 19.8251 99.7465 17.2513 97.8566 15.3731C95.8833 13.3837 93.1596 12.1733 89.6855 11.7281V11.3385C93.1596 10.8934 95.8972 9.68298 97.8566 7.69352C99.7604 5.81535 100.942 3.24157 101.428 0H101.956C102.442 3.24157 103.637 5.81535 105.527 7.69352C107.306 9.48821 109.71 10.6568 112.698 11.1855Z"
+            fill="#FFD15B" />
+          <path fill-rule="evenodd" clip-rule="evenodd"
+            d="M156 61.2837V61.7846C153.832 62.1741 152.095 63.0089 150.803 64.3166C149.427 65.68 148.565 67.5443 148.218 69.8955H147.829C147.481 67.5443 146.62 65.68 145.244 64.3166C143.813 62.8697 141.839 61.9933 139.324 61.6733V61.395C141.839 61.0751 143.827 60.1986 145.244 58.7517C146.62 57.3883 147.481 55.524 147.829 53.1729H148.218C148.565 55.524 149.427 57.3883 150.803 58.7517C152.095 60.0595 153.832 60.8942 156 61.2837Z"
+            fill="#F98543" />
+          <path
+            d="M136.723 26.3499C139.678 26.3499 142.073 23.9519 142.073 20.9937C142.073 18.0355 139.678 15.6375 136.723 15.6375C133.768 15.6375 131.373 18.0355 131.373 20.9937C131.373 23.9519 133.768 26.3499 136.723 26.3499Z"
+            stroke="#96ECFF" stroke-width="2.5661" stroke-miterlimit="10" />
+          <path d="M7.00195 66.2369L16.0485 57.1938" stroke="#F2F4F8" stroke-width="2.5661" stroke-miterlimit="10"
+            stroke-linecap="round" />
+          <path d="M7.15625 70.0346L21.1359 56.0249" stroke="#154768" stroke-width="2.5661" stroke-miterlimit="10"
+            stroke-linecap="round" />
+          <path d="M1.38867 89.9989L8.21176 83.168" stroke="#154768" stroke-width="2.5661" stroke-miterlimit="10"
+            stroke-linecap="round" />
+          <path d="M107.695 47.1908L113.768 41.1111" stroke="#F2F4F8" stroke-width="2.5661" stroke-miterlimit="10"
+            stroke-linecap="round" />
+          <path d="M100.678 58.1398L117.715 41.0693" stroke="#FFD15B" stroke-width="2.5661" stroke-miterlimit="10"
+            stroke-linecap="round" />
+        </g>
+        <defs>
+          <clipPath id="clip0_4002_23126">
+            <rect width="156" height="113.344" fill="white" />
+          </clipPath>
+        </defs>
+      </svg>
+    </div>
+  </div>
+</section>
+{% endblock header %} {% block content %}
+<section class="md:grid grid-cols-12 gap-2 mt-16">
+  <aside class="col-span-3">
+    <h2 class="text-xl text-primary">Categories:</h2>
+    <ul class="flex flex-col gap-3 mt-4">
+      <li class="text-sm font-medium text-text-secondary">
+        <a href="{% url 'marketing:faq' %}" class="text-sm rounded-full {% if category == None %}px-2 py-1 bg-[#0C304D] text-white font-bold{% else %}hover:underline{% endif %}" role="button">All</a>
+      </li>
+      <li class="text-sm font-medium text-text-secondary">
+        <a href="{% url 'marketing:faq' %}?category=29" class="text-sm rounded-full {% if category == 29 %}px-2 py-1 bg-[#0C304D] text-white font-bold{% else %}hover:underline{% endif %}" role="button">Corporate</a>
+      </li>
+      <li class="text-sm font-medium text-text-secondary">
+        <a href="{% url 'marketing:faq' %}?category=30" class="text-sm rounded-full {% if category == 30 %}px-2 py-1 bg-[#0C304D] text-white font-bold{% else %}hover:underline{% endif %}" role="button">Nonprofit</a>
+      </li>
+      <li class="text-sm font-medium text-text-secondary">
+        <a href="{% url 'marketing:faq' %}?category=31" class="text-sm rounded-full {% if category == 31 %}px-2 py-1 bg-[#0C304D] text-white font-bold{% else %}hover:underline{% endif %}" role="button">Volunteer</a>
+      </li>
+    </ul>
+
+    <div class="mt-16 text-xl mb-10 md:mb-0">
+      <p class="font-serif text-base text-primary w-full max-w-[210px]">
+        Having trouble finding the information you're looking for?
+      </p>
+      <a href="{% url 'marketing:contact' %}" role="button"
+        class="px-6 py-4 mt-4 font-semibold bg-white border border-gray-200 border-solid rounded-full text-[16px] text-text-primary flex items-center justify-center w-[129px] whitespace-nowrap h-[50px]">
+        Contact Us
+      </a>
+    </div>
+  </aside>
+
+  <div class="flex flex-col col-span-9 gap-4 md:grid-cols-2">
+    {% for faq in faqs %}
+    <div class="faq-item p-6 border border-solid rounded-lg bg-light-grey border-brand-blue">
+      <div class="flex justify-between">
+        <h3
+          class="font-sans font-semibold text-[20px] text-text-primary leading-[125%] w-full faq-button cursor-pointer">
+          {{ faq.question|safe }}
+        </h3>
+        <button class="faq-button">
+          <svg role="presentation" width="29" height="29" viewBox="0 0 29 29" fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M21.3556 8.711L22.1111 7.95545L20.6 6.44878L19.8444 7.20434L14.5556 12.4932L9.26667 7.19989L8.51111 6.44434L7.00444 7.95545L7.76 8.711L13.0489 13.9999L7.75556 19.2888L7 20.0443L8.51111 21.551L9.26667 20.7954L14.5556 15.5066L19.8444 20.7999L20.6 21.5554L22.1067 20.0443L21.3511 19.2888L16.0622 13.9999L21.3556 8.711Z"
+              fill="#0080C7" />
+          </svg>
+
+          <div class="sr-only">Close</div>
+        </button>
+      </div>
+      <p class="block mt-3 font-serif leading-[145%] text-[18px] text-text-secondary">
+        {{ faq.answer|safe }}
+      </p>
+    </div>
+    {% endfor %}
+
+    
+
+    <!-- <div class="w-full md:flex justify-end items-center mt-4">
+      <div class="w-full md:max-w-[702px] h-[50px] shrink-0 md:flex justify-between">
+        <div class="MD:w-[290px] shrink-0 flex items-center">
+          <p class="text-text-primary font-sans text-[16px] font-semibold leading-[140%] mr-[19px]">
+            Current Page:
+          </p>
+          <div class="inline-flex items-start gap-2">
+            <button class="py-3 px-6 flex justify-center gap-1 items-center rounded-full border border-grey">
+              <p class="text-text-primary font-sans font-semibold leading-[140%] text-[16px]">
+                Page 1
+              </p>
+              <svg role="presentation" width="16" height="16" viewBox="0 0 16 16" fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <mask id="mask0_2025_3025" style="mask-type: alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="16"
+                  height="16">
+                  <rect width="16" height="16" fill="#D9D9D9" />
+                </mask>
+                <g mask="url(#mask0_2025_3025)">
+                  <path d="M8 10.2666L4 6.26665L4.93333 5.33331L8 8.39998L11.0667 5.33331L12 6.26665L8 10.2666Z"
+                    fill="#0C304D" />
+                </g>
+              </svg>
+            </button>
+          </div>
+          <p class="text-text-primary font-sans text-[16px] font-semibold leading-[140%] ml-[11px]">
+            of 12
+          </p>
+        </div>
+        <button
+          class="w-[125px] py-3 px-6 flex items-center justify-center rounded-full border border-grey text-text-primary font-sans font-semibold leading-[140%] text-[16px] whitespace-nowrap">
+          Next Page
+        </button>
+      </div>
+    </div> -->
+  </div>
+</section>
+<section class="w-full bg-[#F2F4F8] h-[300px] md:h-[424px] flex items-center justify-center mt-[52px]">
+  <div class="w-full max-w-[1069px] py-6 flex justify-around xl:justify-between items-center shrink-0">
+    <div class="w-full max-w-[540px] h-[176px] ml-4 xl:ml-0 shrink-0">
+      <h2 class="w-full max-w-[540px] font-sans text-2xl md:text-5xl font-medium leading-[113%] text-text-primary">
+        Let's work together to strengthen communities.
+      </h2>
+      <div class="w-full flex flex-col md:flex-row items-start gap-4 mt-8">
+        <a href="{% url 'marketing:get_started' %}" role="button"
+          class="px-6 py-3.5 font-semibold rounded-full bg-brand-cyan text-primary">
+          Get Started
+        </a>
+        <a role="button" href="{% url 'registration:signup' %}"
+          class="px-6 py-3.5 font-semibold bg-white border border-[#BEC4CF] border-solid rounded-full text-text-primary">
+          Sign Up for Taproot Plus
+        </a>
+      </div>
+    </div>
+    <div class="h-[376px] w-full max-w-[430px] mr-4 xl:mr-0 shrink-0 hidden md:block">
+      <img src="../../static/marketing/cta-svg.svg" alt="Hands together" />
+    </div>
+  </div>
+</section>
+{% endblock content %}

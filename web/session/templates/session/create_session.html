@@ -1,0 +1,116 @@
+{% extends "dashboard.html" %}
+
+{% block title %}Create Session{% endblock %}
+
+{% block content %}
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+    <div class="lg:col-span-2">
+        <div class="bg-white rounded-xl border border-neutral-200 shadow-sm p-8">
+            <div class="text-2xl font-medium">Session Request Form</div>
+
+            <p class="text-lg mt-4">What advice are you looking for?</p>
+
+            <p class="font-serif text-neutral-700 mt-2">Tell Taproot and future volunteer candidates what you'd like to discuss in a one-hour virtual consultation session. These calls are a great place to get a fresh perspective on a challenging situation, get immediate problem-solving assistance, or scope out the project plan for a more in-depth need. Be as direct and concise with your request as possible and pay attention to formatting! What you enter here will be seen by volunteers on the Taproot marketplace.</p>
+
+            <div class="max-w-4xl mt-8">
+                <form method="post" class="space-y-8" action="{% url 'dashboard:create_session' %}">
+                    {% csrf_token %}
+
+                    <div class="flex flex-col">
+                        <label for="{{ form.advice_type.id_for_label }}" class="text-text-primary font-sans font-semibold leading-[140%] text-[16px] mb-2">
+                            {{ form.advice_type.label }}
+                        </label>
+                        <select name="{{ form.advice_type.name }}" id="{{ form.advice_type.id_for_label }}" class="w-full h-[56px] rounded-[4px] flex items-center justify-end shrink-0 pl-4 py-1 text-text-secondary text-[18px] leading-[145%] font-serif border border-grey">
+                            {% for value, label in form.advice_type.field.choices %}
+                                <option value="{{ value }}" {% if form.advice_type.value == value %}selected{% endif %}>{{ label }}</option>
+                            {% endfor %}
+                        </select>
+                        {% if form.advice_type.errors %}<p class="text-red-500 text-xs mt-1">{{ form.advice_type.errors|striptags }}</p>{% endif %}
+                    </div>
+
+                    <div class="flex flex-col">
+                        <label for="{{ form.project_category.id_for_label }}" class="text-text-primary font-sans font-semibold leading-[140%] text-[16px] mb-2">
+                            {{ form.project_category.label }}
+                        </label>
+                        {% if form.project_category.help_text %}
+                            <p class="text-text-secondary font-serif leading-[145%] text-[16px] mb-2">{{ form.project_category.help_text }}</p>
+                        {% endif %}
+                        <select name="{{ form.project_category.name }}" id="{{ form.project_category.id_for_label }}" class="w-full h-[56px] rounded-[4px] flex items-center justify-end shrink-0 pl-4 py-1 text-text-secondary text-[18px] leading-[145%] font-serif border border-grey">
+                            {% for value, label in form.project_category.field.choices %}
+                                <option value="{{ value }}" {% if form.project_category.value == value %}selected{% endif %}>{{ label }}</option>
+                            {% endfor %}
+                        </select>
+                        {% if form.project_category.errors %}<p class="text-red-500 text-xs mt-1">{{ form.project_category.errors|striptags }}</p>{% endif %}
+                    </div>
+
+                    <div class="flex flex-col">
+                        <label class="text-text-primary font-sans font-semibold leading-[140%] text-[16px] mb-2">
+                            {{ form.skills.label }}
+                        </label>
+                        <div class="grid grid-cols-2 gap-2">
+                            {% for value, label in form.skills.field.choices %}
+                                <div class="flex items-center">
+                                    <input type="checkbox" name="{{ form.skills.name }}" id="{{ form.skills.id_for_label }}_{{ forloop.counter }}" value="{{ value }}" {% if value in form.skills.value %}checked{% endif %} class="w-4 h-4 rounded border-grey">
+                                    <label for="{{ form.skills.id_for_label }}_{{ forloop.counter }}" class="ml-2 text-text-secondary text-[16px] leading-[145%] font-serif">
+                                        {{ label }}
+                                    </label>
+                                </div>
+                            {% endfor %}
+                        </div>
+                        {% if form.skills.errors %}<p class="text-red-500 text-xs mt-1">{{ form.skills.errors|striptags }}</p>{% endif %}
+                    </div>
+
+                    <div class="flex flex-col">
+                        <label for="{{ form.description.id_for_label }}" class="text-text-primary font-sans font-semibold leading-[140%] text-[16px] mb-2">
+                            {{ form.description.label }}
+                        </label>
+                        <p class="text-sm text-text-secondary">Tell us about the topic you'd like to discuss with a Taproot volunteer during this virtual call. Include specific details about the advice, brainstorming, and/or project planning that you're hoping for a volunteer to contribute during your 60-minutes together. Be specific and concrete about what you need to discuss and share context that potential volunteers may need to understand your situation.</p>
+                        <textarea name="{{ form.description.name }}" id="{{ form.description.id_for_label }}" rows="4" class="mt-4 w-full rounded-[4px] flex flex-col items-start shrink-0 pl-4 py-2 text-text-secondary text-[18px] leading-[145%] font-serif border border-grey">{% if form.description.value %}{{ form.description.value }}{% endif %}</textarea>
+                        {% if form.description.errors %}<p class="text-red-500 text-xs mt-1">{{ form.description.errors|striptags }}</p>{% endif %}
+                    </div>
+
+                    <div>
+                        <h2 class="text-xl font-semibold text-text-primary font-sans">Community Agreement</h2>
+                        <p class="text-sm text-text-secondary mt-4">
+                            We want you and your volunteer partner(s) to have the best possible experience working together during this Taproot Plus Session. We need your help and commitment to make that a reality. Please confirm the following:
+                        </p>
+                    </div>
+
+                    <div class="flex items-start">
+                        <input type="checkbox" name="{{ form.agree_participation.name }}" id="{{ form.agree_participation.id_for_label }}" class="m-0 w-[20px] h-[20px] rounded-[2px] flex items-center justify-center shrink-0 border border-grey">
+                        <label for="{{ form.agree_participation.id_for_label }}" class="ml-3 text-text-secondary font-serif leading-[145%]">
+                            {{ form.agree_participation.label }}
+                        </label>
+                    </div>
+                    {% if form.agree_participation.errors %}<p class="text-red-500 text-xs mt-1">{{ form.agree_participation.errors|striptags }}</p>{% endif %}
+
+                    <div class="flex items-start">
+                        <input type="checkbox" name="{{ form.agree_scope_creep.name }}" id="{{ form.agree_scope_creep.id_for_label }}" class="m-0 w-[20px] h-[20px] rounded-[2px] flex items-center justify-center shrink-0 border border-grey">
+                        <label for="{{ form.agree_scope_creep.id_for_label }}" class="ml-3 text-text-secondary font-serif leading-[145%]">
+                            {{ form.agree_scope_creep.label }}
+                        </label>
+                    </div>
+                    {% if form.agree_scope_creep.errors %}<p class="text-red-500 text-xs mt-1">{{ form.agree_scope_creep.errors|striptags }}</p>{% endif %}
+
+                    <div class="flex items-start">
+                        <input type="checkbox" name="{{ form.agree_respect.name }}" id="{{ form.agree_respect.id_for_label }}" class="m-0 w-[20px] h-[20px] rounded-[2px] flex items-center justify-center shrink-0 border border-grey">
+                        <label for="{{ form.agree_respect.id_for_label }}" class="ml-3 text-text-secondary font-serif leading-[145%]">
+                            {{ form.agree_respect.label }}
+                        </label>
+                    </div>
+                    {% if form.agree_respect.errors %}<p class="text-red-500 text-xs mt-1">{{ form.agree_respect.errors|striptags }}</p>{% endif %}
+
+                    <div class="flex items-center justify-start space-x-4">
+                        <button type="submit" name="action" value="submit" class="flex min-h-[50px] items-center justify-center px-7 py-3 gap-2 rounded-full w-full whitespace-nowrap text-text-primary bg-brand-cyan">
+                            <p class="text-text-primary font-sans text-[16px] leading-[140%] font-semibold">Submit</p>
+                        </button>
+                        <button type="submit" name="action" value="save_draft" class="flex min-h-[50px] items-center justify-center px-7 py-3 gap-2 rounded-full w-full whitespace-nowrap text-text-primary bg-gray-300">
+                            <p class="text-text-primary font-sans text-[16px] leading-[140%] font-semibold">Save Draft</p>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}

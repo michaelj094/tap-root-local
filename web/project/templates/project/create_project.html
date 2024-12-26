@@ -1,0 +1,146 @@
+{% extends "dashboard.html" %}
+
+{% block content %}
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+    <div class="lg:col-span-2">
+        <div class="bg-white rounded-xl border border-neutral-200 shadow-sm p-8">
+            <div class="text-2xl font-medium">Project Request Form</div>
+
+            <div class="max-w-4xl mt-8">
+                <form method="get" class="space-y-4" action="{% url 'dashboard:create_project' %}">
+                    <label class="text-text-primary font-sans font-semibold leading-[140%] text-[16px] mb-2">
+                        Use a template (optional)
+                    </label>
+                    <div class="flex gap-6">
+                        <div>
+                            <select name="template" id="template" hx-post="{% url 'dashboard:create_project' %}" class="w-full h-[56px] rounded-[4px] flex items-center justify-end shrink-0 pl-4 py-1 text-text-secondary text-[18px] leading-[145%] font-serif border border-grey">
+                                <option value="">Select a template</option>
+                                {% for template in project_templates %}
+                                    <option value="{{ template.id }}" {% if template.id == project_template_id %}selected{% endif %}>{{ template.title }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <button type="submit" class="flex min-h-[50px] items-center justify-center px-7 py-3 gap-2 rounded-full whitespace-nowrap text-text-primary bg-brand-cyan">
+                            <p class="text-text-primary font-sans text-[16px] leading-[140%] font-semibold">Select Template</p>
+                        </button>
+                    </div>
+                </form>
+
+                <hr class="mt-8" />
+
+                <form method="post" class="space-y-8">
+                    {% csrf_token %}
+
+                    <div>
+                        <h2 class="text-text-primary font-sans font-semibold leading-[140%] text-[16px] mb-2">How can a volunteer help build your capacity?</h2>
+                        <p class="text-text-secondary font-serif leading-[145%] text-[16px] mb-2">Let's get you the support you need! Tell Taproot and future volunteer candidates about your specific project goal, how you've prepared for the work, and how this partnership will impact your mission. Be as direct and concise with your request as possible and pay attention to formatting! Taproot will review your submission to ensure it meets our program guidelines, but we do not spellcheck. What you enter here will be seen by volunteers on the Taproot marketplace.</p>
+                    </div>
+
+                    {% if show_templates %}
+                    <div class="flex flex-col">
+                        <label for="{{ form.template.id_for_label }}" class="text-text-primary font-sans font-semibold leading-[140%] text-[16px] mb-2">
+                            {{ form.template.label }}
+                        </label>
+                        {% if form.template.help_text %}
+                            <p class="text-text-secondary font-serif leading-[145%] text-[16px] mb-2">{{ form.template.help_text }}</p>
+                        {% endif %}
+                        {{ form.template }}
+                        {% if form.template.errors %}<p class="text-red-500 text-xs mt-1">{{ form.template.errors|striptags }}</p>{% endif %}
+                    </div>
+                    {% endif %}
+
+                    <!-- Support Type Field -->
+                    <div class="flex flex-col">
+                        <label for="{{ form.project_category.id_for_label }}" class="text-text-primary font-sans font-semibold leading-[140%] text-[16px] mb-2">
+                            {{ form.project_category.label }}
+                        </label>
+                        {% if form.project_category.help_text %}
+                            <p class="text-text-secondary font-serif leading-[145%] text-[16px] mb-2">{{ form.project_category.help_text }}</p>
+                        {% endif %}
+                        <select name="{{ form.project_category.name }}" id="{{ form.project_category.id_for_label }}" class="w-full h-[56px] rounded-[4px] flex items-center justify-end shrink-0 pl-4 py-1 text-text-secondary text-[18px] leading-[145%] font-serif border border-grey">
+                            {% for value, label in form.project_category.field.choices %}
+                                <option value="{{ value }}" {% if form.project_category.value == value %}selected{% endif %}>{{ label }}</option>
+                            {% endfor %}
+                        </select>
+                        {% if form.project_category.errors %}<p class="text-red-500 text-xs mt-1">{{ form.project_category.errors|striptags }}</p>{% endif %}
+                    </div>
+
+                    <!-- Project Goal Field -->
+                    <div class="flex flex-col">
+                        <label for="{{ form.needs_accomplish.id_for_label }}" class="text-text-primary font-sans font-semibold leading-[140%] text-[16px] mb-2">
+                            {{ form.needs_accomplish.label }}
+                        </label>
+                        {% if form.needs_accomplish.help_text %}
+                            <p class="text-text-secondary font-serif leading-[145%] text-[16px] mb-2">{{ form.needs_accomplish.help_text }}</p>
+                        {% endif %}
+                        <textarea name="{{ form.needs_accomplish.name }}" id="{{ form.needs_accomplish.id_for_label }}" rows="4" class="w-full rounded-[4px] flex flex-col items-start shrink-0 pl-4 py-2 text-text-secondary text-[18px] leading-[145%] font-serif border border-grey" placeholder="My goal for this Taproot Project is to create a...">{% if form.needs_accomplish.value %}{{ form.needs_accomplish.value }}{% endif %}</textarea>
+                        {% if form.needs_accomplish.errors %}<p class="text-red-500 text-xs mt-1">{{ form.needs_accomplish.errors|striptags }}</p>{% endif %}
+                    </div>
+
+                    <!-- Project Success Field -->
+                    <div class="flex flex-col">
+                        <label for="{{ form.needs_value.id_for_label }}" class="text-text-primary font-sans font-semibold leading-[140%] text-[16px] mb-2">
+                            {{ form.needs_value.label }}
+                        </label>
+                        {% if form.template.help_text %}
+                            <p class="text-text-secondary font-serif leading-[145%] text-[16px] mb-2">{{ form.template.help_text }}</p>
+                        {% endif %}
+                        <textarea name="{{ form.needs_value.name }}" id="{{ form.needs_value.id_for_label }}" rows="4" class="w-full rounded-[4px] flex flex-col items-start shrink-0 pl-4 py-2 text-text-secondary text-[18px] leading-[145%] font-serif border border-grey" placeholder="My team and I have prepared for this project by...">{% if form.needs_value.value %}{{ form.needs_value.value }}{% endif %}</textarea>
+                        {% if form.needs_value.errors %}<p class="text-red-500 text-xs mt-1">{{ form.needs_value.errors|striptags }}</p>{% endif %}
+                    </div>
+
+                    <!-- Mission Support Field -->
+                    <div class="flex flex-col">
+                        <label for="{{ form.needs_support.id_for_label }}" class="text-text-primary font-sans font-semibold leading-[140%] text-[16px] mb-2">
+                            {{ form.needs_support.label }}
+                        </label>
+                        {% if form.needs_support.help_text %}
+                            <p class="text-text-secondary font-serif leading-[145%] text-[16px] mb-2">{{ form.needs_support.help_text }}</p>
+                        {% endif %}
+                        <textarea name="{{ form.needs_support.name }}" id="{{ form.needs_support.id_for_label }}" rows="4" class="w-full rounded-[4px] flex flex-col items-start shrink-0 pl-4 py-2 text-text-secondary text-[18px] leading-[145%] font-serif border border-grey" placeholder="Through working with our organization on this project, the volunteer will support our mission by...">{% if form.needs_support.value %}{{ form.needs_support.value }}{% endif %}</textarea>
+                        {% if form.needs_support.errors %}<p class="text-red-500 text-xs mt-1">{{ form.needs_support.errors|striptags }}</p>{% endif %}
+                    </div>
+
+
+                    <!-- Special Requirements -->
+                    <h2 class="text-text-primary font-sans font-semibold leading-[140%] text-[16px]">Do the following special requirements apply?</h2>
+
+                    <div class="flex items-start">
+                        <input type="checkbox" name="{{ form.in_person.name }}" id="{{ form.in_person.id_for_label }}" class="m-0 w-[20px] h-[20px] rounded-[2px] flex items-center justify-center shrink-0 border border-grey">
+                        <label for="{{ form.in_person.id_for_label }}" class="ml-3 text-text-secondary font-serif leading-[145%] text-[16px]">
+                            {{ form.in_person.label }}
+                        </label>
+                    </div>
+                    {% if form.in_person.errors %}<p class="text-red-500 text-xs mt-1">{{ form.in_person.errors|striptags }}</p>{% endif %}
+
+                    <div class="flex items-start">
+                        <input type="checkbox" name="{{ form.linkedin_promotion.name }}" id="{{ form.linkedin_promotion.id_for_label }}" class="m-0 w-[20px] h-[20px] rounded-[2px] flex items-center justify-center shrink-0 border border-grey">
+                        <label for="{{ form.linkedin_promotion.id_for_label }}" class="ml-3 text-text-secondary font-serif leading-[145%] text-[16px]">
+                            {{ form.linkedin_promotion.label }}
+                        </label>
+                    </div>
+                    {% if form.linkedin_promotion.errors %}<p class="text-red-500 text-xs mt-1">{{ form.linkedin_promotion.errors|striptags }}</p>{% endif %}
+        <!-- 
+                    <div class="flex items-start">
+                        <input type="checkbox" name="{{ form.exclusive_access.name }}" id="{{ form.exclusive_access.id_for_label }}" class="m-0 w-[20px] h-[20px] rounded-[2px] flex items-center justify-center shrink-0 border border-grey">
+                        <label for="{{ form.exclusive_access.id_for_label }}" class="ml-3 text-text-secondary font-serif leading-[145%] text-[18px]">
+                            {{ form.exclusive_access.label }}
+                        </label>
+                    </div>
+                    {% if form.exclusive_access.errors %}<p class="text-red-500 text-xs mt-1">{{ form.exclusive_access.errors|striptags }}</p>{% endif %} -->
+
+
+                    <div class="flex items-center justify-start gap-4">
+                        <button type="submit" class="flex min-h-[50px] items-center justify-center px-7 py-3 gap-2 rounded-full whitespace-nowrap text-text-primary bg-brand-cyan">
+                            <p class="text-text-primary font-sans text-[16px] leading-[140%] font-semibold">Submit</p>
+                        </button>
+                        <button type="submit" name="action" value="save_draft" class="flex min-h-[50px] items-center justify-center px-7 py-3 gap-2 rounded-full whitespace-nowrap text-text-primary bg-white border border-grey">
+                            <p class="text-text-primary font-sans text-[16px] leading-[140%] font-semibold">Save Draft</p>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}

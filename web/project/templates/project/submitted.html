@@ -1,0 +1,31 @@
+{% extends "dashboard.html" %}
+
+{% block content %}
+<div class="bg-white rounded-xl border border-neutral-200 shadow-sm p-8">
+    <div class="max-w-5xl text-center mx-auto">
+        <h1 class="text-4xl font-serif mb-4">You've successfully submitted your Taproot project!</h1>
+
+        <p class="text-gray-600 mb-8">
+            We'll notify you via email as soon as we review your request.
+        </p>
+    </div>
+
+    <div class="md:flex justify-center gap-4">
+        {% if type == 'project' %}
+        <a href="{% url 'dashboard:create_project' %}" class="flex min-h-[50px] items-center justify-center px-7 py-3 gap-2 bg-brand-cyan rounded-full text-text-primary font-semibold w-[221px] whitespace-nowrap">
+            Submit Another Request!
+        </a>
+        {% else %}
+        <a href="{% url 'dashboard:create_session' %}" class="flex min-h-[50px] items-center justify-center px-7 py-3 gap-2 bg-brand-cyan rounded-full text-text-primary font-semibold w-[221px] whitespace-nowrap">
+            Submit Another Request!
+        </a>
+        {% endif %}
+        <a href="{% url 'marketing:faq' %}" class="flex min-h-[50px] items-center justify-center px-7 py-3 gap-2 rounded-full border border-gray-300 text-gray-700 font-semibold w-[221px] whitespace-nowrap">
+            Read FAQ
+        </a>
+        <a href="mailto:help@taproot.com" class="flex min-h-[50px] items-center justify-center px-7 py-3 gap-2 rounded-full border border-gray-300 text-gray-700 font-semibold w-[221px] whitespace-nowrap">
+            Contact Us
+        </a>
+    </div>
+</div>
+{% endblock %}

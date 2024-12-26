@@ -1,0 +1,10 @@
+<a
+    href="{% url 'marketing:show_success_story' case_study.slug %}"
+    class="block flex flex-col items-center gap-6 shrink-0 rounded-[8px] border border-grey bg-white cursor-pointer" tabindex="0">
+    <img src="{{ case_study.featured_image }}" alt="Blog post featured" 
+        class="shrink-0 self-stretch rounded-t-[7px] border-b border-grey" />
+    <div class="px-4 pb-6 flex flex-col items-start self-stretch">
+        <p class="self-stretch text-text-primary font-sans text-[20px] font-semibold leading-[125%]">{{ case_study.title|safe }}</p>
+        <p class="mt-2 self-stretch text-text-secondary font-serif text-[16px] leading-[140%]">{{ case_study.excerpt|truncatechars:150|safe }}</p>
+    </div>
+</a>

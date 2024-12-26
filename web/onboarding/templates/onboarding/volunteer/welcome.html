@@ -1,0 +1,172 @@
+{% extends "onboarding.html" %}
+{% load static %}
+{% block content %}
+<div class="">
+    <div class="flex justify-between border-b border-[#BEC4CF] pb-8">
+        <div class="flex-grow flex flex-col max-w-4xl">
+            <div class="relative w-fit">
+                <h1 class="text-[2.813rem] leading-[113%] font-medium text-text-primary font-sans mb-4">Welcome to
+                    Taproot, {{ request.user.user_profile.first_name }}!</h1>
+                <svg width="48" height="63" viewBox="0 0 48 63" fill="none" xmlns="http://www.w3.org/2000/svg"
+                    class="absolute right-0 md:-right-[1.6rem] -top-8">
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                        d="M27 13.093V13.907C23.4827 14.5301 20.6714 15.891 18.5851 17.9958C16.359 20.2023 14.9661 23.2037 14.3936 27H13.7703C13.1979 23.2037 11.8049 20.196 9.58516 17.9958C7.27633 15.662 4.07067 14.244 0 13.7289V13.2711C4.07067 12.756 7.27633 11.338 9.58516 9.00424C11.8113 6.80405 13.1979 3.79628 13.7703 0H14.3936C14.9661 3.79628 16.359 6.80405 18.5851 9.00424C20.6714 11.109 23.4827 12.4699 27 13.093Z"
+                        fill="#FFD15B" />
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                        d="M42.48 55.54V55.95C40.72 56.26 39.32 56.94 38.28 57.99C37.17 59.09 36.47 60.59 36.19 62.49H35.88C35.59 60.59 34.9 59.09 33.79 57.99C32.64 56.82 31.04 56.12 29 55.86V55.63C31.03 55.37 32.63 54.66 33.79 53.5C34.9 52.4 35.59 50.9 35.88 49H36.19C36.48 50.9 37.17 52.4 38.28 53.5C39.32 54.55 40.73 55.23 42.48 55.54Z"
+                        fill="#F98543" />
+                    <path
+                        d="M39.48 33.96C43.0588 33.96 45.96 31.0588 45.96 27.48C45.96 23.9012 43.0588 21 39.48 21C35.9012 21 33 23.9012 33 27.48C33 31.0588 35.9012 33.96 39.48 33.96Z"
+                        stroke="#96ECFF" stroke-width="3" stroke-miterlimit="10" />
+                </svg>
+            </div>
+
+            <p class="text-lg text-text-secondary font-serif mb-8 w-full max-w-[660px]">
+                We're excited to have you join our community and connect you with opportunities to make a difference.
+                First
+                things first—let's set up your Taproot volunteer profile! This will take less than 10 minutes and you
+                can always
+                come back to edit details. We'll save as you go.
+            </p>
+
+            <div class="space-y-6 mb-8">
+                <div class="flex items-center">
+                    <div class="w-[52px] h-[52px] mr-4"><svg width="52" height="52" viewBox="0 0 52 52" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="26" cy="26" r="26" fill="#FFD15B" />
+                            <path
+                                d="M9.28027 36.27H12.0003C13.5403 36.27 15.0203 35.73 16.2003 34.74C16.9903 34.07 19.4003 32.23 21.0903 32.23H26.3303C27.2003 32.23 27.9103 32.94 27.9103 33.81C27.9103 35.19 26.7803 36.32 25.4003 36.32H21.3503"
+                                stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                            <path
+                                d="M12.4697 41.27H26.2197C28.3897 41.27 30.5197 40.7 32.3997 39.63L38.6197 35.23C39.3697 34.8 39.5997 33.83 39.1297 33.1C38.7097 32.46 37.8797 32.24 37.1997 32.59L31.2797 35.19C29.5497 35.95 27.6897 36.34 25.7997 36.34H21.1797"
+                                stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M36.1795 16.38C36.1795 21.89 30.5095 24.93 27.3795 27.15C26.7195 27.56 25.9795 27.56 25.3195 27.15C22.1995 24.93 16.5195 21.89 16.5195 16.38C16.5195 10.87 23.5095 9.07003 26.3795 13.42C29.1695 9.06003 36.1595 11.04 36.1595 16.38H36.1795Z"
+                                stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <p class="text-[1.25rem] font-semibold leading-[125%] text-text-primary font-sans">Which
+                        professional skills would you like to donate
+                    </p>
+                </div>
+                <div class="flex items-center">
+                    <div class="w-[52px] h-[52px] mr-4">
+                        <svg width="52" height="52" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="26" cy="26" r="26" fill="#FFD15B" />
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M26.0998 33.36C26.0998 35.56 23.8398 36.77 22.5898 37.66C22.3298 37.82 22.0298 37.82 21.7698 37.66C20.5198 36.77 18.2598 35.56 18.2598 33.36C18.2598 31.16 21.0498 30.44 22.1998 32.18C23.3198 30.44 26.0998 31.23 26.0998 33.36Z"
+                                stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                            <path
+                                d="M26.3597 22.42C29.7728 22.42 32.5397 19.6531 32.5397 16.24C32.5397 12.8269 29.7728 10.06 26.3597 10.06C22.9466 10.06 20.1797 12.8269 20.1797 16.24C20.1797 19.6531 22.9466 22.42 26.3597 22.42Z"
+                                stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                            <path
+                                d="M8.87988 37.88C11.6099 30.9 18.4099 25.97 26.3599 25.97C34.3099 25.97 41.1099 30.9 43.8399 37.88"
+                                stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <p class="text-[1.25rem] font-semibold leading-[125%] text-text-primary font-sans">What causes are
+                        you passionate about</p>
+                </div>
+                <div class="flex items-center">
+                    <div class="w-[52px] h-[52px] mr-4"><svg width="52" height="52" viewBox="0 0 52 52" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="26" cy="26" r="26" fill="#FFD15B" />
+                            <path
+                                d="M25.89 40.57C33.9754 40.57 40.53 34.0155 40.53 25.93C40.53 17.8446 33.9754 11.29 25.89 11.29C17.8046 11.29 11.25 17.8446 11.25 25.93C11.25 34.0155 17.8046 40.57 25.89 40.57Z"
+                                stroke="#0C304D" stroke-width="1.5" stroke-linejoin="round" />
+                            <path d="M37.3999 34.22L43.6999 40.51L40.9299 43.28L34.6299 36.98" stroke="#0C304D"
+                                stroke-width="1.5" stroke-linejoin="round" />
+                            <path
+                                d="M25.8904 26.11C27.9559 26.11 29.6304 24.4355 29.6304 22.37C29.6304 20.3044 27.9559 18.63 25.8904 18.63C23.8248 18.63 22.1504 20.3044 22.1504 22.37C22.1504 24.4355 23.8248 26.11 25.8904 26.11Z"
+                                stroke="#0C304D" stroke-width="1.5" stroke-linejoin="round" />
+                            <path
+                                d="M19.1396 33.22C20.1896 30.52 22.8196 28.6 25.8896 28.6C28.9596 28.6 31.5896 30.52 32.6396 33.22"
+                                stroke="#0C304D" stroke-width="1.5" stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <p class="text-[1.25rem] font-semibold leading-[125%] text-text-primary font-sans">Tell us a little
+                        more about yourself</p>
+                </div>
+                <div class="flex items-center">
+                    <div class="w-[52px] h-[52px] mr-4"><svg width="52" height="52" viewBox="0 0 52 52" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="26" cy="26" r="26" fill="#FFD15B" />
+                            <path d="M15.57 22.58L16.8 17.43H42.6L38.34 34.73H12.54L13.32 31.6" stroke="#0C304D"
+                                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M17.04 17.86L28.18 26.6L42.46 17.65" stroke="#0C304D" stroke-width="1.5"
+                                stroke-linejoin="round" />
+                            <path d="M20.4308 31.35H8.34082" stroke="#0C304D" stroke-width="1.5" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                            <path d="M10.75 25.75H17.22" stroke="#0C304D" stroke-width="1.5" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                            <path d="M11.3104 21.17H6.40039" stroke="#0C304D" stroke-width="1.5" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <p class="text-[1.25rem] font-semibold leading-[125%] text-text-primary font-sans">Select your email
+                        preferences</p>
+                </div>
+                <div class="flex items-center">
+                    <div class="w-[52px] h-[52px] mr-4">
+                        <img class="" src="{% static 'marketing/onboarding-welcome.svg' %}" role="presentation" />
+                    </div>
+                    <p class="text-[1.25rem] font-semibold leading-[125%] text-text-primary font-sans">Learn about ways
+                        to volunteer through Taproot</p>
+                </div>
+                <div class="flex items-center">
+                    <div class="w-[52px] h-[52px] mr-4"><svg width="52" height="52" viewBox="0 0 52 52" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="26" cy="26" r="26" fill="#FFD15B" />
+                            <g clip-path="url(#clip0_7210_15248)">
+                                <path
+                                    d="M25.89 34.03C33.147 34.03 39.03 28.147 39.03 20.89C39.03 13.633 33.147 7.75 25.89 7.75C18.633 7.75 12.75 13.633 12.75 20.89C12.75 28.147 18.633 34.03 25.89 34.03Z"
+                                    stroke="#0C304D" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <path d="M17.7101 31.16L15.1201 43.5L25.8901 40.33" stroke="#0C304D" stroke-width="1.5"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M34.0596 31.16L36.6496 43.5L25.8896 40.33" stroke="#0C304D" stroke-width="1.5"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M29.0498 34.4L30.0498 41.54" stroke="#0C304D" stroke-width="1.5"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M22.7197 34.4L21.7197 41.54" stroke="#0C304D" stroke-width="1.5"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M20.5 20.89L24.89 26.59L33.04 16.64" stroke="#0C304D" stroke-width="1.5"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </g>
+                            <defs>
+                                <clipPath id="clip0_7210_15248">
+                                    <rect width="27.77" height="37.25" fill="white" transform="translate(12 7)" />
+                                </clipPath>
+                            </defs>
+                        </svg>
+                    </div>
+                    <p class="text-[1.25rem] font-semibold leading-[125%] text-text-primary font-sans">Set yourself up
+                        for pro bono consulting success</p>
+                </div>
+            </div>
+
+
+        </div>
+
+        <div class="w-full max-h-[240px] max-w-[465px] relative">
+            <iframe width="100%" height="315" src="https://www.youtube.com/embed/ZVCvY2Y5pOM?si=9ucKNXDvOUCcgF26" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+    </div>
+    <div class="mt-6 w-full flex items-center justify-end">
+        <a href="{% url 'onboarding:volunteer_strengths' %}" role="button"
+            class="px-6 py-3 font-semibold rounded-full bg-brand-cyan text-text-primary flex gap-1 items-center justify-center">
+            <span>Select skills</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <mask id="mask0_7208_9437" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="16"
+                    height="16">
+                    <rect width="16" height="16" fill="#D9D9D9" />
+                </mask>
+                <g mask="url(#mask0_7208_9437)">
+                    <path d="M8.39967 8L5.33301 4.93333L6.26634 4L10.2663 8L6.26634 12L5.33301 11.0667L8.39967 8Z"
+                        fill="#0C304D" />
+                </g>
+            </svg>
+        </a>
+    </div>
+</div>
+{% endblock content %}

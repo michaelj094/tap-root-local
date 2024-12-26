@@ -1,0 +1,40 @@
+{% csrf_token %}
+
+{% for field in form %}
+    <div class="mb-4">
+        <label for="{{ field.id_for_label }}" class="block text-[1rem] leading-[140%] font-semibold font-sans text-text-primary mb-2">
+            {{ field.label|safe }}
+        </label>
+        {{ field }}
+        {% if field.help_text %}
+            <p class="mt-1 text-sm text-gray-500">{{ field.help_text }}</p>
+        {% endif %}
+        {% for error in field.errors %}
+            <p class="mt-1 text-sm text-red-600">{{ error }}</p>
+        {% endfor %}
+    </div>
+{% endfor %}
+
+<script>
+    var communityServedOtherInput = document.getElementById('community-served-other');
+    var selfDescribeCheckbox = document.getElementById('id_community_served_15');
+
+    selfDescribeCheckbox.addEventListener('change', function() {
+        if (this.checked) {
+            communityServedOtherInput.style.display = 'block';
+        } else {
+            communityServedOtherInput.style.display = 'none';
+        }
+    });
+
+    var leadershipMakeupOtherInput = document.getElementById('leadership-makeup-other');
+    var selfDescribeCheckbox = document.getElementById('id_leadership_makeup_15');
+
+    selfDescribeCheckbox.addEventListener('change', function() {
+        if (this.checked) {
+            leadershipMakeupOtherInput.style.display = 'block';
+        } else {
+            leadershipMakeupOtherInput.style.display = 'none';
+        }
+    });
+</script>

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="grid grid-cols-12">
+    <div class="col-span-8">
+        <div class="font-serif text-4xl">Tell us about yourself</div>
+
+        <div class="mt-4 max-w-2xl text-lg font-medium text-neutral-700 space-y-2">
+            <p>Help us understand you and the lived experience you’re bringing into our community of changemakers. This information fuels Taproot’s efforts to design and implement inclusive programming that is responsive to your needs. There are a few basic questions that are required, but otherwise, tell us as little or as much as you are comfortable with sharing!</p>
+            <p>Your responses to these demographic questions will not impact your Taproot program eligibility and will only be shared externally in an anonymized aggregate for our nonprofit’s reporting purposes.</p>
+        </div>
+
+        <form method="post" action="{% url 'user_profile:edit' %}" class="mt-8 space-y-4">
+            {% csrf_token %}
+            {% include "user_profile/partials/form.html" %}
+        </form>
+    </div>
+</div>
+{% endblock %}

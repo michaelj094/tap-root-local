@@ -1,0 +1,332 @@
+{% extends "base.html" %} {% load static %}{% block title %}
+About
+{% endblock title %} {% block content %}
+<section class="container px-6 pt-16 pb-32 bg-local bg-no-repeat bg-cover border md:h-[525px] bg-text-primary md:bg-[url(/static/marketing/production/Banner-About-Us.webp)]">
+  <div class="inline-flex p-9 flex-col items-start gap-4 rounded-xl bg-white">
+    <div class="md:flex md:flex-col items-start gap-4 rounded-[8px]">
+      <h1 class="text-4xl md:text-5xl font-medium leading-[113%] font-sans">About Us</h1>
+      <p class="text-text-secondary text-lg md:w-[496px] font-serif">
+        At Taproot, we believe in what’s possible for nonprofits, volunteers,
+        partners, and communities.
+      </p>
+    </div>
+  </div>
+</section>
+<section class="hidden md:block">
+  <nav>
+    <ul class="flex items-start w-full !border-b !border-grey gap-4 pt-2">
+      <li class="flex justify-center items-center px-3 py-3 border-b-2 border-solid border-brand-yellow -mb-[1px]">
+        <a role="button" href="#mission"
+          class="font-sans text-[16px] leading-[140%] font-semibold text-text-primary">Mission</a>
+      </li>
+      <li class="flex justify-center items-center px-3 py-3">
+        <a role="button" href="#vision"
+          class="font-sans text-[16px] leading-[140%] font-semibold text-text-primary">Vision</a>
+      </li>
+      <li class="flex justify-center items-center px-3 py-3">
+        <a role="button" href="#values"
+          class="font-sans text-[16px] leading-[140%] font-semibold text-text-primary">Values</a>
+      </li>
+      <li class="flex justify-center items-center px-3 py-3">
+        <a role="button" href="#deia"
+          class="font-sans text-[16px] leading-[140%] font-semibold text-text-primary">DEIA</a>
+      </li>
+      <li class="flex justify-center items-center px-3 py-3">
+        <a role="button" href="#financials"
+          class="font-sans text-[16px] leading-[140%] font-semibold text-text-primary">Financials</a>
+      </li>
+    </ul>
+  </nav>
+</section>
+
+<section class="w-full bg-white pt-16" id="mission">
+  <div class="md:flex justify-start items-start">
+    <div class="flex w-[160px] gap-2.5 items-center">
+      <svg role="presentation" width="9" height="9" viewBox="0 0 9 9" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="4.5" cy="4.5" r="4.5" fill="#FFD15B" />
+      </svg>
+      <h2 class="tracking-[1px] text-text-secondary text-[13px] font-semibold leading-[125%]">
+        MISSION
+      </h2>
+    </div>
+    <div class="md:flex md:flex-col md:ml-[70px] md:-mt-1.5">
+      <div class="md:flex gap-[37px] w-full">
+        <h3 class="text-[28px] text-text-primary font-semibold leading-[125%] font-sans w-full max-w-[500px] mb-4 md:mb-0">
+          Taproot helps mission-driven organizations amplify their impact by
+          mobilizing skilled volunteers to advance resource equity.
+        </h3>
+        <div class="flex flex-col gap-2">
+          <p class="max-w-full w-[500px] font-serif leading-[145%] text-[18px] text-text-secondary">
+            Our work builds on over 20 years of experience and the inspiration to think bigger. We collaborate with
+            nonprofit organizations, companies, volunteers, and stakeholders who are doing important mission-driven
+            work. Our partners are courageous thinkers taking action to transform the world.
+          </p>
+          <p class="max-w-full w-[500px] font-serif leading-[145%] text-[18px] text-text-secondary">
+            Taproot connects nonprofits and small businesses with skilled volunteers to help organizations tackle
+            complex challenges and amplify their impact. We partner with individual volunteers and build corporate
+            programs that engage professionals with expertise in marketing, human resources, technology, strategy, and
+            more. Volunteers get to support causes they are passionate about and nonprofits and small businesses gain
+            access to the resources needed to achieve their vision. </p>
+        </div>
+      </div>
+      <div class="w-full md:h-[154px] rounded-lg bg-[#0C304D] mt-12 ml-auto p-[30px]">
+        <h3 class="text-white font-sans text-[24px] leading-[125%]">
+          Curious about our name?
+        </h3>
+        <p class="w-[90%] text-brand-cyan font-sans text-[18px] leading-[145%] mt-2">
+          Like the core root of a plant that inspires our name, Taproot
+          nourishes social change organizations by connecting them with the
+          expertise and insights of skilled volunteers, enabling both to thrive.
+        </p>
+      </div>
+      <div class="flex gap-2 w-full items-center justify-center mt-[35px] mb-[51px]">
+        <a href="{% url 'marketing:team' %}" role="button"
+          class="px-6 py-3.5 font-semibold rounded-full bg-brand-cyan text-primary">
+          Meet our Team
+        </a>
+        <a href="{% url 'marketing:support_taproot' %}" role="button"
+          class="px-6 py-3.5 font-semibold bg-white border border-[#BEC4CF] border-solid rounded-full text-primary">
+          Support our Work
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="w-full md:h-[945px] bg-[#F2F4F8] py-8 px-8 md:py-16 md:px-7" id="vision">
+  <div class="md:flex justify-start items-start">
+    <div class="flex w-[160px] gap-2.5 items-center">
+      <svg role="presentation" width="9" height="9" viewBox="0 0 9 9" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="4.5" cy="4.5" r="4.5" fill="#FFD15B" />
+      </svg>
+      <h2 class="tracking-[1px] text-text-secondary text-[13px] font-semibold leading-[125%]">
+        VISION
+      </h2>
+    </div>
+    <div class="md:flex md:flex-col md:ml-[70px] md:-mt-1.5">
+      <h3 class="w-full ml-auto md:h-[91px] text-text-primary font-sans text-[28px] font-semibold leading-[125%]">
+        Our vision is to enable a world where social good organizations have the
+        resources they need to fulfill their missions.
+      </h3>
+      <div class="mt-4 w-full py-6 flex flex-col md:flex-row items-center md:gap-[9px] rounded-lg bg-brand-yellow">
+        <p class="p-2 md:p-6 text-text-primary font-medium text-[45px] font-sans">
+          92%
+        </p>
+        <h3 class="w-[70%] text-[25px] font-serif leading-[125%] text-text-primary">
+          of nonprofit organizations report a lack of critical resources.
+          Taproot is committed to filling this gap today — and in the future.
+        </h3>
+        <svg role="presentation" width="40" height="39" class="hidden md:block" viewBox="0 0 40 39" fill="none"
+          xmlns="http://www.w3.org/2000/svg">
+          <path fill-rule="evenodd" clip-rule="evenodd"
+            d="M13.48 13.04V13.45C11.72 13.76 10.32 14.44 9.28 15.49C8.17 16.59 7.47 18.09 7.19 19.99H6.88C6.59 18.09 5.90001 16.59 4.79001 15.49C3.64001 14.32 2.04 13.62 0 13.36V13.13C2.03 12.87 3.63001 12.16 4.79001 11C5.90001 9.9 6.59 8.4 6.88 6.5H7.19C7.48 8.4 8.17 9.9 9.28 11C10.32 12.05 11.73 12.73 13.48 13.04Z"
+            fill="white" />
+          <path fill-rule="evenodd" clip-rule="evenodd"
+            d="M39.48 7.04001V7.45C37.72 7.76 36.32 8.44001 35.28 9.49001C34.17 10.59 33.47 12.09 33.19 13.99H32.88C32.59 12.09 31.9 10.59 30.79 9.49001C29.64 8.32001 28.04 7.62 26 7.36V7.13C28.03 6.87 29.63 6.16 30.79 5C31.9 3.9 32.59 2.4 32.88 0.5H33.19C33.48 2.4 34.17 3.9 35.28 5C36.32 6.05 37.73 6.73001 39.48 7.04001Z"
+            fill="#4D9CC8" />
+          <path fill-rule="evenodd" clip-rule="evenodd"
+            d="M30 28.7113V29.2887C27.5193 29.7253 25.546 30.6831 24.0801 32.162C22.5156 33.7113 21.5289 35.8239 21.1343 38.5H20.6973C20.2886 35.8239 19.316 33.7113 17.7515 32.162C16.1306 30.5141 13.8754 29.5282 11 29.162V28.838C13.8613 28.4718 16.1165 27.4718 17.7515 25.838C19.316 24.2887 20.2886 22.1761 20.6973 19.5H21.1343C21.543 22.1761 22.5156 24.2887 24.0801 25.838C25.546 27.3169 27.5334 28.2747 30 28.7113Z"
+            fill="#F98543" />
+        </svg>
+      </div>
+      <div class="mt-9 w-full ml-auto h-[560px] hidden md:block">
+        <iframe width="100%" height="560" src="https://www.youtube.com/embed/cipHUCWHjA0?si=DQcGJkz-F7KLiGW8" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="w-full bg-white pt-16 md:pb-[110px] md:border-b md:border-[#BEC4CF]" id="values">
+  <div class="md:flex justify-start items-start">
+    <div class="flex w-[160px] gap-2.5 items-center">
+      <svg role="presentation" width="9" height="9" viewBox="0 0 9 9" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="4.5" cy="4.5" r="4.5" fill="#FFD15B" />
+      </svg>
+      <h2 class="tracking-[1px] text-text-secondary text-[13px] font-semibold leading-[125%]">
+        VALUES
+      </h2>
+    </div>
+    <div class="md:flex md:flex-col w-full gap-8 md:ml-[70px] mt-4 md:-mt-1.5">
+      <div class="w-full flex gap-[21px] justify-around">
+        <div class="flex flex-col gap-6 items-start w-full md:max-w-[331px]">
+          <svg role="presentation" width="53" height="53" viewBox="0 0 53 53" fill="none"
+          xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M26.36 52.72C40.9182 52.72 52.72 40.9182 52.72 26.36C52.72 11.8018 40.9182 0 26.36 0C11.8018 0 0 11.8018 0 26.36C0 40.9182 11.8018 52.72 26.36 52.72Z"
+            fill="#FFD15B" />
+          <path d="M26.3594 16.9799V6.6499" stroke="#0C304D" stroke-width="1.44" stroke-linecap="round"
+            stroke-linejoin="round" />
+          <path d="M26.3594 46.82V36.49" stroke="#0C304D" stroke-width="1.44" stroke-linecap="round"
+            stroke-linejoin="round" />
+          <path d="M19.4502 19.83L12.1602 12.53" stroke="#0C304D" stroke-width="1.44" stroke-linecap="round"
+            stroke-linejoin="round" />
+          <path d="M40.5498 40.9299L33.2598 33.6299" stroke="#0C304D" stroke-width="1.44" stroke-linecap="round"
+            stroke-linejoin="round" />
+          <path d="M16.5995 26.73H6.26953" stroke="#0C304D" stroke-width="1.44" stroke-linecap="round"
+            stroke-linejoin="round" />
+          <path d="M46.4394 26.73H36.1094" stroke="#0C304D" stroke-width="1.44" stroke-linecap="round"
+            stroke-linejoin="round" />
+          <path d="M19.4502 33.6299L12.1602 40.9299" stroke="#0C304D" stroke-width="1.44" stroke-linecap="round"
+            stroke-linejoin="round" />
+          <path d="M40.5498 12.53L33.2598 19.83" stroke="#0C304D" stroke-width="1.44" stroke-linecap="round"
+            stroke-linejoin="round" />
+          <path d="M23.3306 19.33L20.1406 11.49" stroke="#0C304D" stroke-width="1.44" stroke-linecap="round"
+            stroke-linejoin="round" />
+          <path d="M32.5709 41.9699L29.3809 34.1399" stroke="#0C304D" stroke-width="1.44" stroke-linecap="round"
+            stroke-linejoin="round" />
+          <path d="M18.9797 23.6301L11.1797 20.3601" stroke="#0C304D" stroke-width="1.44" stroke-linecap="round"
+            stroke-linejoin="round" />
+          <path d="M41.5305 33.1101L33.7305 29.8301" stroke="#0C304D" stroke-width="1.44" stroke-linecap="round"
+            stroke-linejoin="round" />
+          <path d="M18.9491 29.76L11.1191 32.95" stroke="#0C304D" stroke-width="1.44" stroke-linecap="round"
+            stroke-linejoin="round" />
+          <path d="M41.5898 20.52L33.7598 23.71" stroke="#0C304D" stroke-width="1.44" stroke-linecap="round"
+            stroke-linejoin="round" />
+          <path d="M23.2605 34.1101L19.9805 41.9101" stroke="#0C304D" stroke-width="1.44" stroke-linecap="round"
+            stroke-linejoin="round" />
+          <path d="M32.7292 11.5601L29.4492 19.3601" stroke="#0C304D" stroke-width="1.44" stroke-linecap="round"
+            stroke-linejoin="round" />
+          <path
+            d="M26.3598 37.17C32.3521 37.17 37.2098 32.3123 37.2098 26.32C37.2098 20.3277 32.3521 15.47 26.3598 15.47C20.3675 15.47 15.5098 20.3277 15.5098 26.32C15.5098 32.3123 20.3675 37.17 26.3598 37.17Z"
+            fill="#FFD15B" stroke="#0C304D" stroke-width="1.44" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+          <h3 class="self-stretch text-text-primary font-sans text-[20px] leading-[125%] font-semibold">
+            Pragmatic optimism
+          </h3>
+          <p class="self-stretch text-text-secondary font-serif text-[18px] leading-[145%]">
+            We believe it takes audacity to try to change the world and effective management to follow through.  
+          </p>
+        </div>
+        <div class="flex flex-col gap-6 items-start w-full md:max-w-[331px]">
+          <svg role="presentation" width="53" height="53" viewBox="0 0 53 53" fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M26.36 52.72C40.9182 52.72 52.72 40.9182 52.72 26.36C52.72 11.8018 40.9182 0 26.36 0C11.8018 0 0 11.8018 0 26.36C0 40.9182 11.8018 52.72 26.36 52.72Z"
+              fill="#FFD15B" />
+            <path d="M11.8691 14.5L18.6691 21.3" stroke="#0C304D" stroke-width="1.5" stroke-linejoin="round" />
+            <path d="M18.6691 14.5L11.8691 21.3" stroke="#0C304D" stroke-width="1.5" stroke-linejoin="round" />
+            <path
+              d="M8.36914 36.5999H16.9091C18.9991 36.5999 20.8991 35.3599 21.7291 33.4399L26.8791 21.5499C27.7091 19.6299 29.5991 18.3899 31.6991 18.3899H41.3491"
+              stroke="#0C304D" stroke-width="1.5" stroke-linejoin="round" />
+            <path d="M36.6094 13.1299L41.8594 18.3799L36.6094 23.6299" stroke="#0C304D" stroke-width="1.5"
+              stroke-linejoin="round" />
+            <path
+              d="M35.4901 38.43C38.0196 38.43 40.0701 36.3795 40.0701 33.85C40.0701 31.3206 38.0196 29.27 35.4901 29.27C32.9607 29.27 30.9102 31.3206 30.9102 33.85C30.9102 36.3795 32.9607 38.43 35.4901 38.43Z"
+              stroke="#0C304D" stroke-width="1.44" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <h3 class="self-stretch text-text-primary font-sans text-[20px] leading-[125%] font-semibold">
+            Impact oriented
+          </h3>
+          <p class="self-stretch text-text-secondary font-serif text-[18px] leading-[145%]">
+            We believe effective pro bono service puts the needs of the client first.  
+          </p>
+        </div>
+      </div>
+      <div class="flex gap-[21px] justify-around">
+        <div class="flex flex-col gap-6 items-start w-full max-w-[331px]">
+          <img src="{% static 'marketing/Taproot-values-icon-Playful-professionalism.png' %}" alt="A smiling face icon" class="w-[53px] h-[53px] shrink-0"/>
+          <h3 class="self-stretch text-text-primary font-sans text-[20px] leading-[125%] font-semibold">
+            Playful professionalism
+          </h3>
+          <p class="self-stretch text-text-secondary font-serif text-[18px] leading-[145%]">
+            We believe when people integrate their personality and values into their work, they have the greatest impact and are most fulfilled.  
+          </p>
+        </div>
+        <div class="flex flex-col gap-6 items-start w-full max-w-[331px]">
+          <img src="{% static 'marketing/Taproot-values-icon-Progress.png' %}" alt="A chart with an arrow indicating upword movement" class="w-[53px] h-[53px] shrink-0"/>
+          <h3 class="self-stretch text-text-primary font-sans text-[20px] leading-[125%] font-semibold">
+            Progress 
+          </h3>
+          <p class="self-stretch text-text-secondary font-serif text-[18px] leading-[145%]">
+            We believe people, organizations and societies must constantly move forward to survive.  
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="w-full bg-white pt-16 md:pb-[110px] md:border-b md:border-[#BEC4CF]" id="deia">
+  <div class="md:flex justify-start items-start">
+    <div class="flex w-[160px] gap-2.5 items-center">
+      <svg role="presentation" width="9" height="9" viewBox="0 0 9 9" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="4.5" cy="4.5" r="4.5" fill="#FFD15B" />
+      </svg>
+      <h2 class="tracking-[1px] text-text-secondary text-[13px] font-semibold leading-[125%]">
+        DEIA
+      </h2>
+    </div>
+    <div class="flex flex-col md:flex-row md:gap-[38px] md:ml-[70px] md:-mt-1.5">
+      <div class="flex flex-col gap-6 w-full max-w-[500px]">
+        <h3 class="text-text-primary font-sans text-[28px] font-semibold leading-[125%]">
+          Committed to diversity, equity, inclusion, and accessibility.
+        </h3>
+        <p class="text-text-secondary text-[18px] font-serif leading-[145%]">
+          Taproot is committed to creating community that reflects the diverse world in which we live. We work to embrace the backgrounds, identities, and experiences of our team, clients, and partners. Solving the social problems of today requires thoughtful, deliberate action, inviting and listening to voices who have been historically silenced, and creating a place at the table for each of us. 
+        </p>
+        <a href="{% url 'marketing:deia' %}" role="button"
+          class="px-6 py-3.5 font-semibold rounded-full bg-brand-cyan text-primary min-w-[133px] w-fit whitespace-nowrap">
+          Learn More
+        </a>
+      </div>
+      <div class="w-full max-w-[500px] md:h-[400px] rounded-lg my-4 md:my-0 order-first md:order-none">
+        <img src="../../static/marketing/Rectangle 511.png" alt="Taproot volunteers smiling" />
+      </div>
+    </div>
+  </div>
+</section>
+<section class="w-full bg-white pt-16 md:pb-[110px]" id="financials">
+  <div class="md:flex justify-start items-start">
+    <div class="flex w-[160px] gap-2.5 items-center">
+      <svg role="presentation" width="9" height="9" viewBox="0 0 9 9" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="4.5" cy="4.5" r="4.5" fill="#FFD15B" />
+      </svg>
+      <h2 class="tracking-[1px] text-text-secondary text-[13px] font-semibold leading-[125%]">
+        FINANCIALS
+      </h2>
+    </div>
+    <div class="md:flex md:gap-[38px] md:ml-[70px] md:-mt-1.5">
+      <div class="w-full max-w-[500px] md:h-[400px] rounded-lg my-4 md:my-0">
+        <img src="../../static/marketing/financial-data-stock.png"
+          alt="A person working on a laptop looking at financial data" />
+      </div>
+      <div class="md:flex md:flex-col gap-6 w-full max-w-[500px]">
+        <h3 class="text-text-primary font-sans text-[28px] font-semibold leading-[125%]">
+          Financials
+        </h3>
+        <p class="text-text-secondary text-[18px] font-serif leading-[145%]">
+          Independent auditors are retained to audit our annual financial
+          statements and report directly to our Board's Audit Committee. We post
+          our audited financial statements and Form 990s as they become
+          available, which is typically in the spring and summer following the
+          year reported.
+        </p>
+        <a href="{% url 'marketing:financials' %}" role="button"
+          class="mt-4 md:mt-0 block md:inline-block px-6 py-3.5 font-semibold rounded-full bg-brand-cyan text-primary w-fit min-w-[162px] whitespace-nowrap">
+          View Financials
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="w-full bg-[#F2F4F8] md:h-[424px] flex items-center justify-center mt-16 md:mt-0">
+  <div class="w-full max-w-[1069px] py-6 flex justify-around xl:justify-between items-center shrink-0">
+    <div class="w-full max-w-[540px] md:h-[176px] ml-4 xl:ml-0 shrink-0">
+      <h2 class="w-full max-w-[540px] font-sans text-2xl md:text-5xl font-medium leading-[113%] text-text-primary">
+        Let's work together to strengthen communities.
+      </h2>
+      <div class="w-full flex flex-col md:flex-row items-start gap-4 mt-8">
+        <a href="{% url 'marketing:get_started' %}" role="button"
+          class="px-6 py-3.5 font-semibold rounded-full bg-brand-cyan text-primary">
+          Get Started
+        </a>
+        <a href="{% url 'registration:signup' %}" role="button"
+          class="px-6 py-3.5 font-semibold bg-white border border-[#BEC4CF] border-solid rounded-full text-text-primary">
+          Sign Up for Taproot Plus
+        </a>
+      </div>
+    </div>
+    <div class="h-[376px] w-full max-w-[430px] mr-4 xl:mr-0 shrink-0 hidden md:block">
+      <img src="../../static/marketing/cta-svg.svg" alt="hands together" />
+    </div>
+  </div>
+</section>
+{% endblock content %}

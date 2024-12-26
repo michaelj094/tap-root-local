@@ -1,0 +1,94 @@
+{% load static %}
+
+<div id="listings" class="divide-y divide-neutral-200">
+    {% for listing in listings %}
+        <div class="bg-white overflow-hidden shadow-sm">
+            <div class="flex items-start p-6">
+                <div class="flex-shrink-0 mr-4">
+                    {% if listing.image %}
+                    <img src="{% static listing.image %}" alt="{{ listing.name }}" class="aspect-square w-48 object-cover rounded-lg">
+                    {% endif %}
+                </div>
+                <div class="flex-grow">
+                    <div class="flex justify-between">
+                        <div class="flex items-center space-x-2">
+                            {% if not hide_controls %}
+                                {% include "favorites/partials/favorite.html" with id=listing.id type=listing.type favorited=listing.favorited %}
+                            {% endif %}
+
+                            {% if listing.inquiry_status %}
+                                <span class="inline-block bg-white border border-neutral-200 rounded-full px-3 py-1 text-sm font-medium text-black">{{ listing.inquiry_status|title }}</span>
+                            {% endif %}
+                            <!-- <button class="text-gray-400 hover:text-gray-600">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            </button> -->
+                        </div>
+                    </div>
+                    <div class="mt-4 flex items-center justify-between mb-2">
+                        <h3 class="text-xl font-semibold text-gray-800">
+                            {% if listing.inquiry_id %}
+                            <a href="{% url 'dashboard:show_application' listing.type listing.inquiry_id %}" class="hover:underline">
+                                {{ listing.name }}
+                            </a>
+                            {% elif listing.type == 'project' %}
+                            <a href="{% url 'project:show' listing.id %}" class="hover:underline">
+                                {{ listing.name }}
+                            </a>
+                            {% elif listing.type == 'session' %}
+                            <a href="{% url 'session:show' listing.id %}" class="hover:underline">
+                                {{ listing.name }}
+                            </a>
+                            {% endif %}
+                        </h3>
+                    </div>
+                    <div class="text-sm text-gray-600 mt-2 flex gap-2">
+                        Status: {{ listing.state|title }}
+                    </div>
+                    <div class="text-sm text-gray-600 mt-2">Date: {{ listing.created_at|date:"M d, Y" }}</div>
+                    <p class="text-gray-600 mt-2 font-serif">{{ listing.short_description }}</p>
+                    {% if listing.project_category %}
+                        <div class="inline-block border border-neutral-200 rounded-full px-3 py-1 text-sm font-semibold text-gray-700">{{ listing.project_category.name }}</div>
+                    {% endif %}
+
+                    {% if listing.user_id == request.user.id %}
+                        <div class="flex items-center gap-2">
+                            <div class="text-sm text-gray-600 mt-6">
+                                {% if listing.type == 'project' %}
+                                    <a href="{% url 'dashboard:edit_project' listing.id %}" class="text-sm text-gray-600 mt-2 border border-neutral-200 rounded-full px-3 py-1">Edit</a>
+                                {% elif listing.type == 'session' %}
+                                    <a href="{% url 'dashboard:edit_session' listing.id %}" class="text-sm text-gray-600 mt-2 border border-neutral-200 rounded-full px-3 py-1">Edit</a>
+                                {% endif %}
+                            </div>
+                            
+                            {% if listing.state == 'published' %}
+                                <div class="text-sm text-gray-600 mt-6">
+                                    <a href="{% url 'dashboard:unpublish' listing.type listing.id %}" class="text-sm text-gray-600 mt-2 border border-neutral-200 rounded-full px-3 py-1">Unpublish</a>
+                                </div>
+                            {% endif %}
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="bg-white border-neutral-200 px-6 py-4">
+                <div class="border-t border-neutral-200 p-4 flex justify-between">
+                    <div class="flex items-center gap-4">
+                        {% if listing.organization_bytescale_id %}
+                        <div class="w-[42px] h-[42px] bg-neutral-50">
+                            <img src="https://upcdn.io/FW25cG4/thumbnail-square{{ listing.organization_bytescale_id }}"
+                                alt="{{ listing.organization_name }}"
+                                class="w-[42px] h-[42px]"
+                                />
+                        </div>
+                        {% endif %}
+                        <p class="font-sans text-sm font-medium text-text-primary">{{ listing.organization_name }}</p>
+                    </div>
+                    <div class="mt-2">
+                        <!-- <span class="inline-block bg-brand-yellow rounded-full px-3 py-1 text-sm font-medium text-black">Social Services</span> -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <p class="text-center text-gray-500 py-4">No listings available.</p>
+    {% endfor %}
+</div>

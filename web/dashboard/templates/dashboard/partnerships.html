@@ -1,0 +1,19 @@
+{% extends "dashboard.html" %}
+
+{% block title %}Partnerships{% endblock %}
+
+{% block content %}
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+    <div class="lg:col-span-2">
+        <div class="bg-white rounded-xl border border-neutral-200 shadow-sm">
+            <div class="flex justify-between items-center mb-4 px-8 mt-8">
+                <div class="text-2xl font-medium">Partnerships</div>
+            </div>
+
+            <div id="tab-content">
+                {% include "dashboard/partials/listings.html" %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,7 @@
+<div class="text-text-secondary font-semibold p-4">Your selections ({{ selections|length }})</div>
+{% for selection in selections %}
+    <div class="flex flex-row justify-between items-center p-4">
+        <p class="font-sans">{{ selection.category.name }}</p>
+        <button hx-target="#selections-container" hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}' hx-delete="{% url 'user_profile:remove_selection' %}?id={{ selection.id }}&type={{ type }}" class="text-text-primary font-sans hover:underline hover:bg-neutral-50">Remove</button>
+    </div>
+{% endfor %}

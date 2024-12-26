@@ -1,0 +1,13 @@
+{% if results %}
+  <p class="font-serif text-text-primary leading-[140%] text-[1rem] -mb-[33px]">{{ total_results }} Opportunities</p>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-x-6 gap-y-6 md:gap-y-12 auto-rows-fr">
+    {% for result in results %}
+    {% include "partials/opportunity_item.html" %}
+    {% endfor %}
+  </div>
+
+  {% include "partials/pagination.html" with url="opportunity:index" %}
+{% else %}
+<p class="col-span-full p-10 text-center text-gray-500">No opportunities found matching your criteria.</p>
+{% endif %}

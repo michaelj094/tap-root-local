@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}
+{{ post.title|safe }}
+{% endblock title %}
+{% block content %}
+    <section class="px-6 py-12 bg-light-grey">
+        <div class="max-w-4xl m-auto">
+            <div class="col-span-3 text-[13px] leading-[125%] text-[#6c6c6c] font-semibold tracking-[1px]">BLOG</div>
+            <h1 class="mt-4 font-sans text-4xl md:text-5xl text-text-primary">{{ post.title|safe }}</h1>
+            <div class="mt-4 font-serif text-xl italic text-text-secondary">
+                <!-- By Kimberly Swartz, Senior Director of Community Engagement, Taproot Foundation -->
+            </div>
+            <p class="flex items-center gap-2 mt-4">
+                <span class="font-sans font-medium text-[13px] leading-[130%] text-text-secondary">{{ post.date }}</span>
+                <span class="flex flex-wrap gap-1">
+                    {% for category in post.category_names %}
+                        <span class="px-2 py-1 text-[13px] leading-[130%] font-medium border rounded-full border-grey text-text-secondary font-sans">{{ category }}</span>
+                    {% endfor %}
+                </span>
+            </p>
+        </div>
+    </section>
+    <section class="blog-content max-w-4xl mx-auto">
+        <div class="max-w-4xl m-auto mt-9">
+            <div class="mt-9 mb-8 rounded-lg overflow-hidden">
+                <img src="{{ post.featured_image }}" alt="{{ post.title }}" class="w-full h-auto">
+            </div>
+            <div class="space-y-6">
+               {{ post.content|safe }}
+            </div>
+
+            <div class="flex justify-between col-span-2 md:py-6 mt-12 border-t border-solid top-9 border-grey">
+                <div class="hidden md:flex items-center gap-4 px-4 py-4 rounded-full bg-light-grey relative">
+                    <svg role="presentation" width="47" height="66" viewBox="0 0 47 66" fill="none" xmlns="http://www.w3.org/2000/svg" class="absolute left-4 top-1">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M46.5525 58.54V58.95C44.783 59.26 43.3755 59.94 42.3299 60.99C41.2139 62.09 40.5102 63.59 40.2287 65.49H39.917C39.6254 63.59 38.9317 62.09 37.8158 60.99C36.6596 59.82 35.051 59.12 33 58.86V58.63C35.0409 58.37 36.6495 57.66 37.8158 56.5C38.9317 55.4 39.6254 53.9 39.917 52H40.2287C40.5202 53.9 41.2139 55.4 42.3299 56.5C43.3755 57.55 44.7931 58.23 46.5525 58.54Z" fill="#F98543"/>
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M36.9948 10.0489L37.0652 10.622C34.643 11.3595 32.7907 12.552 31.5082 14.1995C30.1359 15.929 29.409 18.1469 29.3414 20.8513L28.9054 20.9049C28.1713 18.2989 26.9432 16.3212 25.1931 14.9753C23.3747 13.5384 21.0041 12.8362 18.0901 12.8252L18.0507 12.5037C20.8612 11.7895 22.9897 10.5205 24.422 8.69849C25.7943 6.96897 26.5072 4.75284 26.5888 2.04664L27.0248 1.99308C27.759 4.59907 28.9871 6.57677 30.7372 7.92272C32.3803 9.21087 34.4802 9.91786 36.9948 10.0489Z" fill="#96ECFF"/>
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M15 21.2721V21.7279C13.0415 22.0726 11.4837 22.8288 10.3264 23.9963C9.09124 25.2194 8.31231 26.8873 8.00074 29H7.65579C7.33309 26.8873 6.56529 25.2194 5.33012 23.9963C4.05045 22.6953 2.27003 21.917 0 21.6279V21.3721C2.2589 21.083 4.03932 20.2935 5.33012 19.0037C6.56529 17.7806 7.33309 16.1127 7.65579 14H8.00074C8.32344 16.1127 9.09124 17.7806 10.3264 19.0037C11.4837 20.1712 13.0527 20.9274 15 21.2721Z" fill="#FFD15B"/>
+                        </svg>
+                        
+                    <span class="pl-4 text-[13px] font-semibold leading-[125%] tracking-[1px] font-sans">
+                        SHARE POST
+                    </span>
+
+                    <button class="flex items-center justify-center bg-white border border-solid rounded-full w-11 h-11 border-grey">
+                        <svg role="presentation"  width="9" height="17" viewBox="0 0 9 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M8.41022 9.5625L8.87692 6.4859H5.95887V4.48939C5.95887 3.6477 6.36649 2.82725 7.6734 2.82725H9V0.207852C9 0.207852 7.79615 0 6.64514 0C4.24203 0 2.67125 1.47355 2.67125 4.14109V6.4859H0V9.5625H2.67125V17H5.95887V9.5625H8.41022Z" fill="#0C304D"/>
+                        </svg>
+
+                        <span class='sr-only'>Facebook</span>
+                    </button>
+
+                    <button class="flex items-center justify-center bg-white border border-solid rounded-full w-11 h-11 border-grey">
+                        <svg role="presentation"  width="19" height="17" viewBox="0 0 19 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M14.8096 0H17.6947L11.3933 7.20048L18.8063 17H13.0034L8.45505 11.0582L3.25697 17H0.367788L7.10649 9.29688L0 0H5.95L10.057 5.43101L14.8096 0ZM13.7962 15.2755H15.394L5.07957 1.63462H3.36322L13.7962 15.2755Z" fill="#0C304D"/>
+                            </svg>
+                            
+
+                        <span class='sr-only'>Facebook</span>
+                    </button>
+
+                    <button class="flex items-center justify-center bg-white border border-solid rounded-full w-11 h-11 border-grey">
+                        <svg role="presentation"  width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="20" height="20" fill="white"/>
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M18.3327 5.00001C18.3327 4.08334 17.5827 3.33334 16.666 3.33334H3.33268C2.41602 3.33334 1.66602 4.08334 1.66602 5.00001V15C1.66602 15.9167 2.41602 16.6667 3.33268 16.6667H16.666C17.5827 16.6667 18.3327 15.9167 18.3327 15V5.00001ZM16.666 5.00001L9.99935 9.16668L3.33268 5.00001H16.666ZM9.99935 10.8333L3.33268 6.66668V15H16.666V6.66668L9.99935 10.8333Z" fill="#0C304D"/>
+                            </svg>
+                            
+
+                        <span class='sr-only'>Facebook</span>
+                    </button>
+
+                    <button class="flex items-center justify-center bg-white border border-solid rounded-full w-11 h-11 border-grey">
+                        <svg role="presentation"  width="16" height="18" viewBox="0 0 16 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <g clip-path="url(#clip0_3737_21246)">
+                            <rect width="15.75" height="18" fill="white"/>
+                            <path d="M3.52617 15.75H0.260156V5.23477H3.52617V15.75ZM1.89141 3.80039C0.847266 3.80039 0 2.93555 0 1.89141C0 1.38977 0.199273 0.908688 0.55398 0.55398C0.908688 0.199273 1.38977 0 1.89141 0C2.39304 0 2.87413 0.199273 3.22883 0.55398C3.58354 0.908688 3.78281 1.38977 3.78281 1.89141C3.78281 2.93555 2.93555 3.80039 1.89141 3.80039ZM15.7465 15.75H12.4875V10.6312C12.4875 9.41133 12.4629 7.84687 10.7895 7.84687C9.09141 7.84687 8.83125 9.17227 8.83125 10.5434V15.75H5.56875V5.23477H8.70117V6.66914H8.74687C9.18281 5.84297 10.248 4.97109 11.8371 4.97109C15.1418 4.97109 15.75 7.14727 15.75 9.97383V15.75H15.7465Z" fill="#0C304D"/>
+                            </g>
+                            <defs>
+                            <clipPath id="clip0_3737_21246">
+                            <rect width="15.75" height="18" fill="white"/>
+                            </clipPath>
+                            </defs>
+                            </svg>
+                            
+
+                        <span class='sr-only'>Facebook</span>
+                    </button>
+                    
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="max-w-4xl mx-auto">
+        <div class="flex justify-between mt-12">
+            <h2 class="text-3xl font-semibold text-text-primary">
+                Related Posts
+            </h2>
+            <a href="#" class="flex items-center gap-1 text-lg font-medium !no-underline !text-text-primary" role="button">See All
+                <svg role="presentation"  width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M12.0475 8.00004L11.6225 8.42504L6.82505 13.225L6.40005 13.65L5.55255 12.8L5.97755 12.375L10.3525 8.00004L5.97505 3.62504L5.55005 3.20004L6.40005 2.35254L6.82505 2.77754L11.625 7.57504L12.05 8.00004H12.0475Z"
+                        fill="#0C304D" />
+                </svg>
+            </a>
+        </div>
+        <div class="grid grid-cols-1 col-span-9 gap-6 mt-4 md:grid-cols-2 mb-[56px]">
+            {% for post in recommended_posts %}
+            <a href="{% url 'blog:show' post.slug %}" class="inline-block overflow-hidden border rounded-lg border-grey">
+                <div class="w-full h-56 bg-red-50">
+                    <img src="{{ post.featured_image }}"
+                         alt="An image of an event"
+                         class="object-cover w-full h-full" />
+                </div>
+                <div class="p-4">
+                    <span class="text-sm font-semibold text-text-primary">{{ post.formatted_date }}</span>
+                    <h3 class="mt-3 text-3xl font-semibold text-text-primary text-balance">
+                        {{ post.title }}
+                    </h3>
+                    <p class="flex flex-wrap gap-1 mt-4">
+                        {% for category in post.category_names %}
+                            <span class="px-2 py-1 text-sm font-medium border rounded-full border-grey text-text-primary">{{ category }}</span>
+                        {% endfor %}
+                    </p>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="w-full bg-[#F2F4F8] h-[300px] md:h-[424px] flex items-center justify-center">
+        <div
+          class="w-full max-w-[1069px] py-6 flex justify-around xl:justify-between items-center shrink-0"
+        >
+          <div class="w-full max-w-[540px] h-[176px] ml-4 xl:ml-0 shrink-0">
+            <h2
+              class="w-full max-w-[540px] font-sans text-2xl md:text-5xl font-medium leading-[113%] text-text-primary"
+            >
+              Let's work together to strengthen communities.
+          </h2>
+            <div class="w-full flex flex-col md:flex-row items-start gap-4 mt-8">
+              <button
+                class="px-6 py-3.5 font-semibold rounded-full bg-brand-cyan text-primary"
+              >
+                Get Started
+              </button>
+              <button
+                class="px-6 py-3.5 font-semibold bg-white border border-[#BEC4CF] border-solid rounded-full text-text-primary"
+              >
+                Sign Up for Taproot Plus
+              </button>
+            </div>
+          </div>
+          <div class="h-[376px] w-full max-w-[430px] mr-4 xl:mr-0 shrink-0 hidden md:block">
+            <img src="../../static/marketing/cta-svg.svg" alt="hands together" class=""/>
+          </div>
+        </div>
+      </section>
+{% endblock content %}
+
+{% block promo %}
+{% endblock %}

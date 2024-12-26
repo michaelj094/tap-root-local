@@ -1,0 +1,59 @@
+{% extends "dashboard.html" %}
+{% block content %}
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+    <div class="lg:col-span-2">
+        <div class="bg-white rounded-xl border border-neutral-200 shadow-sm">
+            <div class="flex justify-between items-center px-8 mt-8">
+                <div class="text-2xl font-medium">Submit a Request</div>
+            </div>
+
+            <div class="p-8 mt-4 space-y-4">
+                <p>Let's get you connected with skilled volunteers! You have two options for on-demand pro bono support: a Taproot Plus Project or Session.</p>
+
+                <div class="space-y-8">
+                    <div class="p-6 bg-neutral-100 rounded-lg">
+                        <h2 class="text-2xl font-medium">Multi-Week Project</h2>
+                        <p class="mt-2">Taproot Plus Projects are short-term partnerships between you and a skilled marketing, tech, HR, operations, business strategy, or finance volunteer.</p>
+                        
+                        <p class="mt-4">Submit a request if you have:</p>
+                        <ul class="list-disc ml-5 mt-2 space-y-2">
+                            <li>A specific project deliverable or goal that can be tackled in 2-10 weeks with a volunteer donating 2-5 hours per week.</li>
+                            <li>Time available to share feedback with a volunteer as they're shaping the deliverable.</li>
+                            <li>Materials that the volunteer will need to complete this project successfully.</li>
+                        </ul>
+                        
+                        <div class="mt-4">
+                            <a href="{% url 'dashboard:create_project' %}" class="inline-block bg-brand-yellow hover:bg-brand-yellow-dark text-text-primary font-bold min-h-[50px] items-center justify-center px-7 py-3 gap-2 rounded-full border border-grey whitespace-nowrap">
+                                Create a Project
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="p-6 bg-neutral-100 rounded-lg">
+                        <h2 class="text-2xl font-medium">Consultation Session</h2>
+                        <p class="mt-2">Taproot Plus Sessions are one-hour virtual consultation calls with a volunteer on a specific marketing, tech, HR, operations, business strategy, or finance question.</p>
+                        
+                        <p class="mt-4">Submit a request if you're looking for the following:</p>
+                        <ul class="list-disc ml-5 mt-2 space-y-2">
+                            <li>Brainstorming support</li>
+                            <li>Quick problem-solving</li>
+                            <li>Advice for preparing for large-scale initiatives</li>
+                            <li>A neutral 3rd party perspective on a challenging question</li>
+                        </ul>
+                        
+                        <div class="mt-4">
+                            <a href="{% url 'dashboard:create_session' %}" class="inline-block bg-brand-yellow hover:bg-brand-yellow-dark text-text-primary font-bold min-h-[50px] items-center justify-center px-7 py-3 gap-2 rounded-full border border-grey whitespace-nowrap">
+                                Create a Session
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="lg:col-span-1">
+        {% include "dashboard/partials/resources.html" %}
+    </div>
+</div>
+{% endblock content %}

@@ -1,0 +1,98 @@
+{% extends "dashboard.html" %}
+{% block content %}
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+    <div class="lg:col-span-2">
+        <div class="bg-white rounded-xl border border-neutral-200 shadow-sm">
+            <div class="flex justify-between items-center px-8 mt-8">
+                <div class="text-2xl font-medium">Applicants</div>
+            </div>
+
+            <div id="tab-content">
+                <div class="px-8 mt-4 text-sm font-medium text-center text-gray-500 border-b border-gray-200 dark:text-gray-400 dark:border-gray-700">
+                    <ul class="flex flex-wrap -mb-px">
+                        <li class="me-2">
+                            <button hx-get="{% url 'dashboard:applicants' %}" hx-replace-url="true" hx-select="#tab-content" hx-target="#tab-content" hx-swap="outerHTML" 
+                                class="inline-block p-4 border-b-2 rounded-t-lg {% if not state %}text-black border-brand-yellow active{% else %}border-transparent hover:text-gray-600 hover:border-gray-300{% endif %}">
+                                Projects
+                            </button>
+                        </li>
+                        <li class="me-2">
+                            <button hx-get="{% url 'dashboard:applicants' %}?state=session" hx-replace-url="true" hx-select="#tab-content" hx-target="#tab-content" hx-swap="outerHTML" 
+                                class="inline-block p-4 border-b-2 rounded-t-lg {% if state == 'session' %}text-black border-brand-yellow active{% else %}border-transparent hover:text-gray-600 hover:border-gray-300{% endif %}">
+                                Sessions
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+
+                <div id="listings" class="divide-y divide-neutral-200">
+                    {% if state == 'session' %}
+                        {% for session_inquiry in listings %}
+                        <div class="bg-white overflow-hidden shadow-sm">
+                            <div class="flex flex-col p-6 space-y-4">
+                                <div>
+                                    <div class="font-bold">Sesssion</div>
+                                </div>
+                                <div>
+                                    <div class="font-bold">Applicant</div>
+                                    <div>
+                                        {{ session_inquiry.user.user_profile.first_name }} {{ session_inquiry.user.user_profile.last_name }}
+
+                                        {% if session_inquiry.user.user_profile.linkedin_profile_url %}
+                                            (<a href="{{ session_inquiry.user.user_profile.linkedin_profile_url }}" target="_blank" class="text-primary hover:underline">LinkedIn</a>)
+                                        {% endif %}
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="font-bold">Status</div>
+                                    <div>{{ session_inquiry.state|title }}</div>
+                                </div>
+                                <div class="mt-6 flex justify-between items-center">
+                                    <a href="{% url 'dashboard:show_applicant' 'session' session_inquiry.id %}" class="inline-block bg-white hover:bg-neutral-50 font-bold min-h-[50px] items-center justify-center px-7 py-3 gap-2 rounded-full border border-grey whitespace-nowrap">View Applicant</a>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        {% for project_inquiry in listings %}
+                            <div class="bg-white overflow-hidden shadow-sm">
+                                <div class="flex flex-col p-6 space-y-4">
+                                    <div>
+                                        <div class="font-bold">Project</div>
+                                        <div>{{ project_inquiry.project.description }}</div>
+                                    </div>
+                                    <div>
+                                        <div class="font-bold">Applicant</div>
+                                        <div>
+                                            {{ project_inquiry.user.user_profile.first_name }} {{ project_inquiry.user.user_profile.last_name }}
+
+                                            {% if project_inquiry.user.user_profile.linkedin_profile_url %}
+                                                (<a href="{{ project_inquiry.user.user_profile.linkedin_profile_url }}" target="_blank" class="text-primary hover:underline">LinkedIn</a>)
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="font-bold">Status</div>
+                                        <div>{{ project_inquiry.state|title }}</div>
+                                    </div>
+                                    <div class="mt-6 flex justify-between items-center">
+                                        <a href="{% url 'dashboard:show_applicant' 'project' project_inquiry.id %}" class="inline-block bg-white hover:bg-neutral-50 font-bold min-h-[50px] items-center justify-center px-7 py-3 gap-2 rounded-full border border-grey whitespace-nowrap">View Applicant</a>
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                </div>
+
+                <div class="p-4">
+                    {% include "partials/pagination.html" with page_obj=page_obj url="dashboard:applicants" %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="lg:col-span-1">
+        {% include "dashboard/partials/resources.html" %}
+    </div>
+</div>
+{% endblock content %}

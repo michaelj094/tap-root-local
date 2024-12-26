@@ -1,0 +1,25 @@
+{% load custom_tags %}
+
+{% get_latest_opportunities as latest_opportunities %}
+
+{% if latest_opportunities %}
+<section>
+    <div class="flex justify-between mt-12">
+        <h2 class="text-3xl font-semibold text-text-primary">Latest Volunteer Opportunities</h2>
+        <a href="{% url 'opportunity:index' %}" class="flex items-center gap-1 text-lg font-medium text-text-primary"
+            role="button">See All
+            <svg role="presentation" width="16" height="16" viewBox="0 0 16 16" fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <path
+                    d="M12.0475 8.00004L11.6225 8.42504L6.82505 13.225L6.40005 13.65L5.55255 12.8L5.97755 12.375L10.3525 8.00004L5.97505 3.62504L5.55005 3.20004L6.40005 2.35254L6.82505 2.77754L11.625 7.57504L12.05 8.00004H12.0475Z"
+                    fill="#0C304D" />
+            </svg>
+        </a>
+    </div>
+    <div class="grid grid-cols-1 gap-6 mt-5 md:grid-cols-3">
+        {% for result in latest_opportunities %}
+            {% include "partials/opportunity_item.html" %}
+        {% endfor %}
+    </div>
+</section>
+{% endif %}

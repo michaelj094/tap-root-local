@@ -1,0 +1,206 @@
+{% extends "base.html" %} {% load static %}{% block title %}
+Get Started - Grantmaker 
+{% endblock title %} {% block content %}
+<section class="w-full bg-light-grey flex flex-col pt-[38px] pb-[83px] items-center">
+    <div class="w-full flex relative items-center">
+        <a href="{% url 'marketing:get_started' %}" role="button"
+            class="px-6 py-3 h-[50px] w-[104px] inline-flex justify-center items-center gap-1 rounded-full border border-grey absolute left-0 md:ml-10">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                    d="M3.95172 8.0001L4.37672 7.5751L9.17422 2.7751L9.59922 2.3501L10.4467 3.2001L10.0242 3.6251L5.64672 8.0001L10.0242 12.3751L10.4492 12.8001L9.59922 13.6476L9.17422 13.2226L4.37422 8.4251L3.94922 8.0001H3.95172Z"
+                    fill="#0C304D" />
+            </svg>
+            <p class="text-text-primary font-sans font-semibold text-[16px]">Back</p>
+        </a>
+        <svg width="53" height="53" viewBox="0 0 53 53" fill="none" xmlns="http://www.w3.org/2000/svg"
+        class="shrink-0 mx-auto">
+        <g clip-path="url(#clip0_3771_30724)">
+            <path
+                d="M26.36 52.72C40.9182 52.72 52.72 40.9182 52.72 26.36C52.72 11.8018 40.9182 0 26.36 0C11.8018 0 0 11.8018 0 26.36C0 40.9182 11.8018 52.72 26.36 52.72Z"
+                fill="#FFD15B" />
+            <path
+                d="M9.28125 37.27H12.0013C13.5413 37.27 15.0213 36.73 16.2013 35.74C16.9913 35.07 19.4013 33.23 21.0913 33.23H26.3312C27.2012 33.23 27.9113 33.94 27.9113 34.81C27.9113 36.19 26.7812 37.32 25.4012 37.32H21.3513"
+                stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path
+                d="M12.4688 42.2699H26.2187C28.3887 42.2699 30.5188 41.6999 32.3988 40.6299L38.6187 36.2299C39.3687 35.7999 39.5987 34.8299 39.1287 34.0999C38.7087 33.4599 37.8787 33.2399 37.1987 33.5899L31.2788 36.1899C29.5488 36.9499 27.6887 37.3399 25.7987 37.3399H21.1788"
+                stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path
+                d="M26.8797 29.7999C31.9607 29.7999 36.0797 25.6809 36.0797 20.5999C36.0797 15.5189 31.9607 11.3999 26.8797 11.3999C21.7987 11.3999 17.6797 15.5189 17.6797 20.5999C17.6797 25.6809 21.7987 29.7999 26.8797 29.7999Z"
+                stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path
+                d="M27.1794 15.94C27.6594 15.94 28.1294 16.02 28.5794 16.18C29.0294 16.34 29.4294 16.59 29.7594 16.94L28.8194 17.85C28.6194 17.6 28.3794 17.4 28.0994 17.26C27.8194 17.12 27.5094 17.04 27.1794 17.03V20.11H27.1494C27.5194 20.23 27.8794 20.34 28.2294 20.47C28.5794 20.6 28.8794 20.76 29.1394 20.95C29.3994 21.15 29.6094 21.39 29.7694 21.69C29.9294 21.98 29.9994 22.35 29.9994 22.8C29.9994 23.2 29.9194 23.56 29.7694 23.88C29.6194 24.2 29.4094 24.48 29.1594 24.71C28.9094 24.94 28.5994 25.12 28.2594 25.25C27.9194 25.38 27.5594 25.46 27.1794 25.48V26.42H26.4794V25.48C25.9094 25.48 25.3694 25.39 24.8794 25.2C24.3894 25.01 23.9694 24.69 23.6094 24.23L24.6094 23.33C24.8094 23.66 25.0794 23.91 25.4194 24.09C25.7594 24.27 26.1094 24.37 26.4794 24.38V21.17C26.1194 21.08 25.7894 20.97 25.4694 20.84C25.1494 20.71 24.8694 20.53 24.6194 20.33C24.3694 20.12 24.1794 19.87 24.0294 19.57C23.8894 19.28 23.8094 18.92 23.8094 18.5C23.8094 18.13 23.8794 17.79 24.0294 17.49C24.1794 17.19 24.3694 16.93 24.6194 16.71C24.8594 16.49 25.1494 16.31 25.4694 16.18C25.7894 16.05 26.1294 15.96 26.4694 15.94V15H27.1694V15.94H27.1794ZM26.4794 17.04C26.0594 17.11 25.7194 17.27 25.4594 17.52C25.1994 17.77 25.0694 18.1 25.0694 18.52C25.0694 18.73 25.1094 18.91 25.1894 19.06C25.2694 19.21 25.3694 19.35 25.4994 19.46C25.6294 19.57 25.7794 19.67 25.9494 19.75C26.1194 19.83 26.2994 19.89 26.4794 19.95V17.06V17.04ZM27.1794 24.39C27.3994 24.36 27.5994 24.31 27.7894 24.23C27.9794 24.15 28.1394 24.05 28.2794 23.92C28.4194 23.79 28.5394 23.64 28.6194 23.46C28.6994 23.28 28.7394 23.08 28.7394 22.85C28.7394 22.62 28.6894 22.43 28.5994 22.27C28.5094 22.11 28.3894 21.97 28.2494 21.86C28.1094 21.75 27.9394 21.65 27.7494 21.57C27.5594 21.49 27.3694 21.42 27.1794 21.36V24.39Z"
+                fill="#0C304D" />
+            <path d="M26.8008 14.8799V26.8499" stroke="#0C304D" stroke-linecap="round"
+                stroke-linejoin="round" />
+        </g>
+        <defs>
+            <clipPath id="clip0_3771_30724">
+                <rect width="52.73" height="52.73" fill="white" />
+            </clipPath>
+        </defs>
+    </svg>
+    </div>
+    <h1 class="text-text-primary font-sans text-[45px] font-medium leading-[113%]">Grantmaker</h1>
+    <h2 class="text-text-secondary font-serif text-[20px] font-normal leading-[135%] mb-5 mt-2">Please select one...
+    </h2>
+    <div class="w-full max-w-[550px] flex flex-col items-start gap-3">
+        <a href="{% url 'marketing:contact' %}" role="button"
+            class="w-full p-6 rounded-lg bg-white gap-3 flex items-start border border-grey hover:shadow-lg hover:border-brand-blue">
+            <svg width="53" height="53" viewBox="0 0 53 53" fill="none" xmlns="http://www.w3.org/2000/svg"
+                class="shrink-0">
+                <g clip-path="url(#clip0_3771_30712)">
+                    <path
+                        d="M26.36 52.72C40.9182 52.72 52.72 40.9182 52.72 26.36C52.72 11.8018 40.9182 0 26.36 0C11.8018 0 0 11.8018 0 26.36C0 40.9182 11.8018 52.72 26.36 52.72Z"
+                        fill="#FFD15B" />
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                        d="M26.1017 34.36C26.1017 36.56 23.8417 37.77 22.5917 38.66C22.3317 38.82 22.0317 38.82 21.7717 38.66C20.5217 37.77 18.2617 36.56 18.2617 34.36C18.2617 32.16 21.0517 31.44 22.2017 33.18C23.3217 31.44 26.1017 32.23 26.1017 34.36Z"
+                        stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                    <path
+                        d="M26.3597 23.4301C29.7728 23.4301 32.5397 20.6632 32.5397 17.2501C32.5397 13.8369 29.7728 11.0701 26.3597 11.0701C22.9466 11.0701 20.1797 13.8369 20.1797 17.2501C20.1797 20.6632 22.9466 23.4301 26.3597 23.4301Z"
+                        stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                    <path
+                        d="M8.87891 38.89C11.6089 31.91 18.4089 26.98 26.3589 26.98C34.3089 26.98 41.1089 31.91 43.8389 38.89"
+                        stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </g>
+                <defs>
+                    <clipPath id="clip0_3771_30712">
+                        <rect width="52.73" height="52.73" fill="white" />
+                    </clipPath>
+                </defs>
+            </svg>
+                
+            <div class="flex flex-col items-start gap-2">
+                <h3 class="text-text-primary self-stretch font-sans text-[20px] font-semibold leading-[125%]">I’d like to talk to Taproot about providing capacity-building support to my grantees.
+                </h3>
+                <p class="text-text-secondary self-stretch leading-[140%] text-[16px]">Let’s chat about your foundation, grantees’ needs, and broader impact goals. Click to fill out our inquiry form, and our Philanthropy team will be in touch shortly.
+
+                </p>
+            </div>
+        </a>
+        <a href="{% url 'marketing:grantmakers' %}" role="button"
+            class="w-full p-6 rounded-lg bg-white gap-3 flex items-start border border-grey hover:shadow-lg hover:border-brand-blue">
+            <svg width="53" height="53" viewBox="0 0 53 53" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0">
+                <g clip-path="url(#clip0_3771_30668)">
+                <path d="M26.36 52.72C40.9182 52.72 52.72 40.9182 52.72 26.36C52.72 11.8018 40.9182 0 26.36 0C11.8018 0 0 11.8018 0 26.36C0 40.9182 11.8018 52.72 26.36 52.72Z" fill="#FFD15B"/>
+                <path d="M8.73047 38.2801V14.1001H22.8205C24.7305 14.1001 26.2905 15.6301 26.3405 17.5301C26.3805 15.6301 27.9405 14.1001 29.8505 14.1001H43.9505V38.2801" stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M8.73047 38.2H22.8205C24.7305 38.2 26.2905 39.73 26.3405 41.63C26.3805 39.73 27.9405 38.2 29.8505 38.2H43.9505" stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M26.3008 17.03V40.55" stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M30.4609 18.74H40.2109" stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M30.4609 23.01H37.0009" stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M30.4609 28.28H40.2109" stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M30.4609 32.55H37.0009" stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M12.3281 28.28H22.0881" stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M12.3281 32.55H18.8681" stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M22.4019 17.6899H12.1719V24.0899H22.4019V17.6899Z" stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+                <defs>
+                <clipPath id="clip0_3771_30668">
+                <rect width="52.73" height="52.73" fill="white"/>
+                </clipPath>
+                </defs>
+                </svg>
+                
+            <div class="flex flex-col items-start gap-2">
+                <h3 class="text-text-primary self-stretch font-sans text-[20px] font-semibold leading-[125%]">I need more information about your work with grantmakers.
+                </h3>
+                <p class="text-text-secondary self-stretch leading-[140%] text-[16px]">Start here to learn how Taproot partners with foundations to bring vital capacity-building and pro bono readiness resources to grantees and targeted communities.
+ 
+                </p>
+            </div>
+        </a>
+        <a href="{% url 'marketing:support_taproot' %}" role="button"
+            class="w-full p-6 rounded-lg bg-white gap-3 flex items-start border border-grey hover:shadow-lg hover:border-brand-blue">
+            <svg width="53" height="53" viewBox="0 0 53 53" fill="none" xmlns="http://www.w3.org/2000/svg"
+            class="shrink-0">
+            <g clip-path="url(#clip0_3771_30740)">
+                <path
+                    d="M26.36 52.72C40.9182 52.72 52.72 40.9182 52.72 26.36C52.72 11.8018 40.9182 0 26.36 0C11.8018 0 0 11.8018 0 26.36C0 40.9182 11.8018 52.72 26.36 52.72Z"
+                    fill="#FFD15B" />
+                <path fill-rule="evenodd" clip-rule="evenodd"
+                    d="M26.1017 34.36C26.1017 36.56 23.8417 37.77 22.5917 38.66C22.3317 38.82 22.0317 38.82 21.7717 38.66C20.5217 37.77 18.2617 36.56 18.2617 34.36C18.2617 32.16 21.0517 31.44 22.2017 33.18C23.3217 31.44 26.1017 32.23 26.1017 34.36Z"
+                    stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <path
+                    d="M26.3597 23.4301C29.7728 23.4301 32.5397 20.6632 32.5397 17.2501C32.5397 13.8369 29.7728 11.0701 26.3597 11.0701C22.9466 11.0701 20.1797 13.8369 20.1797 17.2501C20.1797 20.6632 22.9466 23.4301 26.3597 23.4301Z"
+                    stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <path
+                    d="M8.87891 38.89C11.6089 31.91 18.4089 26.98 26.3589 26.98C34.3089 26.98 41.1089 31.91 43.8389 38.89"
+                    stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </g>
+            <defs>
+                <clipPath id="clip0_3771_30740">
+                    <rect width="52.73" height="52.73" fill="white" />
+                </clipPath>
+            </defs>
+        </svg>
+                
+
+            <div class="flex flex-col items-start gap-2">
+                <h3 class="text-text-primary self-stretch font-sans text-[20px] font-semibold leading-[125%]">I’m interested in supporting Taproot’s mission.
+                </h3>
+                <p class="text-text-secondary self-stretch leading-[140%] text-[16px]">Generous partners like you fuel our mission. Check out how we can work together to promote a more equitable nonprofit sector and grow community impact.
+                </p>
+            </div>
+        </a>
+        <a href="{% url 'marketing:research' %}" role="button"
+        class="w-full p-6 rounded-lg bg-white gap-3 flex items-start border border-grey hover:shadow-lg hover:border-brand-blue">
+        <svg width="53" height="53" viewBox="0 0 53 53" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0">
+            <g clip-path="url(#clip0_3771_30690)">
+            <path d="M26.36 52.72C40.9182 52.72 52.72 40.9182 52.72 26.36C52.72 11.8018 40.9182 0 26.36 0C11.8018 0 0 11.8018 0 26.36C0 40.9182 11.8018 52.72 26.36 52.72Z" fill="#FFD15B"/>
+            <path d="M27.6613 12.1001C19.9012 12.1001 15.3713 17.3801 15.2812 24.4101V42.1901L21.5413 35.7901C23.2613 36.6601 25.3113 37.1401 27.6613 37.1401C35.5013 37.1401 40.0513 31.7501 40.0513 24.6201C40.0513 22.1901 39.5213 19.9701 38.5213 18.0901C36.5813 14.4401 32.8412 12.1001 27.6613 12.1001Z" stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M27.7305 20.1899V28.8999" stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M23.3789 24.54H32.0889" stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M27.7411 32.4299C32.0876 32.4299 35.6111 28.9064 35.6111 24.5599C35.6111 20.2135 32.0876 16.6899 27.7411 16.6899C23.3946 16.6899 19.8711 20.2135 19.8711 24.5599C19.8711 28.9064 23.3946 32.4299 27.7411 32.4299Z" stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <defs>
+            <clipPath id="clip0_3771_30690">
+            <rect width="52.73" height="52.73" fill="white"/>
+            </clipPath>
+            </defs>
+            </svg>
+            
+
+        <div class="flex flex-col items-start gap-2">
+            <h3 class="text-text-primary self-stretch font-sans text-[20px] font-semibold leading-[125%]">I’m interested in exploring Taproot’s resources and field research.
+            </h3>
+            <p class="text-text-secondary self-stretch leading-[140%] text-[16px]">Dig into our resource library for analysis of how skills-based volunteerism can foster inclusive leadership development, nonprofit resiliency, community building, and more.
+            </p>
+        </div>
+    </a>
+        <a href="#newsletter-link" role="button"
+            class="w-full p-6 rounded-lg bg-white gap-3 flex items-start border border-grey hover:shadow-lg hover:border-brand-blue">
+            <svg width="53" height="53" viewBox="0 0 53 53" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0">
+                <g clip-path="url(#clip0_3767_30635)">
+                <path d="M26.36 52.72C40.9182 52.72 52.72 40.9182 52.72 26.36C52.72 11.8018 40.9182 0 26.36 0C11.8018 0 0 11.8018 0 26.36C0 40.9182 11.8018 52.72 26.36 52.72Z" fill="#FFD15B"/>
+                <path d="M14.1211 29.3799L14.6711 27.1299" stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M15.5691 23.5899L16.8091 18.4399H42.5991L38.3391 35.7299H12.5391L13.3191 32.5999" stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M17.0391 18.8599L28.1791 27.5999L42.4591 18.6499" stroke="#0C304D" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M20.4298 32.3501H8.33984" stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M10.75 26.75H17.22" stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M11.3184 22.1699H6.39844" stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+                <defs>
+                <clipPath id="clip0_3767_30635">
+                <rect width="52.73" height="52.73" fill="white"/>
+                </clipPath>
+                </defs>
+                </svg>
+                
+            <div class="flex flex-col items-start gap-2">
+                <h3 class="text-text-primary self-stretch font-sans text-[20px] font-semibold leading-[125%]">How can I stay in touch?
+                </h3>
+                <p class="text-text-secondary self-stretch leading-[140%] text-[16px]">Join our newsletter list! You’ll receive a regular round-up of Taproot’s latest research, events, impact highlights, innovative partnerships, and further ways to support grantees.
+                </p>
+            </div>
+        </a>
+    </div>
+    <a href="{% url 'marketing:contact' %}" role="button"
+        class="mt-3 py-3 px-6 min-h-[50px] flex items-center justify-center gap-1 rounded-full text-brand-blue underline font-sans text-[18px] font-medium leading-[145%]">
+        <p>I have a general inquiry</p><svg width="16" height="16" viewBox="0 0 16 16" fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <path
+                d="M12.0483 8.00004L11.6233 8.42504L6.82578 13.225L6.40078 13.65L5.55328 12.8L5.97828 12.375L10.3533 8.00004L5.97578 3.62504L5.55078 3.20004L6.40078 2.35254L6.82578 2.77754L11.6258 7.57504L12.0508 8.00004H12.0483Z"
+                fill="#0C304D" />
+        </svg>
+    </a>
+</section>
+{% endblock content %}

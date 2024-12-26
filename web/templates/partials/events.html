@@ -1,0 +1,43 @@
+{% load static %}
+{% load custom_tags %}
+{% get_latest_events as events %}
+
+<section class="md:grid grid-cols-12 py-16 bg-light-grey mt-[37px]" id="events">
+  <div class="flex items-center self-start col-span-2 gap-2 ml-2">
+    <svg width="9" height="17" viewBox="0 0 9 17" fill="none" xmlns="http://www.w3.org/2000/svg" role="presentation">
+      <circle cx="4.5" cy="8.5" r="4.5" fill="#FFD15B" />
+    </svg>
+    <h2 class="font-sans text-[13px] font-semibold leading-[135%] tracking-[1px] uppercase text-text-secondary">EVENTS</h2>
+  </div>
+
+  <div class="col-span-10">
+    <div class="px-3 md:pl-0 md:pr-8 bg-light-grey">
+      <div class="flex justify-end">
+        <a href="{% url 'event:index' %}" class="flex items-center gap-1 text-lg font-medium  text-text-primary"
+          role="button">See All
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"
+            role="presentation">
+            <path
+              d="M12.0475 8.00004L11.6225 8.42504L6.82505 13.225L6.40005 13.65L5.55255 12.8L5.97755 12.375L10.3525 8.00004L5.97505 3.62504L5.55005 3.20004L6.40005 2.35254L6.82505 2.77754L11.625 7.57504L12.05 8.00004H12.0475Z"
+              fill="#0C304D" />
+          </svg>
+        </a>
+      </div>
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2 mt-9">
+        {% for event in events %}
+        <a href="{% url 'event:show' event.slug %}" role="button"
+          class="md:flex gap-5 p-6 bg-white border border-solid rounded-lg border-grey hover:shadow-lg hover:border-brand-blue">
+        <!--  <img src="{% static 'marketing/event-1.png' %}" alt="event" class="w-full md:max-w-[140px] md:h-[98px]" />-->
+          <div class="flex flex-col gap-[15px] items-start text-left text-text-primary">
+            <span class="text-text-secondary text-[16px] font-sans font-semibold leading-[140%] mt-4 md:mt-0">{{ event.formatted_date }}</span>
+            <span class="text-[20px] leading-[150%] font-semibold text-text-primary">{{ event.title|safe }}</span>
+            <span class="font-serif text-text-secondary leading-[140%] text-[16px] self-stretch">
+              {{ event.excerpt|safe }}
+            </span>
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>

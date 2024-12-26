@@ -1,0 +1,77 @@
+{% extends 'admin/change_form.html' %}
+
+{% block extrahead %}
+    {{ block.super }}
+    <script src="https://js.bytescale.com/upload-widget/v4"></script>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        const csrftoken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+
+        document.getElementById('upload-logo-btn').addEventListener('click', () => {
+          Bytescale.UploadWidget.open({
+            apiKey: 'public_FW25cG4CWUpnBnFY9sEGxSJNeJvQ',
+            folderPath: '/uploads/partners',
+          }).then(files => {
+            if (files.length > 0) {
+              fetch(`/admin/organization/partnerorganization/{{ object_id }}/upload-logo/`, {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                  'X-CSRFToken': csrftoken,
+                },
+                body: JSON.stringify({ bytescale_path: files[0].filePath }),
+              })
+              .then(() => {
+                window.location.reload();
+              })
+              .catch(err => {
+                console.error('Upload failed:', err);
+              });
+            }
+          }).catch(err => {
+            console.error('Upload failed:', err);
+          });
+        });
+
+        document.getElementById('upload-homepage-logo-btn').addEventListener('click', () => {
+          Bytescale.UploadWidget.open({
+            apiKey: 'public_FW25cG4CWUpnBnFY9sEGxSJNeJvQ',
+            folderPath: '/uploads/partners',
+          }).then(files => {
+            if (files.length > 0) {
+              fetch(`/admin/organization/partnerorganization/{{ object_id }}/upload-homepage-logo/`, {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                  'X-CSRFToken': csrftoken,
+                },
+                body: JSON.stringify({ bytescale_path: files[0].filePath }),
+              })
+              .then(() => {
+                window.location.reload();
+              })
+              .catch(err => {
+                console.error('Upload failed:', err);
+              });
+            }
+          });
+        });
+      });
+    </script>
+{% endblock %}
+
+{% block field_sets %}
+    {{ block.super }}
+    <div class="submit-row">
+        {% if adminform.form.instance.bytescale_path %}
+            <img src="https://upcdn.io/FW25cG4/raw{{ adminform.form.instance.bytescale_path }}" style="max-height: 100px; max-width: 300px;" />
+        {% endif %}
+        <button type="button" id="upload-logo-btn" class="mt-2 border font-medium px-3 py-2 rounded-md transition-all w-full hover:bg-gray-50 lg:block lg:w-auto dark:border-gray-700  dark:hover:text-gray-200 dark:hover:bg-gray-900">Upload Logo</button>
+        
+        {% if adminform.form.instance.homepage_bytescale_path %}
+            <img src="https://upcdn.io/FW25cG4/raw{{ adminform.form.instance.homepage_bytescale_path }}" style="max-height: 100px; max-width: 300px;" />
+        {% endif %}
+        <button type="button" id="upload-homepage-logo-btn" class="mt-2 border font-medium px-3 py-2 rounded-md transition-all w-full hover:bg-gray-50 lg:block lg:w-auto dark:border-gray-700  dark:hover:text-gray-200 dark:hover:bg-gray-900">Upload Homepage Logo</button>
+    </div>
+{% endblock %}

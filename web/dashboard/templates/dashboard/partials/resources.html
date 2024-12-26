@@ -1,0 +1,15 @@
+{% load custom_tags %}
+
+{% get_resources as resources %}
+
+<div class="bg-white rounded-xl border border-neutral-200 shadow-sm p-8">
+    <div class="text-2xl font-medium">Resources</div>
+
+    <div class="mt-8">
+        <ul class="space-y-4">
+            {% for resource in resources %}
+                <li><a href="{{ resource.website }}">{{ resource.title }}</a></li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>

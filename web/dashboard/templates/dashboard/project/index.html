@@ -1,0 +1,64 @@
+{% extends "dashboard.html" %}
+
+{% block title %}Projects{% endblock %}
+
+{% block content %}
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+    <div class="lg:col-span-2">
+        <div class="bg-white rounded-xl border border-neutral-200 shadow-sm">
+            <div class="flex justify-between items-center px-8 mt-8">
+                <div class="text-2xl font-medium">Projects</div>
+
+                <a href="{% url 'dashboard:create_project' %}" class="block font-medium items-center justify-center px-7 py-3 gap-2 rounded-full whitespace-nowrap text-text-primary bg-brand-cyan">
+                    Create Project
+                </a>
+            </div>
+
+            <div id="tab-content">
+                <div class="px-8 mt-4 text-sm font-medium text-center text-gray-500 border-b border-gray-200 dark:text-gray-400 dark:border-gray-700">
+                    <ul class="flex flex-wrap -mb-px">
+                        <li class="me-2">
+                            <button hx-get="{% url 'dashboard:projects' %}" hx-replace-url="true" hx-select="#tab-content" hx-target="#tab-content" hx-swap="outerHTML" 
+                                class="inline-block p-4 border-b-2 rounded-t-lg {% if not state %}text-black border-brand-yellow active{% else %}border-transparent hover:text-gray-600 hover:border-gray-300{% endif %}">
+                                All
+                            </button>
+                        </li>
+                        <li class="me-2">
+                            <button hx-get="{% url 'dashboard:projects' %}?state=published" hx-replace-url="true" hx-select="#tab-content" hx-target="#tab-content" hx-swap="outerHTML" 
+                                class="inline-block p-4 border-b-2 rounded-t-lg {% if state == 'published' %}text-black border-brand-yellow active{% else %}border-transparent hover:text-gray-600 hover:border-gray-300{% endif %}">
+                                Published
+                            </button>
+                        </li>
+                        <li class="me-2">
+                            <button hx-get="{% url 'dashboard:projects' %}?state=completed" hx-replace-url="true" hx-select="#tab-content" hx-target="#tab-content" hx-swap="outerHTML" 
+                                class="inline-block p-4 border-b-2 rounded-t-lg {% if state == 'completed' %}text-black border-brand-yellow active{% else %}border-transparent hover:text-gray-600 hover:border-gray-300{% endif %}">
+                                Completed
+                            </button>
+                        </li>
+                        <li class="me-2">
+                            <button hx-get="{% url 'dashboard:projects' %}?state=draft" hx-replace-url="true" hx-select="#tab-content" hx-target="#tab-content" hx-swap="outerHTML" 
+                                class="inline-block p-4 border-b-2 rounded-t-lg {% if state == 'draft' %}text-black border-brand-yellow active{% else %}border-transparent hover:text-gray-600 hover:border-gray-300{% endif %}">
+                                Draft
+                            </button>
+                        </li>
+                        <li class="me-2">
+                            <button hx-get="{% url 'dashboard:projects' %}?state=applied" hx-replace-url="true" hx-select="#tab-content" hx-target="#tab-content" hx-swap="outerHTML" 
+                                class="inline-block p-4 border-b-2 rounded-t-lg {% if state == 'applied' %}text-black border-brand-yellow active{% else %}border-transparent hover:text-gray-600 hover:border-gray-300{% endif %}">
+                                Pending
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+
+                {% include "dashboard/partials/listings.html" with listings=listings hide_controls=True %}
+
+                <div class="p-4">
+                    {% include "partials/pagination.html" with page_obj=page_obj url="dashboard:projects" %}
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="lg:col-span-1">
+    </div>
+</div>
+{% endblock %}

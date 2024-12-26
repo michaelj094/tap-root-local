@@ -1,0 +1,19 @@
+{% extends "dashboard.html" %}
+
+{% block content %}
+<div class="bg-white rounded-xl border border-neutral-200 shadow-sm p-8">
+    <div class="max-w-2xl text-center mx-auto">
+        <h1 class="text-4xl font-serif mb-4">You've successfully submitted your session! Thank you for your generosity.</h1>
+
+        <p class="text-gray-600 mb-8">
+            We'll notify you once we have reviewed your session.
+        </p>
+    </div>
+
+    <div class="md:flex justify-center gap-4">
+        <a href="{% url 'dashboard:index' %}" class="flex min-h-[50px] items-center justify-center px-7 py-3 gap-2 bg-brand-cyan rounded-full text-text-primary font-semibold w-[221px] whitespace-nowrap">
+            View Dashboard
+        </a>
+    </div>
+</div>
+{% endblock %}

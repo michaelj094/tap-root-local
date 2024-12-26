@@ -1,0 +1,5 @@
+{% extends "email.html" %}
+
+{% block content %}
+    <p>Please click the following link to verify your email: <a href="{{ full_url }}">{{ full_url }}</a></p>
+{% endblock %}

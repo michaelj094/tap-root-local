@@ -1,0 +1,32 @@
+{% extends "dashboard.html" %}
+
+{% block title %}Email Preferences{% endblock %}
+
+{% block content %}
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+    <div class="lg:col-span-2">
+        <div class="bg-white rounded-xl border border-neutral-200 shadow-sm p-8">
+            <h1 class="text-2xl font-bold mb-4">Email Preferences</h1>
+
+            <p class="mb-4 text-gray-600">
+                As an online program, Taproot Plus relies on email! In order for our team
+                and technology to update you on volunteer applicants and ensure pro bono
+                partnerships run smoothly, there are certain emails that we must send you.
+                Any email that isn't absolutely crucial for program participation is totally
+                under your control! Use the check boxes below to update your email
+                preferences.
+            </p>
+
+            <p class="mb-6 text-gray-600">
+                To stop receiving all emails from Taproot, please
+                <a href="mailto:help@taprootplus.org" class="text-blue-600 hover:underline">contact our Help Desk</a>
+                in order to close your account.
+            </p>
+
+            <div class="space-y-6">
+                {% include "mail/partials/form.html" %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

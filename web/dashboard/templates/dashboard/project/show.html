@@ -1,0 +1,84 @@
+{% extends "dashboard.html" %}
+
+{% block content %}
+<div class="flex justify-between items-center px-2">
+    <div>
+        <div class="text-2xl font-medium">Project Detail</div>
+    </div>
+    <div class="flex items-center space-x-2">
+        <button class="inline-block px-6 py-3.5 font-semibold rounded-full bg-brand-cyan text-text-primary text-center">
+            Edit Project
+        </button>
+    </div>
+</div>
+
+<div class="grid grid-cols-12 gap-8 mt-8">
+    <div class="col-span-8">
+        <div class="bg-light-grey rounded-lg">
+            <h2 class="text-2xl font-medium p-8">Applicants</h2>
+
+            <div class="border-b border-gray-200">
+                <nav class="-mb-px flex" aria-label="Tabs">
+                    <button class="py-4 px-4 border-b-2 font-medium"
+                        hx-get="{% url 'dashboard:applicants_applied' %}"
+                        hx-trigger="click"
+                        hx-target="#applicants-content"
+                        hx-indicator="#loading-indicator">
+                        Applied ({{ applied_count }})
+                    </button>
+                    <button class="py-4 px-4 border-b-2 font-medium"
+                        hx-get="{% url 'dashboard:applicants_interviewing' %}"
+                        hx-trigger="click"
+                        hx-target="#applicants-content">
+                        Interviewing ({{ matched_count }})
+                    </button>
+                    <button class="py-4 px-4 border-b-2 border-transparent font-medium text-gray-500 hover:text-gray-700 hover:border-gray-300"
+                        hx-get="{% url 'dashboard:applicants_accepted' %}"
+                        hx-trigger="click"
+                        hx-target="#applicants-content">
+                        Accepted ({{ accepted_count }})
+                    </button>
+                </nav>
+            </div>
+
+            <div id="applicants-content" class="p-6 bg-white border-b rounded-b-lg">
+                {% for inquiry in project_inquiries %}
+
+                {% empty %}
+                <p>No applicants found.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-span-4">
+        <div class="bg-light-grey rounded-lg p-6 mb-6">
+            <h2 class="text-xl">Use your network to share the word!</h2>
+            <div class="flex justify-around">
+                <a href="#" class="text-gray-400 hover:text-blue-600"><i class="fab fa-linkedin-in fa-2x"></i></a>
+                <a href="#" class="text-gray-400 hover:text-blue-600"><i class="fab fa-facebook-f fa-2x"></i></a>
+                <a href="#" class="text-gray-400 hover:text-blue-600"><i class="fab fa-twitter fa-2x"></i></a>
+                <a href="#" class="text-gray-400 hover:text-blue-600"><i class="fas fa-envelope fa-2x"></i></a>
+            </div>
+        </div>
+        <div class="bg-light-grey rounded-lg p-6">
+            <h2 class="text-xl font-semibold mb-4 flex justify-between items-center">
+                Project Resources
+                <button class="text-gray-400 hover:text-gray-600">
+                    <i class="fas fa-chevron-up"></i>
+                </button>
+            </h2>
+            <ul class="space-y-2">
+                {% for resource in project_resources %}
+                <li class="flex justify-between items-center">
+                    <span>{{ resource.name }}</span>
+                    <a href="{{ resource.url }}" class="text-gray-400 hover:text-blue-600">
+                        <i class="fas fa-external-link-alt"></i>
+                    </a>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

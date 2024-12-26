@@ -1,0 +1,32 @@
+{% extends "dashboard.html" %}
+
+{% block content %}
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+    <div class="lg:col-span-2">
+        <div class="bg-white rounded-xl border border-neutral-200 shadow-sm p-8">
+            <div class="text-2xl font-medium">Project Request Form</div>
+            
+            <h2 class="text-xl font-medium mt-4">Community Agreement</h2>
+
+            <p class="mt-2 text-text-secondary font-serif leading-[145%] text-[16px]">By submitting your project, you agree to the following:</p>
+
+            <form method="post" class="space-y-4" action="{% url 'dashboard:confirm_project' project.id %}">
+                {% csrf_token %}
+                {% for field in form %}
+                    <div class="flex items-start gap-3">
+                        <input type="checkbox" name="{{ field.name }}" id="{{ field.id_for_label }}" class="mt-1 mr-3 w-5 h-5 rounded border-gray-300 text-brand-cyan focus:ring-brand-cyan">
+                        <label for="{{ field.id_for_label }}" class="text-text-secondary font-serif leading-[145%] text-[16px]">
+                            {{ field.label }}
+                        </label>
+                    </div>
+                {% endfor %}
+
+                <button type="submit" class="mt-8 px-6 py-3 font-semibold rounded-full bg-brand-cyan text-text-primary">
+                    I agree, please submit my project
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

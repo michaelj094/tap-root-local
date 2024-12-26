@@ -1,0 +1,197 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-4xl">
+    {% if user_profile.user_role == 2 %}
+    <!-- Progress Bar -->
+    <div class="w-full max-w-[284px] h-[30px] relative flex items-center justify-between mb-6">
+        <div class="absolute top-1/2 w-full z-[-1] h-[1px] bg-[#BEC4CF]"></div>
+        <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+                d="M1 15C1 7.26801 7.26801 1 15 1C22.732 1 29 7.26801 29 15C29 22.732 22.732 29 15 29C7.26801 29 1 22.732 1 15Z"
+                stroke="#FFD15B" stroke-width="2" />
+            <circle cx="15" cy="15" r="13" fill="#FFD15B" />
+            <mask id="mask0_4693_29947" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="5" y="5" width="20"
+                height="20">
+                <rect x="5" y="5" width="20" height="20" fill="#D9D9D9" />
+            </mask>
+            <g mask="url(#mask0_4693_29947)">
+                <path
+                    d="M12.959 20L8.20898 15.25L9.39648 14.0625L12.959 17.625L20.6048 9.97919L21.7923 11.1667L12.959 20Z"
+                    fill="#0C304D" />
+            </g>
+        </svg>
+        <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+                d="M1 15C1 7.26801 7.26801 1 15 1C22.732 1 29 7.26801 29 15C29 22.732 22.732 29 15 29C7.26801 29 1 22.732 1 15Z"
+                stroke="#FFD15B" stroke-width="2" />
+            <circle cx="15" cy="15" r="13" fill="#FFD15B" />
+            <mask id="mask0_4693_29947" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="5" y="5" width="20"
+                height="20">
+                <rect x="5" y="5" width="20" height="20" fill="#D9D9D9" />
+            </mask>
+            <g mask="url(#mask0_4693_29947)">
+                <path
+                    d="M12.959 20L8.20898 15.25L9.39648 14.0625L12.959 17.625L20.6048 9.97919L21.7923 11.1667L12.959 20Z"
+                    fill="#0C304D" />
+            </g>
+        </svg>
+        <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+                d="M0.5 15C0.5 6.99187 6.99187 0.5 15 0.5C23.0081 0.5 29.5 6.99187 29.5 15C29.5 23.0081 23.0081 29.5 15 29.5C6.99187 29.5 0.5 23.0081 0.5 15Z"
+                stroke="#BEC4CF" />
+            <circle cx="15" cy="15" r="8" fill="#FFD15B" />
+        </svg>
+    <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg"
+    class="bg-white">
+    <path
+        d="M0.5 15C0.5 6.99187 6.99187 0.5 15 0.5C23.0081 0.5 29.5 6.99187 29.5 15C29.5 23.0081 23.0081 29.5 15 29.5C6.99187 29.5 0.5 23.0081 0.5 15Z"
+        stroke="#BEC4CF" />
+</svg>
+    </div>
+    {% else %}
+    <!-- Progress Bar -->
+    <div class="w-full max-w-[451px] h-[30px] relative flex items-center justify-between mb-6">
+        <div class="absolute top-1/2 w-full z-[-1] h-[1px] bg-[#BEC4CF]"></div>
+        <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+                d="M1 15C1 7.26801 7.26801 1 15 1C22.732 1 29 7.26801 29 15C29 22.732 22.732 29 15 29C7.26801 29 1 22.732 1 15Z"
+                stroke="#FFD15B" stroke-width="2" />
+            <circle cx="15" cy="15" r="13" fill="#FFD15B" />
+            <mask id="mask0_4693_29947" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="5" y="5"
+                width="20" height="20">
+                <rect x="5" y="5" width="20" height="20" fill="#D9D9D9" />
+            </mask>
+            <g mask="url(#mask0_4693_29947)">
+                <path
+                    d="M12.959 20L8.20898 15.25L9.39648 14.0625L12.959 17.625L20.6048 9.97919L21.7923 11.1667L12.959 20Z"
+                    fill="#0C304D" />
+            </g>
+        </svg>
+        <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+                d="M1 15C1 7.26801 7.26801 1 15 1C22.732 1 29 7.26801 29 15C29 22.732 22.732 29 15 29C7.26801 29 1 22.732 1 15Z"
+                stroke="#FFD15B" stroke-width="2" />
+            <circle cx="15" cy="15" r="13" fill="#FFD15B" />
+            <mask id="mask0_4693_29947" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="5" y="5"
+                width="20" height="20">
+                <rect x="5" y="5" width="20" height="20" fill="#D9D9D9" />
+            </mask>
+            <g mask="url(#mask0_4693_29947)">
+                <path
+                    d="M12.959 20L8.20898 15.25L9.39648 14.0625L12.959 17.625L20.6048 9.97919L21.7923 11.1667L12.959 20Z"
+                    fill="#0C304D" />
+            </g>
+        </svg>
+        <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+                d="M1 15C1 7.26801 7.26801 1 15 1C22.732 1 29 7.26801 29 15C29 22.732 22.732 29 15 29C7.26801 29 1 22.732 1 15Z"
+                stroke="#FFD15B" stroke-width="2" />
+            <circle cx="15" cy="15" r="13" fill="#FFD15B" />
+            <mask id="mask0_4693_29947" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="5" y="5"
+                width="20" height="20">
+                <rect x="5" y="5" width="20" height="20" fill="#D9D9D9" />
+            </mask>
+            <g mask="url(#mask0_4693_29947)">
+                <path
+                    d="M12.959 20L8.20898 15.25L9.39648 14.0625L12.959 17.625L20.6048 9.97919L21.7923 11.1667L12.959 20Z"
+                    fill="#0C304D" />
+            </g>
+        </svg>
+        <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+                d="M0.5 15C0.5 6.99187 6.99187 0.5 15 0.5C23.0081 0.5 29.5 6.99187 29.5 15C29.5 23.0081 23.0081 29.5 15 29.5C6.99187 29.5 0.5 23.0081 0.5 15Z"
+                stroke="#BEC4CF" />
+            <circle cx="15" cy="15" r="8" fill="#FFD15B" />
+        </svg>
+        <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg"
+        class="bg-white">
+        <path
+            d="M0.5 15C0.5 6.99187 6.99187 0.5 15 0.5C23.0081 0.5 29.5 6.99187 29.5 15C29.5 23.0081 23.0081 29.5 15 29.5C6.99187 29.5 0.5 23.0081 0.5 15Z"
+            stroke="#BEC4CF" />
+        </svg>
+        <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg"
+            class="bg-white">
+            <path
+                d="M0.5 15C0.5 6.99187 6.99187 0.5 15 0.5C23.0081 0.5 29.5 6.99187 29.5 15C29.5 23.0081 23.0081 29.5 15 29.5C6.99187 29.5 0.5 23.0081 0.5 15Z"
+                stroke="#BEC4CF" />
+        </svg>
+    </div>
+    {% endif %}
+    <h1 class="text-[2.813rem] leading-[113%] font-medium text-text-primary font-sans mb-4">Email Preferences</h1>
+
+    <p class="text-lg text-text-secondary font-serif">
+        As an online program, Taproot Plus relies on email! In order for our team
+        and technology to update you on volunteer applicants and ensure pro bono
+        partnerships run smoothly, there are certain emails that we must send you.
+        Any email that isn't absolutely crucial for program participation is totally
+        under your control! Use the check boxes below to update your email
+        preferences.
+    </p>
+    <p class="mt-4 text-lg text-text-secondary font-serif mb-6">
+        To stop receiving all emails from Taproot, please <a href="mailto:help@taprootplus.org" class="text-brand-blue hover:underline">contact our Help Desk</a> in order to close your account.
+    </p>
+
+    <div class="space-y-6">
+        {% include "mail/partials/form.html" %}
+    </div>
+
+     <!-- Navigation buttons -->
+     <div class="flex justify-between mt-8">
+        <a href="{% url 'onboarding:profile' %}"    class="px-6 py-3 font-semibold rounded-full border border-[#BEC4CF] text-text-primary flex items-center justify-center gap-1">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <mask id="mask0_7208_11384" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="16" height="16">
+                <rect width="16" height="16" fill="#D9D9D9"/>
+                </mask>
+                <g mask="url(#mask0_7208_11384)">
+                <path d="M9.33398 12L5.33398 8L9.33398 4L10.2673 4.93333L7.20065 8L10.2673 11.0667L9.33398 12Z" fill="#0C304D"/>
+                </g>
+                </svg>
+                 <span>Back</span>
+        </a>
+        {% if user_profile.user_role == 2 %}
+        <a href="{% url 'onboarding:nonprofit_programs' %}" class="px-6 py-3 font-semibold rounded-full bg-brand-cyan text-text-primary flex gap-1 items-center justify-center">
+            <span>Next, learn about our programs</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <mask id="mask0_7208_9437" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="16"
+                height="16">
+                <rect width="16" height="16" fill="#D9D9D9" />
+            </mask>
+            <g mask="url(#mask0_7208_9437)">
+                <path d="M8.39967 8L5.33301 4.93333L6.26634 4L10.2663 8L6.26634 12L5.33301 11.0667L8.39967 8Z"
+                    fill="#0C304D" />
+            </g>
+        </svg>
+        </a>
+        {% elif user_profile.user_role == 3 %}
+        <a href="{% url 'onboarding:business_programs' %}" class="px-6 py-3 font-semibold rounded-full bg-brand-cyan text-text-primary flex gap-1 items-center justify-center">
+            <span>Next, explore resources</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <mask id="mask0_7208_9437" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="16"
+                height="16">
+                <rect width="16" height="16" fill="#D9D9D9" />
+            </mask>
+            <g mask="url(#mask0_7208_9437)">
+                <path d="M8.39967 8L5.33301 4.93333L6.26634 4L10.2663 8L6.26634 12L5.33301 11.0667L8.39967 8Z"
+                    fill="#0C304D" />
+            </g>
+        </svg>
+        </a>
+        {% else %}
+        <a href="{% url 'onboarding:volunteer_get_involved' %}" class="px-6 py-3 font-semibold rounded-full bg-brand-cyan text-text-primary flex gap-1 items-center justify-center">
+            <span>Next, get involved</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <mask id="mask0_7208_9437" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="16"
+                height="16">
+                <rect width="16" height="16" fill="#D9D9D9" />
+            </mask>
+            <g mask="url(#mask0_7208_9437)">
+                <path d="M8.39967 8L5.33301 4.93333L6.26634 4L10.2663 8L6.26634 12L5.33301 11.0667L8.39967 8Z"
+                    fill="#0C304D" />
+            </g>
+        </svg>
+        </a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,383 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}
+Partners
+{% endblock title %}
+{% block content %}
+    <section class="container px-6 pt-16 pb-32 bg-local bg-no-repeat bg-cover border md:h-[525px] bg-text-primary md:bg-[url(/static/marketing/production/Banner-Partners.webp)]">
+
+    <div class="inline-flex p-9 flex-col items-start gap-4 rounded-xl bg-white">
+        <div class="flex flex-col items-start gap-4 rounded-[8px]">
+            <p class="md:w-[496px] text-[#6c6c6c] font-sans text-[13px] font-semibold leading-[125%] tracking-[1px]">ABOUT
+            </p>
+            <h1 class="text-4xl md:text-5xl font-medium leading-[113%] font-sans">Partners</h1>
+            <h2 class="text-text-secondary text-lg md:w-[496px] font-serif">
+                Taproot's work is fueled by the collaboration and trust of partners across sectors.
+            </h2>
+        </div>
+    </div>
+</section>
+<section class="hidden md:block">
+    <nav>
+        <ul class="flex items-start w-full !border-b !border-grey gap-4 pt-2">
+            <li
+                class="flex justify-center items-center px-3 py-3 border-b-2 border-solid border-text-secondary -mb-[1px]">
+                <a href="#community" class="font-sans text-[16px] leading-[140%] font-semibold text-text-primary"
+                    role="button">Community</a>
+            </li>
+            <li class="flex justify-center items-center px-3 py-3">
+                <a href="#corporate" class="font-sans text-[16px] leading-[140%] font-semibold text-text-primary"
+                    role="button">Corporate</a>
+            </li>
+            <li class="flex justify-center items-center px-3 py-3">
+                <a href="#grantmaker" class="font-sans text-[16px] leading-[140%] font-semibold text-text-primary"
+                    role="button">Grantmaker</a>
+            </li>
+            <li class="flex justify-center items-center px-3 py-3">
+                <a href="#nonprofit" class="font-sans text-[16px] leading-[140%] font-semibold text-text-primary"
+                    role="button">Nonprofit</a>
+            </li>
+            <li class="flex justify-center items-center px-3 py-3">
+                <a href="#small-business" class="font-sans text-[16px] leading-[140%] font-semibold text-text-primary"
+                    role="button">Small Business</a>
+            </li>
+            <li class="flex justify-center items-center px-3 py-3">
+                <a href="#impact" class="font-sans text-[16px] leading-[140%] font-semibold text-text-primary"
+                    role="button">Impact</a>
+            </li>
+        </ul>
+    </nav>
+</section>
+<section class="w-full bg-white pb-3 border-b border-grey" id="community">
+    <div class="md:flex justify-start items-start">
+        <div class="flex w-full max-w-[160px] gap-2.5 items-center pt-16">
+            <svg role="presentation" width="9" height="9" viewBox="0 0 9 9" fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <circle cx="4.5" cy="4.5" r="4.5" fill="#FFD15B" />
+            </svg>
+            <h2 class="tracking-[1px] text-text-secondary text-[13px] font-semibold leading-[125%]">
+                COMMUNITY
+            </h2>
+        </div>
+        <div class="flex items-center content-start flex-wrap gap-x-8 gap-y-10 ml-10 py-9">
+            <a href="#" role="button" class="flex items-center justify-center h-[100px] w-[240px]">
+                <img class="max-w-[200px] max-h-[80px] w-auto h-auto object-contain" 
+                     src="{% static 'marketing/production/Global_Pro_Bono_Network_Logo_community.PNG' %}" 
+                     alt="Global Pro Bono Network Logo" />
+            </a>
+            <a href="#" role="button" class="flex items-center justify-center h-[100px] w-[240px]">
+                <img class="max-w-[200px] max-h-[80px] w-auto h-auto object-contain" 
+                     src="{% static 'marketing/production/Project_Management_Institute_NYC_logo_community.jpg' %}" 
+                     alt="Project Management Institute NYC Logo" />
+            </a>
+            <a href="#" role="button" class="flex items-center justify-center h-[100px] w-[240px]">
+                <img class="max-w-[200px] max-h-[80px] w-auto h-auto object-contain" 
+                     src="{% static 'marketing/production/Thomson Reuters Foundation Logo - community.jpg' %}" 
+                     alt="Thomson Reuters Foundation Logo" />
+            </a>
+        </div>
+    </div>
+</section>
+<section class="w-full bg-white pb-3 border-b border-grey" id="corporate">
+    <div class="md:flex justify-start items-start">
+        <div class="flex w-full max-w-[160px] gap-2.5 items-center pt-16">
+            <svg role="presentation" width="9" height="9" viewBox="0 0 9 9" fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <circle cx="4.5" cy="4.5" r="4.5" fill="#FFD15B" />
+            </svg>
+            <h2 class="tracking-[1px] text-text-secondary text-[13px] font-semibold leading-[125%]">
+                CORPORATE
+            </h2>
+        </div>
+        <div class="flex items-center content-start flex-wrap gap-x-8 gap-y-10 ml-10 py-9">
+            <a href="#" role="button" class="flex items-center justify-center h-[100px] w-[240px]">
+                <img class="max-w-[200px] max-h-[60px] w-auto h-auto object-contain" 
+                     src="{% static 'marketing/production/3M-Logo- corporate.png' %}" 
+                     alt="3M logo" />
+            </a>
+            <a href="#" role="button" class="flex items-center justify-center h-[100px] w-[240px]">
+                <img class="max-w-[200px] max-h-[80px] w-auto h-auto object-contain" 
+                     src="{% static 'marketing/production/Adobe - corporate.png' %}" 
+                     alt="Adobe logo" />
+            </a>
+            <a href="#" role="button" class="flex items-center justify-center h-[100px] w-[240px]">
+                <img class="max-w-[200px] max-h-[80px] w-auto h-auto object-contain" 
+                     src="{% static 'marketing/production/American-Express - corporate.png' %}" 
+                     alt="American Express logo" />
+            </a>
+            <a href="#" role="button" class="flex items-center justify-center h-[100px] w-[240px]">
+                <img class="max-w-[200px] max-h-[80px] w-auto h-auto object-contain" 
+                     src="{% static 'marketing/production/Barclays Logo - corporate.jpg' %}" 
+                     alt="Barclays logo" />
+            </a>
+            <a href="#" role="button" class="flex items-center justify-center h-[100px] w-[240px]">
+                <img class="max-w-[200px] max-h-[60px] w-auto h-auto object-contain" 
+                     src="{% static 'marketing/production/BD logo - corporate.png' %}" 
+                     alt="BD Logo" />
+            </a>
+            <a href="#" role="button" class="flex items-center justify-center h-[100px] w-[240px]">
+                <img class="max-w-[200px] max-h-[80px] w-auto h-auto object-contain" 
+                     src="{% static 'marketing/production/Blue Cross Louisiana.png' %}" 
+                     alt="Blue Cross Louisiana" />
+            </a>
+            <a href="#" role="button" class="flex items-center justify-center h-[100px] w-[240px]">
+                <img class="max-w-[200px] max-h-[80px] w-auto h-auto object-contain" 
+                     src="{% static 'marketing/production/Blue Cross NC.jpg' %}" 
+                     alt="Blue Cross NC" />
+            </a>
+            <a href="#" role="button" class="flex items-center justify-center h-[100px] w-[240px]">
+                <img class="max-w-[200px] max-h-[80px] w-auto h-auto object-contain" 
+                     src="{% static 'marketing/production/bny_logo - corporate.png' %}" 
+                     alt="BNY Logo" />
+            </a>
+            <a href="#" role="button" class="flex items-center justify-center h-[100px] w-[240px]">
+                <img class="max-w-[200px] max-h-[80px] w-auto h-auto object-contain" 
+                     src="{% static 'marketing/production/Capital-One-Logo- corporate.jpg' %}" 
+                     alt="Capital One logo" />
+            </a>
+            <a href="#" role="button" class="flex items-center justify-center h-[100px] w-[240px]">
+                <img class="max-w-[200px] max-h-[80px] w-auto h-auto object-contain" 
+                     src="{% static 'marketing/production/Comcast_Master_Logo_OnWhite_RGB.png' %}" 
+                     alt="Comcast logo" />
+            </a>
+            <a href="#" role="button" class="flex items-center justify-center h-[100px] w-[240px]">
+                <img class="max-w-[200px] max-h-[80px] w-auto h-auto object-contain" 
+                     src="{% static 'marketing/production/CSAA - corporate.png' %}" 
+                     alt="CSAA Logo" />
+            </a>
+            <a href="#" role="button" class="flex items-center justify-center h-[100px] w-[240px]">
+                <img class="max-w-[200px] max-h-[80px] w-auto h-auto object-contain" 
+                     src="{% static 'marketing/production/JNJ_Foundation_Logo-red.png' %}" 
+                     alt="JNJ Logo" />
+            </a>
+            <a href="#" role="button" class="flex items-center justify-center h-[100px] w-[240px]">
+                <img class="max-w-[200px] max-h-[80px] w-auto h-auto object-contain" 
+                     src="{% static 'marketing/production/Kaiser-Permanente-Logo - corporate.png' %}" 
+                     alt="Kaiser Permanente Logo" />
+            </a>
+            <a href="#" role="button" class="flex items-center justify-center h-[100px] w-[240px]">
+                <img class="max-w-[200px] max-h-[80px] w-auto h-auto object-contain" 
+                     src="{% static 'marketing/brands/updated morgan stanley logo.png' %}" 
+                     alt="Morgan Stanley Logo" />
+            </a>
+            <a href="#" role="button" class="flex items-center justify-center h-[100px] w-[240px]">
+                <img class="max-w-[200px] max-h-[80px] w-auto h-auto object-contain" 
+                     src="{% static 'marketing/production/NBCUniversal - corporate.png' %}" 
+                     alt="NBC Universal logo" />
+            </a>
+            <a href="#" role="button" class="flex items-center justify-center h-[100px] w-[240px]">
+                <img class="max-w-[200px] max-h-[80px] w-auto h-auto object-contain" 
+                     src="{% static 'marketing/production/Pfizer_Logo - corporate.png' %}" 
+                     alt="Pfizer logo" />
+            </a>
+            <a href="#" role="button" class="flex items-center justify-center h-[100px] w-[240px]">
+                <img class="max-w-[200px] max-h-[80px] w-auto h-auto object-contain" 
+                     src="{% static 'marketing/production/PIMCO_Logo - corporate.png' %}" 
+                     alt="PIMCO logo" />
+            </a>
+            <a href="#" role="button" class="flex items-center justify-center h-[100px] w-[240px]">
+                <img class="max-w-[200px] max-h-[80px] w-auto h-auto object-contain" 
+                     src="{% static 'marketing/production/Prudential.jpg' %}" 
+                     alt="Prudential logo" />
+            </a>
+            <a href="#" role="button" class="flex items-center justify-center h-[100px] w-[240px]">
+                <img class="max-w-[200px] max-h-[80px] w-auto h-auto object-contain" 
+                     src="{% static 'marketing/production/PwC-1.png' %}" 
+                     alt="PwC logo" />
+            </a>
+            <a href="#" role="button" class="flex items-center justify-center h-[100px] w-[240px]">
+                <img class="max-w-[200px] max-h-[80px] w-auto h-auto object-contain" 
+                     src="{% static 'marketing/production/Regeneron - corporate.png' %}" 
+                     alt="Regeneron logo" />
+            </a>
+            <a href="#" role="button" class="flex items-center justify-center h-[100px] w-[240px]">
+                <img class="max-w-[200px] max-h-[80px] w-auto h-auto object-contain" 
+                     src="{% static 'marketing/production/State_Street - corporate.png' %}" 
+                     alt="State Street logo" />
+            </a>
+            <a href="#" role="button" class="flex items-center justify-center h-[100px] w-[240px]">
+                <img class="max-w-[200px] max-h-[80px] w-auto h-auto object-contain" 
+                     src="{% static 'marketing/production/survey-monkey.jpg' %}" 
+                     alt="Survey Monkey logo" />
+            </a>
+            <a href="#" role="button" class="flex items-center justify-center h-[100px] w-[240px]">
+                <img class="max-w-[200px] max-h-[80px] w-auto h-auto object-contain" 
+                     src="{% static 'marketing/production/USAA logo - corporate.png' %}" 
+                     alt="USAA logo" />
+            </a>
+            <a href="#" role="button" class="flex items-center justify-center h-[100px] w-[240px]">
+                <img class="max-w-[200px] max-h-[80px] w-auto h-auto object-contain" 
+                     src="{% static 'marketing/production/Voya.png' %}" 
+                     alt="VOYA logo" />
+            </a>
+            <a href="#" role="button" class="flex items-center justify-center h-[100px] w-[240px]">
+                <img class="max-w-[200px] max-h-[80px] w-auto h-auto object-contain" 
+                     src="{% static 'marketing/production/Wells Fargo logo- corporate.png' %}" 
+                     alt="Wells Fargo logo" />
+            </a>
+        </div>
+    </div>
+</section>
+<section class="w-full bg-white pb-3 border-b border-grey" id="grantmaker">
+    <div class="md:flex justify-start items-start">
+        <div class="flex w-full max-w-[160px] gap-2.5 items-center pt-16">
+            <svg role="presentation" width="9" height="9" viewBox="0 0 9 9" fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <circle cx="4.5" cy="4.5" r="4.5" fill="#FFD15B" />
+            </svg>
+            <h2 class="tracking-[1px] text-text-secondary text-[13px] font-semibold leading-[125%]">
+                GRANTMAKER
+            </h2>
+        </div>
+        <div class="flex items-center content-start flex-wrap gap-x-8 gap-y-10 ml-10 py-9">
+            <a href="#" role="button" class="flex items-center justify-center h-[100px] w-[240px]">
+                <img class="max-w-[200px] max-h-[80px] w-auto h-auto object-contain" 
+                     src="{% static 'marketing/production/Greer Foundation Logo - foundation.png' %}" 
+                     alt="Greer Foundation logo" />
+            </a>
+            <a href="#" role="button" class="flex items-center justify-center h-[100px] w-[240px]">
+                <img class="max-w-[200px] max-h-[80px] w-auto h-auto object-contain" 
+                     src="{% static 'marketing/production/Porticus-Logo - foundation.png' %}" 
+                     alt="Porticus logo" />
+            </a>
+        </div>
+    </div>
+</section>
+<section class="w-full bg-white pb-3 border-b border-grey" id="nonprofit">
+    <div class="md:flex justify-start items-start">
+        <div class="flex w-full max-w-[160px] gap-2.5 items-center pt-16">
+            <svg role="presentation" width="9" height="9" viewBox="0 0 9 9" fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <circle cx="4.5" cy="4.5" r="4.5" fill="#FFD15B" />
+            </svg>
+            <h2 class="tracking-[1px] text-text-secondary text-[13px] font-semibold leading-[125%]">
+                NONPROFIT
+            </h2>
+        </div>
+        <div class="md:flex items-center content-start flex-wrap gap-x-8 gap-y-10 ml-10 py-9">
+            <a href="#" role="button" class="flex items-center justify-center h-[100px] w-[240px]">
+                <img class="max-w-[200px] max-h-[80px] w-auto h-auto object-contain" 
+                     src="{% static 'marketing/production/Chicago Arts Partnerships in Education Logo - nonprofit.png' %}" 
+                     alt="Chicago Arts Partnerships in Education logo" />
+            </a>
+            <a href="#" role="button" class="flex items-center justify-center h-[100px] w-[240px]">
+                <img class="max-w-[200px] max-h-[80px] w-auto h-auto object-contain" 
+                     src="{% static 'marketing/production/Community Bots logo - nonprofit.png' %}" 
+                     alt="Community Bots logo" />
+            </a>
+            <a href="#" role="button" class="flex items-center justify-center h-[100px] w-[240px]">
+                <img class="max-w-[200px] max-h-[80px] w-auto h-auto object-contain" 
+                     src="{% static 'marketing/production/Crossroads Nola - nonprofits.png' %}" 
+                     alt="Crossroads Nola Logo" />
+            </a>
+            <a href="#" role="button" class="flex items-center justify-center h-[100px] w-[240px]">
+                <img class="max-w-[200px] max-h-[80px] w-auto h-auto object-contain" 
+                     src="{% static 'marketing/production/Erie House logo - nonprofit.png' %}" 
+                     alt="Erie House Logo" />
+            </a>
+            <a href="#" role="button" class="flex items-center justify-center h-[100px] w-[240px]">
+                <img class="max-w-[200px] max-h-[80px] w-auto h-auto object-contain" 
+                     src="{% static 'marketing/production/Feeding America Logo - nonprofit.png' %}" 
+                     alt="Feeding America Logo" />
+            </a>
+            <a href="#" role="button" class="flex items-center justify-center h-[100px] w-[240px]">
+                <img class="max-w-[200px] max-h-[80px] w-auto h-auto object-contain" 
+                     src="{% static 'marketing/production/HealthNavProject - nonprofit.png' %}" 
+                     alt="Health Nav Project Logo" />
+            </a>
+            <a href="#" role="button" class="flex items-center justify-center h-[100px] w-[240px]">
+                <img class="max-w-[200px] max-h-[80px] w-auto h-auto object-contain" 
+                     src="{% static 'marketing/production/KR Scholars logo - nonprofit.png' %}" 
+                     alt="KR Scholars Logo" />
+            </a>
+            <a href="#" role="button" class="flex items-center justify-center h-[100px] w-[240px]">
+                <img class="max-w-[200px] max-h-[80px] w-auto h-auto object-contain" 
+                     src="{% static 'marketing/production/Red Dust Logo - nonprofit.png' %}" 
+                     alt="Red Dust Logo" />
+            </a>
+            <a href="#" role="button" class="flex items-center justify-center h-[100px] w-[240px]">
+                <img class="max-w-[200px] max-h-[80px] w-auto h-auto object-contain" 
+                     src="{% static 'marketing/production/Saving Jane.png' %}" 
+                     alt="Saving Jane Logo" />
+            </a>
+            <a href="#" role="button" class="flex items-center justify-center h-[100px] w-[240px]">
+                <img class="max-w-[200px] max-h-[80px] w-auto h-auto object-contain" 
+                     src="{% static 'marketing/production/Shes the First Logo - nonprofit.png' %}" 
+                     alt="Shes the First Logo Logo" />
+            </a>
+            <a href="#" role="button" class="flex items-center justify-center h-[100px] w-[240px]">
+                <img class="max-w-[200px] max-h-[80px] w-auto h-auto object-contain" 
+                     src="{% static 'marketing/production/Wellness House logo - nonprofit.jfif' %}" 
+                     alt="Wellness House Logo" />
+            </a>
+        </div>
+    </div>
+</section>
+<section class="w-full bg-white pb-3 border-b border-grey" id="small-business">
+    <div class="md:flex justify-start items-start">
+        <div class="flex w-full max-w-[160px] gap-2.5 items-center pt-16">
+            <svg role="presentation" width="9" height="9" viewBox="0 0 9 9" fill="none" class="shrink-0"
+                xmlns="http://www.w3.org/2000/svg">
+                <circle cx="4.5" cy="4.5" r="4.5" fill="#FFD15B" />
+            </svg>
+            <h2 class="tracking-[1px] text-text-secondary text-[13px] font-semibold leading-[125%]">
+                SMALL BUSINESS
+            </h2>
+        </div>
+        <div class="flex items-center content-start flex-wrap gap-x-8 gap-y-10 ml-10 py-9">
+            <a href="#" role="button" class="flex items-center justify-center h-[100px] w-[240px]">
+                <img class="max-w-[200px] max-h-[80px] w-auto h-auto object-contain" 
+                     src="{% static 'marketing/production/Coco Bloom logo small biz.jpeg' %}" 
+                     alt="Coco Bloom logo" />
+            </a>
+            <a href="#" role="button" class="flex items-center justify-center h-[100px] w-[240px]">
+                <img class="max-w-[200px] max-h-[80px] w-auto h-auto object-contain" 
+                     src="{% static 'marketing/production/Nature_s Syrup logo small business.jpg' %}" 
+                     alt="Nature's Syrup logo" />
+            </a>
+            <a href="#" role="button" class="flex items-center justify-center h-[100px] w-[240px]">
+                <img class="max-w-[200px] max-h-[80px] w-auto h-auto object-contain" 
+                     src="{% static 'marketing/production/NERDiT NOW Logo - small business.png' %}" 
+                     alt="NERDiT NOW Logo" />
+            </a>
+        </div>
+    </div>
+</section>
+<section class="pb-[75px]" id="impact">
+    <div class="md:flex justify-start items-start">
+        <div class="flex w-[160px] gap-2.5 items-center pt-16">
+            <svg role="presentation" width="9" height="9" viewBox="0 0 9 9" fill="none" class="shrink-0"
+                xmlns="http://www.w3.org/2000/svg">
+                <circle cx="4.5" cy="4.5" r="4.5" fill="#FFD15B" />
+            </svg>
+            <h2 class="tracking-[1px] text-text-secondary text-[13px] font-semibold leading-[125%]">
+                IMPACT
+            </h2>
+        </div>
+        {% include "partials/impact.html" %}
+
+    </div>
+</section>
+<section class="w-full bg-[#F2F4F8] md:h-[424px] flex items-center justify-center mt-16 md:mt-0">
+    <div class="w-full max-w-[1069px] py-6 flex justify-around xl:justify-between items-center shrink-0">
+      <div class="w-full max-w-[540px] md:h-[176px] ml-4 xl:ml-0 shrink-0">
+        <h2 class="w-full max-w-[540px] font-sans text-2xl md:text-5xl font-medium leading-[113%] text-text-primary">
+          Let's work together to strengthen communities.
+        </h2>
+        <div class="w-full flex flex-col md:flex-row items-start gap-4 mt-8">
+          <a href="{% url 'marketing:get_started' %}" role="button"
+            class="px-6 py-3.5 font-semibold rounded-full bg-brand-cyan text-primary">
+            Get Started
+          </a>
+          <a href="{% url 'registration:signup' %}" role="button"
+            class="px-6 py-3.5 font-semibold bg-white border border-[#BEC4CF] border-solid rounded-full text-text-primary">
+            Sign Up for Taproot Plus
+          </a>
+        </div>
+      </div>
+      <div class="h-[376px] w-full max-w-[430px] mr-4 xl:mr-0 shrink-0 hidden md:block">
+        <img src="../../static/marketing/cta-svg.svg" alt="hands together" />
+      </div>
+    </div>
+  </section>
+{% endblock content %}

@@ -1,0 +1,6 @@
+{% extends "email.html" %}
+
+{% block content %}
+    <p>You have a {{ type }} that needs to be rescheduled.</p>
+    <p>{{ organization_name }} has proposed some new times for this consultation call. Please log in below to select a new time for your {{ type }}.</p>
+{% endblock %}

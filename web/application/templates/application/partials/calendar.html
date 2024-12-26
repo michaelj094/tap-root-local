@@ -1,0 +1,43 @@
+<div class="container mx-auto py-8" id="calendar">
+    <div class="flex justify-between items-center mb-4">
+        <button hx-get="{% url 'application:apply' type id %}?week_offset={{ calendar.week_offset|add:-1 }}" hx-target="#calendar-container" class="bg-white border border-gray-300 rounded-full hover:bg-gray-300 text-gray-800 font-bold py-3 px-4">
+            &lt; Show Previous Week
+        </button>
+        <h2 class="text-2xl font-bold">{{ calendar.selected_slots|length }}/10 Selected</h2>
+        <button hx-get="{% url 'application:apply' type id %}?week_offset={{ calendar.week_offset|add:1 }}" hx-target="#calendar-container" class="bg-white border border-gray-300 rounded-full hover:bg-gray-300 text-gray-800 font-bold py-3 px-4">
+            Show Next Week &gt;
+        </button>
+    </div>
+
+    <div id="calendar">
+        <div class="grid grid-cols-7 gap-4">
+            {% for day in calendar.week_days %}
+            <div class="text-center">
+                <h3 class="font-bold">{{ day|date:"D" }}</h3>
+                <p class="text-sm text-gray-600">{{ day|date:"M jS" }}</p>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="grid grid-cols-7 gap-4 mt-4">
+            {% for day in calendar.week_days %}
+            <div class="border-t border-neutral-400">
+                {% for slot in calendar.calendar_slots %}
+                    {% if slot.day == day %}
+                    <div
+                        {% if not slot.is_disabled %}
+                        hx-post="{% url 'application:apply' type id %}"
+                        hx-trigger="click"
+                        hx-target="#calendar-container"
+                        hx-vals='{"slot": "{{ slot.slot_datetime|date:"Y-m-d H:i" }}", "week_offset": "{{ calendar.week_offset }}"}'
+                        {% endif %}
+                        class="{% if slot.is_disabled %}bg-neutral-200 {% else %}cursor-pointer {% endif %}p-2 text-center font-serif border-b border-l border-r border-neutral-400 hover:bg-brand-yellow {% if slot.is_selected %}bg-brand-yellow{% endif %}"
+                    >
+                        {{ slot.time_slot|time:"g:i A" }}
+                    </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>

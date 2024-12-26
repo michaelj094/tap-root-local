@@ -1,0 +1,63 @@
+<form>
+{% for field in form %}
+<div
+    class="flex items-start p-4 mb-4 border border-gray-200 rounded-lg {% if field.value %}bg-blue-50{% endif %}"
+>
+    <div class="flex items-center h-5">
+        <input
+            type="checkbox"
+            hx-post="{% url 'mail:update_email_preferences' %}"
+            hx-vals='{"list": "{{ field.name }}"}'
+            hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+            name="{{ field.name }}"
+            id="{{ field.id_for_label }}"
+            {% if field.value %}checked="checked"{% endif %}
+            class="h-4 w-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
+        />
+    </div>
+    <div class="ml-3 text-sm">
+        <label
+            for="{{ field.id_for_label }}"
+            class="font-medium text-gray-700"
+            >{{ field.label }}</label
+        >
+        {% if field.help_text %}
+        <p class="text-gray-500">{{ field.help_text }}</p>
+        {% endif %}
+        {% if field.name == 'project_check_ins' %}
+        <p class="text-gray-500 mt-1">
+            I'd like to receive regular check-ins from Taproot staff when
+            I'm actively working on a multi-week Project. These check-ins
+            are sent once per week, maximum.
+        </p>
+        {% elif field.name == 'marketing_outreach' %}
+        <p class="text-gray-500 mt-1">
+            Receive news from Taproot Foundation including event invitations
+            and newsletters full of great resources.
+        </p>
+        {% elif field.name == 'unread_chat_messages' %}
+        <p class="text-gray-500 mt-1">
+            Send me an email when I have unread chat messages in my Taproot
+            Plus account. These alerts are bundled once a day and sent only
+            when there are unread messages.
+        </p>
+        {% elif field.name == 'product_updates' %}
+        <p class="text-gray-500 mt-1">
+            Let me know about new and improved features on Taproot Plus.
+        </p>
+        {% elif field.name == 'partner_funded_programs' %}
+        <p class="text-gray-500 mt-1">
+            When funding allows, Taproot has team-based and local volunteer
+            opportunities available. I would like to be notified about these
+            special programs.
+        </p>
+        {% elif field.name == 'user_research' %}
+        <p class="text-gray-500 mt-1">
+            I'm interested in providing feedback or being a test user to
+            help improve the Taproot Plus platform.
+        </p>
+        {% endif %}
+    </div>
+</div>
+{% endfor %}
+</form>

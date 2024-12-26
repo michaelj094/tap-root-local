@@ -1,0 +1,141 @@
+<div>
+    <button id="dropdownDefaultButton" data-dropdown-toggle="user-dropdown" class="block py-2 px-3 text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-blue-500 md:dark:hover:bg-transparent dark:border-gray-700 inline-flex items-center" type="button">{{ user.user_profile.full_name }} <svg class="w-2.5 h-2.5 ms-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
+        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 4 4 4-4"/>
+        </svg>
+    </button>
+        
+    <!-- Dropdown menu -->
+    <div id="user-dropdown" class="z-10 hidden bg-white divide-y divide-gray-100 border border-grey rounded-[8px] shadow w-[232px] dark:bg-gray-700 p-4">
+        <!-- <div class="w-full pr-4 pb-3 border-b border-grey">
+            <p class="text-[16px] font-semibold font-sans text-text-primary leading-[140%]"></p>
+        </div> -->
+        <ul class="text-sm text-gray-700 dark:text-gray-200" aria-labelledby="dropdownDefaultButton">
+            <li>
+                <a href="{% url 'dashboard:index' %}" class="flex items-center gap-2 py-1 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white">
+                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <g clip-path="url(#clip0_5083_36003)">
+                        <path d="M22.2398 7.66016H5.75977V20.8502H22.2398V7.66016Z" stroke="#0C304D" stroke-width="1.44" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M21.8304 14.2598H11.4004" stroke="#0C304D" stroke-width="1.44" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M10.9492 7.66016V20.4102" stroke="#0C304D" stroke-width="1.44" stroke-linecap="round" stroke-linejoin="round"/>
+                        </g>
+                        <defs>
+                        <clipPath id="clip0_5083_36003">
+                        <rect width="28" height="28" fill="white"/>
+                        </clipPath>
+                        </defs>
+                    </svg>
+                    <span class="text-text-primary font-sans font-medium text-[13px] leading-[130%]">Dashboard</span>
+                </a>
+            </li>
+            {% if user.user_profile.user_role == 2 %}
+            <li>
+                <a href="{% url 'dashboard:submit_request' %}" class="flex items-center gap-2 py-1 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white">
+                    <svg width="28" height="28" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <g clip-path="url(#clip0_5118_119724)">
+                        <path d="M2.64062 15.85H3.56062C4.64062 15.85 5.69062 15.47 6.52062 14.77C7.08062 14.3 8.78062 13 9.97062 13H13.6706C14.2906 13 14.7906 13.5 14.7906 14.12C14.7906 15.1 13.9906 15.9 13.0106 15.9H10.1506" stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M3.89062 19.3698H13.6006C15.1306 19.3698 16.6306 18.9698 17.9606 18.2098L22.3506 15.1098C22.8806 14.8098 23.0406 14.1198 22.7106 13.6098C22.4106 13.1598 21.8206 13.0098 21.3506 13.2498L17.1706 15.0898C15.9506 15.6298 14.6306 15.8998 13.3006 15.8998H10.0406" stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12.75 3.66016V9.23016" stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M9.9707 6.4502H15.5407" stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </g>
+                        <defs>
+                        <clipPath id="clip0_5118_119724">
+                        <rect width="25" height="25" fill="white"/>
+                        </clipPath>
+                        </defs>
+                    </svg>                                        
+                    <span class="text-text-primary font-sans font-medium text-[13px] leading-[130%]">Submit a Request</span>
+                </a>
+            </li>
+            {% elif user.user_profile.user_role == 3 %}
+            <li>
+                <a href="{% url 'dashboard:create_session' %}" class="flex items-center gap-2 py-1 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white">
+                    <svg width="28" height="28" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <g clip-path="url(#clip0_5118_119724)">
+                        <path d="M2.64062 15.85H3.56062C4.64062 15.85 5.69062 15.47 6.52062 14.77C7.08062 14.3 8.78062 13 9.97062 13H13.6706C14.2906 13 14.7906 13.5 14.7906 14.12C14.7906 15.1 13.9906 15.9 13.0106 15.9H10.1506" stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M3.89062 19.3698H13.6006C15.1306 19.3698 16.6306 18.9698 17.9606 18.2098L22.3506 15.1098C22.8806 14.8098 23.0406 14.1198 22.7106 13.6098C22.4106 13.1598 21.8206 13.0098 21.3506 13.2498L17.1706 15.0898C15.9506 15.6298 14.6306 15.8998 13.3006 15.8998H10.0406" stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12.75 3.66016V9.23016" stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M9.9707 6.4502H15.5407" stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </g>
+                        <defs>
+                        <clipPath id="clip0_5118_119724">
+                        <rect width="25" height="25" fill="white"/>
+                        </clipPath>
+                        </defs>
+                    </svg>                                        
+                    <span class="text-text-primary font-sans font-medium text-[13px] leading-[130%]">Submit a Request</span>
+                </a>
+            </li>
+            {% else %}
+            <li>
+                <a href="{% url 'opportunity:index' %}" class="flex items-center gap-2 py-1 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white">
+                    <svg width="28" height="28" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <g clip-path="url(#clip0_5118_119724)">
+                        <path d="M2.64062 15.85H3.56062C4.64062 15.85 5.69062 15.47 6.52062 14.77C7.08062 14.3 8.78062 13 9.97062 13H13.6706C14.2906 13 14.7906 13.5 14.7906 14.12C14.7906 15.1 13.9906 15.9 13.0106 15.9H10.1506" stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M3.89062 19.3698H13.6006C15.1306 19.3698 16.6306 18.9698 17.9606 18.2098L22.3506 15.1098C22.8806 14.8098 23.0406 14.1198 22.7106 13.6098C22.4106 13.1598 21.8206 13.0098 21.3506 13.2498L17.1706 15.0898C15.9506 15.6298 14.6306 15.8998 13.3006 15.8998H10.0406" stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12.75 3.66016V9.23016" stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M9.9707 6.4502H15.5407" stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </g>
+                        <defs>
+                        <clipPath id="clip0_5118_119724">
+                        <rect width="25" height="25" fill="white"/>
+                        </clipPath>
+                        </defs>
+                    </svg>                                        
+                    <span class="text-text-primary font-sans font-medium text-[13px] leading-[130%]">Browse Opportunities</span>
+                </a>
+            </li>
+            {% endif %}
+            <li>
+                <a href="{% url 'dashboard:profile' %}" class="flex items-center gap-2 py-1 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white">
+                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <g clip-path="url(#clip0_5083_36015)">
+                        <path d="M13.9998 14.19C16.0653 14.19 17.7398 12.5155 17.7398 10.45C17.7398 8.38442 16.0653 6.70996 13.9998 6.70996C11.9342 6.70996 10.2598 8.38442 10.2598 10.45C10.2598 12.5155 11.9342 14.19 13.9998 14.19Z" stroke="#0C304D" stroke-width="1.5" stroke-linejoin="round"/>
+                        <path d="M7.25 21.3002C8.3 18.6002 10.93 16.6802 14 16.6802C17.07 16.6802 19.7 18.6002 20.75 21.3002" stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </g>
+                        <defs>
+                        <clipPath id="clip0_5083_36015">
+                        <rect width="28" height="28" fill="white"/>
+                        </clipPath>
+                        </defs>
+                    </svg>                        
+                    <span class="text-text-primary font-sans font-medium text-[13px] leading-[130%]">Profile</span>
+                </a>
+            </li>
+            <li>
+                <a href="{% url 'dashboard:refer_a_friend' %}" class="flex items-center gap-2 py-1 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white">
+                    <svg width="28" height="28" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <g clip-path="url(#clip0_5256_15251)">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M20 11.2567C20 15.6025 15.6675 18.0011 13.2828 19.7601C12.7822 20.08 12.2178 20.08 11.7172 19.7601C9.33252 18.0105 5 15.6119 5 11.2567C5 6.90158 10.3337 5.48121 12.5364 8.92396C14.6663 5.49062 20 7.04267 20 11.2567Z" stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </g>
+                        <defs>
+                        <clipPath id="clip0_5256_15251">
+                        <rect width="25" height="25" fill="white"/>
+                        </clipPath>
+                        </defs>
+                    </svg>                                       
+                    <span class="text-text-primary font-sans font-medium text-[13px] leading-[130%]">Refer a Friend</span>
+                </a>
+            </li>
+            <li>
+                <form method="post" action="{% url 'account_logout' %}" class="m-0 p-0">
+                    {% csrf_token %}
+                    <button type="submit" class="w-full flex items-center gap-2 py-1 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white">
+                        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <g clip-path="url(#clip0_5083_36025)">
+                            <path d="M16.27 18.4102V21.8502H7.25V7.16016H16.27V10.4302" stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M11.0508 14.25H22.3708" stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M19.6699 11.4902L22.4299 14.2502L19.6699 17.0202" stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </g>
+                            <defs>
+                            <clipPath id="clip0_5083_36025">
+                            <rect width="28" height="28" fill="white"/>
+                            </clipPath>
+                            </defs>
+                        </svg>                                                             
+                        <span class="text-text-primary font-sans font-medium text-[13px] leading-[130%]">Log Out</span>
+                    </button>
+                </form>
+            </li>
+        </ul>
+    </div>
+</div>

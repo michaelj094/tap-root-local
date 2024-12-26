@@ -1,0 +1,880 @@
+{% extends "base.html" %} {% load static %}{% block title %}
+Taproot Plus
+{% endblock title %} {% block content %}
+  <section class="container px-6 pt-16 pb-32 bg-local bg-no-repeat bg-cover border bg-text-primary md:bg-[url(/static/marketing/production/Banner-How-it-Works-Taproot-Plus.webp)]">
+  <div class="w-full max-w-[568px] p-6 bg-white rounded-lg" aria-label="main">
+    <h1 class="mt-4 font-sans text-4xl md:text-5xl leading-[113%] w-full max-w-[496px] font-medium text-text-primary">
+      Taproot Plus
+    </h1>
+    <p class="mt-4 font-serif text-[20px] leading-[135%] text-text-secondary w-full max-w-[496px]">
+      {% if servicenow_enabled %}
+      Taproot Plus is ServiceNow's easy-to-use, secure online platform for employees to harness their expertise to drive meaningful impact for nonprofits helping our communities.
+      {% else %}
+        Join our community through Taproot Plus, our free and innovative program that connects nonprofits and small businesses with valuable volunteer support.
+      {% endif %}
+    </p>
+    {% if servicenow_enabled %}
+    <div class="w-[260px]">
+      <img src="https://www.taprootplus.org/rails/active_storage/blobs/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBb2dxIiwiZXhwIjpudWxsLCJwdXIiOiJibG9iX2lkIn19--f37ffc475ad4b93ac16e284a2f5e64fc3915d608/ServiceNow_logo_CMYK_BL_WasabiGreen.jpg?disposition=attachment" />
+    </div>
+    {% endif %}
+    <div class="flex gap-2 mt-4">
+      {% if user.is_authenticated %}
+      <a href="{% url 'opportunity:index' %}" role="button" class="text-center px-6 py-3.5 font-semibold rounded-full bg-brand-cyan text-text-primary flex items-center justify-center">
+        Browse Opportunities
+      </a>
+      {% else %}
+      <a href="{% url 'login' %}" role="button" class="text-center px-6 py-3.5 font-semibold rounded-full bg-brand-cyan text-text-primary flex items-center justify-center">
+        Log In
+      </a>
+      <a href="{% url 'registration:signup' %}" role="button"
+        class="text-center px-6 py-4 font-semibold bg-white border border-gray-200 border-solid rounded-full text-text-primary">
+        Sign Up
+      </a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+<section  class="hidden md:block">
+  <nav>
+    <ul class="flex items-start w-full !border-b !border-grey gap-4 pt-2">
+      <li class="p-4 ml-3 border-b-2 border-solid border-brand-yellow">
+        <a href="#overview" class="font-sans text-lg font-semibold text-text-primary" role="button">Overview</a>
+      </li>
+      <li class="p-4">
+        <a href="#how-it-works" class="font-sans text-lg font-semibold text-text-primary" role="button">How It Works</a>
+      </li>
+      <li class="p-4">
+        <a href="#solutions" class="font-sans text-lg font-semibold text-text-primary" role="button">Solutions</a>
+      </li>
+      <li class="p-4">
+        <a href="#impact" class="font-sans text-lg font-semibold text-text-primary" role="button">Impact</a>
+      </li>
+      <li class="p-4">
+        <a href="#user-support" class="font-sans text-lg font-semibold text-text-primary" role="button">User Support</a>
+      </li>
+      <li class="p-4">
+        <a href="#volunteer-opportunities" class="font-sans text-lg font-semibold text-text-primary" role="button">Volunteers</a>
+      </li>
+      <li class="p-4">
+        <a href="#pro-bono-menu" class="font-sans text-lg font-semibold text-text-primary" role="button">Pro Bono Menu</a>
+      </li>
+      <li class="p-4">
+        <a href="#events" class="font-sans text-lg font-semibold text-text-primary" role="button">Events</a>
+      </li>
+      <li class="p-4">
+        <a href="#partner-with-us" class="font-sans text-lg font-semibold text-text-primary" role="button">Partner</a>
+      </li>
+    </ul>
+  </nav>
+</section>
+<section class="md:grid grid-cols-12 pt-16" id="overview">
+  <div class="flex items-center self-start col-span-2 gap-2 ml-2">
+    <svg role="presentation" width="9" height="17" viewBox="0 0 9 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="4.5" cy="8.5" r="4.5" fill="#FFD15B" />
+    </svg>
+    <h2 class="font-sans text-[13px] font-semibold leading-[135%] tracking-[1px] uppercase text-text-secondary">OVERVIEW</h2>
+  </div>
+  <div class="col-span-5">
+    <h2 class="text-[28px] leading-[125%] font-sans font-semibold text-text-primary">
+      Too often, social good leaders can’t access the resources, funding, or talent they need to achieve their mission. We’re getting them the support they need—for free.
+    </h2>
+  </div>
+  <div class="col-span-5 ml-auto">
+    <p class="font-serif w-full max-w-[500px] text-text-secondary text-[18px] leading-[145%]">
+      Get involved through Taproot Plus, our inclusive online program that enables nonprofits and small businesses to connect with unlimited pro bono support and provides professionals with volunteer experiences tailored to their skill set and social cause interests.
+    </p>
+    <p class="mt-4 font-serif w-full max-w-[500px] text-text-secondary text-[18px] leading-[145%]">
+      Taproot Plus is free to use and available to nonprofits, public schools, and fiscally sponsored social good organizations across the United States, Canada, European Union, India, and United Kingdom, and U.S.-based small businesses. Creating a Taproot Plus account is your front door for accessing programming offered across our nonprofit.
+    </p>
+  </div>
+</section>
+<section class="hidden md:grid grid-cols-12 p-16 mt-10 bg-light-grey" id="how-it-works">
+  <div class="flex items-center self-start col-span-2 gap-2 ml-2">
+    <svg role="presentation" width="9" height="17" viewBox="0 0 9 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="4.5" cy="8.5" r="4.5" fill="#FFD15B" />
+    </svg>
+    <span class="font-sans text-[13px] font-semibold leading-[135%] tracking-[1px] uppercase text-text-secondary"> HOW IT WORKS </span>
+  </div>
+  <div class="col-span-10">
+    <div class="flex translate-y-0.5 max-w-2xl">
+      <!-- Selected:
+                <button class="py-4 text-center bg-white border-t rounded-t-lg text-text-primary border-grey border-x grow">
+            -->
+      <!-- Unselected:
+                <button class="bg-light-grey py-4 border-grey border-b text-[#9098A8] text-center grow">
+            -->
+            <button id="tab-1"
+            class="py-4 text-center bg-white border-t rounded-t-lg text-text-primary font-sans text-[18px] font-semibold leading-[145%] border-grey border-x grow"
+            onclick="showTab(1)">
+            Nonprofits
+        </button>
+        <button id="tab-2"
+            class="bg-light-grey py-4 border-grey border-b text-[#9098A8] font-sans font-semibold text-[18px] leading-[145%] text-center grow"
+            onclick="showTab(2)">Small
+            Businesses</button>
+        <button id="tab-3"
+            class="bg-light-grey py-4 border-grey border-b text-[#9098A8] font-sans font-semibold text-[18px] leading-[145%] text-center grow"
+            onclick="showTab(3)">Volunteers</button>
+    </div>
+    <div class="overflow-hidden border-t border-b rounded-b-lg border-grey border-x">
+        <div id="content-1" class="px-10 py-12 bg-white">
+            <div class="grid grid-cols-3 gap-14">
+                <div>
+                    <img src="{% static 'marketing/form-image-tab-1.png' %}" alt="Join for free image" />
+                    <h3 class="mt-5 text-2xl text-text-primary">Join for free</h3>
+                    <p class="mt-2 font-serif text-lg text-text-primary w-full max-w-[295px]">
+                        Setting up your Taproot nonprofit profile takes less than 5 minutes and
+                        there's no fee.
+                    </p>
+                </div>
+                <div>
+                    <img src="{% static 'marketing/chat-image-tab-2.png' %}" alt="Tell us about your needs image" />
+                    <h3 class="mt-5 text-2xl text-text-primary">Tell us about your needs</h3>
+                    <p class="mt-2 font-serif text-lg text-text-primary w-full max-w-[295px]">
+                        Request volunteer support, using tools & templates from our
+                        team for inspiration.
+                    </p>
+                </div>
+                <div>
+                    <img src="{% static 'marketing/people-image-tab-3.png' %}" alt="Join for free" />
+                    <h3 class="mt-5 text-2xl text-text-primary">Connect with volunteers</h3>
+                    <p class="mt-2 font-serif text-lg text-text-primary w-full max-w-[295px]">
+                        Our talented community is ready to donate support through
+                        projects, calls, and events.
+                    </p>
+                </div>
+            </div>
+            <div class="flex justify-center gap-2 mt-8">
+                <a href="{% url 'marketing:nonprofits' %}" role="button"
+                    class="px-6 py-4 font-semibold bg-white border border-gray-300 border-solid rounded-full text-text-primary">
+                    Learn More
+                </a>
+                <a href="{% url 'marketing:get_started' %}" role="button" class="px-6 py-4 font-semibold rounded-full bg-brand-cyan text-text-primary">Request Volunteer
+                    Support</a>
+            </div>
+        </div>
+        <div id="content-2" class="px-10 py-12 bg-white hidden">
+            <div class="grid grid-cols-3 gap-14">
+                <div>
+                    <img src="{% static 'marketing/form-image-tab-1.png' %}" alt="Join for free image" />
+                    <h3 class="mt-5 text-2xl text-text-primary">Join for free</h3>
+                    <p class="mt-2 font-serif text-lg text-text-primary w-full max-w-[295px]">
+                        Creating a Taproot small business profile takes less than 5 minutes and there's no fee.
+                    </p>
+                </div>
+                <div>
+                    <img src="{% static 'marketing/chat-image-tab-2.png' %}" alt="Tell us about your needs image" />
+                    <h3 class="mt-5 text-2xl text-text-primary">Tell us about your needs</h3>
+                    <p class="mt-2 font-serif text-lg text-text-primary w-full max-w-[295px]">
+                        Plan for your organization's growth and sustainability by requesting on-demand consultations.
+                    </p>
+                </div>
+                <div>
+                    <img src="{% static 'marketing/people-image-tab-3.png' %}" alt="Join for free" />
+                    <h3 class="mt-5 text-2xl text-text-primary">Advice from an expert</h3>
+                    <p class="mt-2 font-serif text-lg text-text-primary w-full max-w-[295px]">
+                        Brainstorm and problem solve with professionals from our network of 175,000+ volunteers.
+                    </p>
+                </div>
+            </div>
+            <div class="flex justify-center gap-2 mt-8">
+                <a href="{% url 'marketing:smallbusinesses' %}" role="button"
+                    class="px-6 py-4 font-semibold bg-white border border-gray-300 border-solid rounded-full text-text-primary">
+                    Learn More
+                </a>
+                <a href="{% url 'marketing:get_started' %}" role="button" class="px-6 py-4 font-semibold rounded-full bg-brand-cyan text-text-primary">Request Volunteer
+                    Support</a>
+            </div>
+        </div>
+        <div id="content-3" class="px-10 py-12 bg-white hidden">
+            <div class="grid grid-cols-3 gap-14">
+                <div>
+                    <img src="{% static 'marketing/form-image-tab-1.png' %}" alt="Join for free image" />
+                    <h3 class="mt-5 text-2xl text-text-primary">Sign up to give back</h3>
+                    <p class="mt-2 font-serif text-lg text-text-primary  w-full max-w-[295px]">
+                        Setting up your volunteer profile takes 5 minutes and is the first step towards connecting with
+                        great causes.
+                    </p>
+                </div>
+                <div>
+                    <img src="{% static 'marketing/chat-image-tab-2.png' %}" alt="Tell us about your needs image" />
+                    <h3 class="mt-5 text-2xl text-text-primary">Find the right opportunity</h3>
+                    <p class="mt-2 font-serif text-lg text-text-primary  w-full max-w-[295px]">
+                        Taproot has 500+ volunteer opportunities available at any time—and we update the list daily!
+                    </p>
+                </div>
+                <div>
+                    <img src="{% static 'marketing/people-image-tab-3.png' %}" alt="Join for free" />
+                    <h3 class="mt-5 text-2xl text-text-primary">Donate your skills</h3>
+                    <p class="mt-2 font-serif text-lg text-text-primary  w-full max-w-[295px]">
+                        Make a difference through events, one hour consultations, multi-week projects, and much more.
+                    </p>
+                </div>
+            </div>
+            <div class="flex justify-center gap-2 mt-8">
+                <a href="{% url 'marketing:volunteers' %}" role="button"
+                    class="px-6 py-4 font-semibold bg-white border border-gray-300 border-solid rounded-full text-text-primary">
+                    Learn More
+                </a>
+                <a href="{% url 'opportunity:index' %}" role="button" class="px-6 py-4 font-semibold rounded-full bg-brand-cyan text-text-primary">Browse Volunteer
+                    Opportunities</a>
+            </div>
+        </div>
+  </div>
+</section>
+<section class="md:grid grid-cols-12 py-16 mt-10 pr-7 border-b border-grey" id="solutions">
+  <div class="flex items-center self-start col-span-2 gap-2 ml-2">
+    <svg role="presentation" width="9" height="17" viewBox="0 0 9 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="4.5" cy="8.5" r="4.5" fill="#FFD15B" />
+    </svg>
+    <h2 class="font-sans text-[13px] font-semibold leading-[135%] tracking-[1px] uppercase text-text-secondary">SOLUTIONS</h2>
+  </div>
+
+  <div class="col-span-10">
+    <div class="md:grid grid-cols-2 gap-4 md:pr-12 bg-white rounded-lg">
+      <div>
+        <h3 class="font-sans font-semibold text-3xl text-text-secondary">
+          Dive into an Impactful Taproot Plus Partnership
+        </h3>
+        <div class="pt-7">
+          <p class="font-serif text-lg font-normal text-text-secondary">
+            Taproot Plus is designed to meet you where you’re at. Our support options focus in the broad areas of business strategy, finance, HR, IT, marketing, operations, and technology. If you’re with a nonprofit or small business, use our pre-scoped volunteer listings or request custom support tailored to your team’s needs. If you’re interested in donating your professional experience to a great cause, Taproot Plus opportunities start at just one hour and the projects have flexible timelines that can adapt to your schedule.
+          </p>
+        </div>
+      </div>
+      <div class="md:flex flex-col gap-12 mt-6 md:mt-0">
+        <div class="md:flex gap-3">
+          <svg role="presentation" width="53" height="53" viewBox="0 0 53 53" fill="none" xmlns="http://www.w3.org/2000/svg"
+            class=" shrink-0">
+            <path
+              d="M26.36 52.72C40.9182 52.72 52.72 40.9182 52.72 26.36C52.72 11.8018 40.9182 0 26.36 0C11.8018 0 0 11.8018 0 26.36C0 40.9182 11.8018 52.72 26.36 52.72Z"
+              fill="#FFD15B" />
+            <path d="M41.8901 14.4301H10.8501V39.2601H41.8901V14.4301Z" stroke="#0C304D" stroke-width="1.44"
+              stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M41.1001 21.3101H11.6201" stroke="#0C304D" stroke-width="1.44" stroke-linecap="round"
+              stroke-linejoin="round" />
+            <path d="M19.0801 11.05V17.76" stroke="#0C304D" stroke-width="1.44" stroke-linecap="round"
+              stroke-linejoin="round" />
+            <path d="M33.6499 11.05V17.76" stroke="#0C304D" stroke-width="1.44" stroke-linecap="round"
+              stroke-linejoin="round" />
+            <path d="M15.8401 26.0699H18.4901" stroke="#0C304D" stroke-width="1.44" stroke-linecap="round"
+              stroke-linejoin="round" />
+            <path d="M15.8401 30.39H18.4901" stroke="#0C304D" stroke-width="1.44" stroke-linecap="round"
+              stroke-linejoin="round" />
+            <path d="M15.8401 34.72H18.4901" stroke="#0C304D" stroke-width="1.44" stroke-linecap="round"
+              stroke-linejoin="round" />
+            <path d="M25.04 26.0699H27.69" stroke="#0C304D" stroke-width="1.44" stroke-linecap="round"
+              stroke-linejoin="round" />
+            <path d="M25.04 30.39H27.69" stroke="#0C304D" stroke-width="1.44" stroke-linecap="round"
+              stroke-linejoin="round" />
+            <path d="M25.04 34.72H27.69" stroke="#0C304D" stroke-width="1.44" stroke-linecap="round"
+              stroke-linejoin="round" />
+            <path d="M34.24 26.0699H36.89" stroke="#0C304D" stroke-width="1.44" stroke-linecap="round"
+              stroke-linejoin="round" />
+            <path d="M34.24 30.39H36.89" stroke="#0C304D" stroke-width="1.44" stroke-linecap="round"
+              stroke-linejoin="round" />
+            <path d="M34.24 34.72H36.89" stroke="#0C304D" stroke-width="1.44" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+
+          <div>
+            <h4 class="text-xl font-semibold text-text-primary">Projects</h4>
+
+            <p class="mt-2 font-serif text-[16px] leading-[140%] font-normal text-text-secondary">
+              Taproot Plus Projects are multi-week partnerships that pair nonprofits with talented professionals to tackle a critical infrastructure need. Organizations gain a concrete deliverable such as a financial audit, new HR policies, a social media campaign outline, and more. To ensure successful connections, Taproot’s world-class staff provides readiness training, matchmaking services, and project management tools to support community members each step of the way.
+            </p>
+          </div>
+        </div>
+        <div class="md:flex gap-3">
+          <svg role="presentation" width="53" height="53" viewBox="0 0 53 53" fill="none" xmlns="http://www.w3.org/2000/svg"
+            class=" shrink-0">
+            <path
+              d="M26.36 52.72C40.9182 52.72 52.72 40.9182 52.72 26.36C52.72 11.8018 40.9182 0 26.36 0C11.8018 0 0 11.8018 0 26.36C0 40.9182 11.8018 52.72 26.36 52.72Z"
+              fill="#FFD15B" />
+            <path
+              d="M26.36 44.25C36.2403 44.25 44.25 36.2404 44.25 26.36C44.25 16.4796 36.2403 8.46997 26.36 8.46997C16.4796 8.46997 8.46997 16.4796 8.46997 26.36C8.46997 36.2404 16.4796 44.25 26.36 44.25Z"
+              stroke="#0C304D" stroke-width="1.44" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M26.3601 11.0699V13.4199" stroke="#0C304D" stroke-width="1.44" stroke-linecap="round"
+              stroke-linejoin="round" />
+            <path d="M26.3601 39V41.36" stroke="#0C304D" stroke-width="1.44" stroke-linecap="round"
+              stroke-linejoin="round" />
+            <path d="M11.21 26.21H13.56" stroke="#0C304D" stroke-width="1.44" stroke-linecap="round"
+              stroke-linejoin="round" />
+            <path d="M39.1501 26.21H41.5001" stroke="#0C304D" stroke-width="1.44" stroke-linecap="round"
+              stroke-linejoin="round" />
+            <path d="M37.0701 15.5L35.4001 17.16" stroke="#0C304D" stroke-width="1.44" stroke-linecap="round"
+              stroke-linejoin="round" />
+            <path d="M15.6501 15.5L17.3101 17.16" stroke="#0C304D" stroke-width="1.44" stroke-linecap="round"
+              stroke-linejoin="round" />
+            <path d="M26.2 17.3V27.72L31.08 32.6001" stroke="#0C304D" stroke-width="1.44" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+
+          <div>
+            <h4 class="text-xl font-semibold text-text-primary">Sessions</h4>
+            <p class="mt-2 font-serif text-[16px] leading-[140%] font-normal text-text-secondary">
+              Experience the tremendous impact that just one hour of skills-based volunteerism can create through a Taproot Plus Session! These are our quickest program offering, pairing a nonprofit or small business with a skilled volunteer for a 60-minute virtual consultation. These calls offer busy professionals an accessible way to donate their talents and bring an infusion of high-quality professional advice to nonprofits and small businesses.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <img src="../../static/marketing/careers-lower.png" alt="Multiple people at an in-person meeting looking at a screen of people joining the meeting via Zoom."  class="hidden md:block w-full max-w-[1042px] h-[540px] rounded-lg mt-14"/>
+  </div>
+</section>
+
+{% include "partials/impact.html" %}
+
+<section class="md:grid grid-cols-12 pt-16 bg-light-grey mt-10" id="user-support">
+  <div class="flex items-center self-start col-span-2 gap-2 ml-2">
+    <svg role="presentation" width="9" height="17" viewBox="0 0 9 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="4.5" cy="8.5" r="4.5" fill="#FFD15B" />
+    </svg>
+    <h2 class="font-sans text-[13px] font-semibold leading-[135%] tracking-[1px] uppercase text-text-secondary">USER SUPPORT</h2>
+  </div>
+  <div class="col-span-10">
+    <div class="md:grid grid-cols-12">
+      <div class="col-span-8">
+        <h2 class="text-2xl font-semibold text-text-primary">
+          Taproot Plus is powered by technology, but personal relationships with
+          our community members are what fuel our work.
+        </h2>
+        <p class="mt-4 font-serif text-lg font-normal text-text-secondary">
+          Our team is standing by, ready to answer questions, share advice, and
+          forge connections. Taproot Plus users have full (free!) access to
+          world-class customer service, pro bono trainings, and resources
+          developed during our 20+ years of facilitating skills-based volunteer
+          partnerships.
+        </p>
+      </div>
+    </div>
+    <div>
+      <section class="px-7 py-14">
+        <div class="">
+          <h2 class="text-3xl font-semibold text-text-primary">
+            Partnering with Taproot
+          </h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+          <a role="button" href="mailto:help@taprootplus.org" class="flex flex-col items-center justify-center px-4 py-6 border border-grey rounded-xl hover:border-brand-blue">
+            <svg role="presentation" width="53" height="53" viewBox="0 0 53 53" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <g clip-path="url(#clip0_3918_28783)">
+                <path
+                  d="M26.4948 52.72C41.053 52.72 52.8548 40.9182 52.8548 26.36C52.8548 11.8018 41.053 0 26.4948 0C11.9365 0 0.134766 11.8018 0.134766 26.36C0.134766 40.9182 11.9365 52.72 26.4948 52.72Z"
+                  fill="#FFD15B" />
+                <path
+                  d="M27.795 12.1C20.035 12.1 15.505 17.38 15.415 24.41V42.19L21.675 35.79C23.395 36.66 25.445 37.14 27.795 37.14C35.635 37.14 40.185 31.75 40.185 24.62C40.185 22.19 39.655 19.97 38.655 18.09C36.715 14.44 32.975 12.1 27.795 12.1Z"
+                  stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M27.8652 20.19V28.9" stroke="#0C304D" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" />
+                <path d="M23.5146 24.54H32.2246" stroke="#0C304D" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" />
+                <path
+                  d="M27.8749 32.43C32.2214 32.43 35.7449 28.9065 35.7449 24.56C35.7449 20.2135 32.2214 16.69 27.8749 16.69C23.5284 16.69 20.0049 20.2135 20.0049 24.56C20.0049 28.9065 23.5284 32.43 27.8749 32.43Z"
+                  stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+              <defs>
+                <clipPath id="clip0_3918_28783">
+                  <rect width="52.73" height="52.73" fill="white" transform="translate(0.134766)" />
+                </clipPath>
+              </defs>
+            </svg>
+            <h3 class="mt-6 text-xl text-center text-text-primary">Taproot Plus Help Desk</h3>
+          </a>
+          <a href="{% url 'marketing:faq' %}" role="button" class="flex flex-col items-center justify-center px-4 py-6 border border-grey rounded-xl hover:border-brand-blue">
+            <svg role="presentation" width="54" height="53" viewBox="0 0 54 53" fill="none" xmlns="http://www.w3.org/2000/svg"
+              xmlns:xlink="http://www.w3.org/1999/xlink">
+              <rect width="53.5" height="53" fill="url(#pattern0_5268_17088)" />
+              <defs>
+                <pattern id="pattern0_5268_17088" patternContentUnits="objectBoundingBox" width="1" height="1">
+                  <use xlink:href="#image0_5268_17088" transform="scale(0.00934579 0.00943396)" />
+                </pattern>
+                <image id="image0_5268_17088" width="107" height="106"
+                  xlink:href="data:image/png;base64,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" />
+              </defs>
+            </svg>
+            <h3 class="mt-6 text-xl text-center text-text-primary">FAQs</h3>
+          </a>
+          <a href="https://calendly.com/grace-taprootfoundation/taproot-office-hour-get-started-as-a-taproot-v-clone" role="button" class="flex flex-col items-center justify-center px-4 py-6 border border-grey rounded-xl hover:border-brand-blue">
+            <svg role="presentation" width="53" height="53" viewBox="0 0 53 53" fill="none" xmlns="http://www.w3.org/2000/svg"
+              xmlns:xlink="http://www.w3.org/1999/xlink">
+              <rect width="53" height="53" fill="url(#pattern0_5268_17094)" />
+              <defs>
+                <pattern id="pattern0_5268_17094" patternContentUnits="objectBoundingBox" width="1" height="1">
+                  <use xlink:href="#image0_5268_17094" transform="scale(0.00943396)" />
+                </pattern>
+                <image id="image0_5268_17094" width="106" height="106"
+                  xlink:href="data:image/png;base64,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" />
+              </defs>
+            </svg>
+            <h3 class="mt-6 text-xl text-center text-text-primary">Volunteer Office Hours</h3>
+          </a>
+          <a href="https://calendly.com/tplusgroll/pro-bono-project-planning-workshop" role="button" class="flex flex-col items-center justify-center px-4 py-6 border border-grey rounded-xl hover:border-brand-blue">
+            <svg role="presentation" width="53" height="53" viewBox="0 0 53 53" fill="none" xmlns="http://www.w3.org/2000/svg"
+              xmlns:xlink="http://www.w3.org/1999/xlink">
+              <rect width="53" height="53" fill="url(#pattern0_5268_17096)" />
+              <defs>
+                <pattern id="pattern0_5268_17096" patternContentUnits="objectBoundingBox" width="1" height="1">
+                  <use xlink:href="#image0_5268_17096" transform="scale(0.00943396)" />
+                </pattern>
+                <image id="image0_5268_17096" width="106" height="106"
+                  xlink:href="data:image/png;base64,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" />
+              </defs>
+            </svg>
+            <h3 class="mt-6 text-xl text-center text-text-primary">Nonprofit Office Hours</h3>
+          </a>
+          <a href="{% url 'event:index' %}" role="button" class="flex flex-col items-center justify-center px-4 py-6 border border-grey rounded-xl hover:border-brand-blue">
+            <svg role="presentation" width="54" height="53" viewBox="0 0 54 53" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <g clip-path="url(#clip0_5268_17111)">
+                <path
+                  d="M26.9948 52.72C41.553 52.72 53.3548 40.9182 53.3548 26.36C53.3548 11.8018 41.553 0 26.9948 0C12.4365 0 0.634766 11.8018 0.634766 26.36C0.634766 40.9182 12.4365 52.72 26.9948 52.72Z"
+                  fill="#FFD15B" />
+                <path
+                  d="M9.36523 38.2801V14.1001H23.4552C25.3652 14.1001 26.9252 15.6301 26.9752 17.5301C27.0152 15.6301 28.5752 14.1001 30.4852 14.1001H44.5852V38.2801"
+                  stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <path
+                  d="M9.36523 38.2H23.4552C25.3652 38.2 26.9252 39.73 26.9752 41.63C27.0152 39.73 28.5752 38.2 30.4852 38.2H44.5852"
+                  stroke="#0C304D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M26.9355 17.03V40.55" stroke="#0C304D" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" />
+                <path d="M31.0957 18.74H40.8457" stroke="#0C304D" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" />
+                <path d="M31.0957 23.01H37.6357" stroke="#0C304D" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" />
+                <path d="M31.0957 28.28H40.8457" stroke="#0C304D" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" />
+                <path d="M31.0957 32.55H37.6357" stroke="#0C304D" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" />
+                <path d="M12.9648 28.28H22.7248" stroke="#0C304D" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" />
+                <path d="M12.9648 32.55H19.5048" stroke="#0C304D" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" />
+                <path d="M23.0347 17.6899H12.8047V24.0899H23.0347V17.6899Z" stroke="#0C304D" stroke-width="1.5"
+                  stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+              <defs>
+                <clipPath id="clip0_5268_17111">
+                  <rect width="52.73" height="52.73" fill="white" transform="translate(0.634766)" />
+                </clipPath>
+              </defs>
+            </svg>
+            <h3 class="mt-6 text-xl text-center text-text-primary">Events & Trainings</h3>
+          </a>
+          <a href="mailto:nonprofitsuccess@taprootfoundation.org" role="button" class="flex flex-col items-center justify-center px-4 py-6 border border-grey rounded-xl hover:border-brand-blue">
+            <svg role="presentation" width="53" height="53" viewBox="0 0 53 53" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M26.5006 52.72C41.0589 52.72 52.8606 40.9182 52.8606 26.36C52.8606 11.8018 41.0589 0 26.5006 0C11.9424 0 0.140625 11.8018 0.140625 26.36C0.140625 40.9182 11.9424 52.72 26.5006 52.72Z"
+                fill="#FFD15B" />
+              <path d="M20.7696 13.9063L16.9512 10.0879L3.61514 23.4239L7.43352 27.2423L20.7696 13.9063Z" fill="#FFD15B"
+                stroke="#0C304D" stroke-width="1.44" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M46.5332 26.1114L50.3516 22.293L37.0155 8.95694L33.1971 12.7753L46.5332 26.1114Z" fill="#FFD15B"
+                stroke="#0C304D" stroke-width="1.44" stroke-linecap="round" stroke-linejoin="round" />
+              <path fill-rule="evenodd" clip-rule="evenodd"
+                d="M30.6309 25.7202L38.9009 33.9902C39.5009 34.5902 39.5009 35.5802 38.9009 36.1802L37.4209 37.6602C36.8209 38.2602 35.8309 38.2602 35.2309 37.6602L33.3309 35.7602"
+                fill="#FFD15B" />
+              <path
+                d="M30.6309 25.7202L38.9009 33.9902C39.5009 34.5902 39.5009 35.5802 38.9009 36.1802L37.4209 37.6602C36.8209 38.2602 35.8309 38.2602 35.2309 37.6602L33.3309 35.7602"
+                stroke="#0C304D" stroke-width="1.44" stroke-linecap="round" stroke-linejoin="round" />
+              <path fill-rule="evenodd" clip-rule="evenodd"
+                d="M33.1606 35.6299L35.2106 37.6799C35.8106 38.2799 35.8106 39.2699 35.2106 39.8699L33.7306 41.3499C33.1306 41.9499 32.1406 41.9499 31.5406 41.3499L29.6406 39.4499"
+                fill="#FFD15B" />
+              <path
+                d="M33.1606 35.6299L35.2106 37.6799C35.8106 38.2799 35.8106 39.2699 35.2106 39.8699L33.7306 41.3499C33.1306 41.9499 32.1406 41.9499 31.5406 41.3499L29.6406 39.4499"
+                stroke="#0C304D" stroke-width="1.44" stroke-linecap="round" stroke-linejoin="round" />
+              <path fill-rule="evenodd" clip-rule="evenodd"
+                d="M29.4716 39.3198L31.5216 41.3698C32.1216 41.9698 32.1216 42.9598 31.5216 43.5598L30.0416 45.0398C29.4416 45.6398 28.4516 45.6398 27.8516 45.0398"
+                fill="#FFD15B" />
+              <path
+                d="M29.4716 39.3198L31.5216 41.3698C32.1216 41.9698 32.1216 42.9598 31.5216 43.5598L30.0416 45.0398C29.4416 45.6398 28.4516 45.6398 27.8516 45.0398"
+                stroke="#0C304D" stroke-width="1.44" stroke-linecap="round" stroke-linejoin="round" />
+              <path fill-rule="evenodd" clip-rule="evenodd"
+                d="M14.5303 32.7398C13.6603 31.8698 13.1203 30.7198 13.0203 29.4998L12.8503 27.5798L10.3203 25.0498"
+                fill="#FFD15B" />
+              <path d="M14.5303 32.7398C13.6603 31.8698 13.1203 30.7198 13.0203 29.4998L12.8503 27.5798L10.3203 25.0498"
+                stroke="#0C304D" stroke-width="1.44" stroke-linecap="round" stroke-linejoin="round" />
+              <path
+                d="M18.4306 32.8983L18.275 32.7428C17.4705 31.9383 16.1662 31.9383 15.3617 32.7428L13.2758 34.8287C12.4713 35.6332 12.4713 36.9375 13.2758 37.742L13.4313 37.8976C14.2358 38.7021 15.5401 38.7021 16.3446 37.8976L18.4306 35.8116C19.235 35.0071 19.235 33.7028 18.4306 32.8983Z"
+                fill="#FFD15B" stroke="#0C304D" stroke-width="1.44" stroke-linecap="round" stroke-linejoin="round" />
+              <path
+                d="M22.3798 35.0678L22.2242 34.9122C21.4197 34.1077 20.1154 34.1077 19.3109 34.9122L15.4289 38.7942C14.6244 39.5987 14.6245 40.903 15.4289 41.7075L15.5845 41.8631C16.389 42.6675 17.6933 42.6676 18.4978 41.8631L22.3798 37.9811C23.1843 37.1766 23.1843 35.8722 22.3798 35.0678Z"
+                fill="#FFD15B" stroke="#0C304D" stroke-width="1.44" stroke-linecap="round" stroke-linejoin="round" />
+              <path
+                d="M25.0634 38.5253L24.9078 38.3697C24.1033 37.5652 22.799 37.5652 21.9945 38.3697L18.9045 41.4598C18.1 42.2643 18.1 43.5686 18.9045 44.3731L19.06 44.5286C19.8645 45.3331 21.1688 45.3331 21.9733 44.5286L25.0634 41.4386C25.8679 40.6341 25.8679 39.3298 25.0634 38.5253Z"
+                fill="#FFD15B" stroke="#0C304D" stroke-width="1.44" stroke-linecap="round" stroke-linejoin="round" />
+              <path
+                d="M27.6513 42.1176L27.4957 41.962C26.6912 41.1575 25.3869 41.1575 24.5824 41.962L22.4965 44.048C21.692 44.8525 21.692 46.1568 22.4965 46.9613L22.652 47.1168C23.4565 47.9213 24.7608 47.9213 25.5653 47.1168L27.6513 45.0309C28.4557 44.2264 28.4557 42.9221 27.6513 42.1176Z"
+                fill="#FFD15B" stroke="#0C304D" stroke-width="1.44" stroke-linecap="round" stroke-linejoin="round" />
+              <path fill-rule="evenodd" clip-rule="evenodd"
+                d="M43.8912 24.2998L40.3712 27.8198C40.3712 27.8198 41.5212 30.4698 38.4512 33.5398" fill="#FFD15B" />
+              <path d="M43.8912 24.2998L40.3712 27.8198C40.3712 27.8198 41.5212 30.4698 38.4512 33.5398"
+                stroke="#0C304D" stroke-width="1.44" stroke-linecap="round" stroke-linejoin="round" />
+              <path fill-rule="evenodd" clip-rule="evenodd"
+                d="M34.7509 15.3101L30.9309 19.1301L26.3609 18.9101L21.1709 24.1001C20.3909 24.8801 20.3909 26.1301 21.1709 26.9101C21.9509 27.6901 23.2009 27.6901 23.9809 26.9101L27.6709 23.2201C27.6709 23.2201 31.9009 28.8001 36.1009 25.0601"
+                fill="#FFD15B" />
+              <path
+                d="M34.7509 15.3101L30.9309 19.1301L26.3609 18.9101L21.1709 24.1001C20.3909 24.8801 20.3909 26.1301 21.1709 26.9101C21.9509 27.6901 23.2009 27.6901 23.9809 26.9101L27.6709 23.2201C27.6709 23.2201 31.9009 28.8001 36.1009 25.0601"
+                stroke="#0C304D" stroke-width="1.44" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M24.6015 20.4399L19.7715 15.6099" stroke="#0C304D" stroke-width="1.44" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+            <h3 class="mt-6 text-xl text-center text-text-primary">Nonprofit Success Coach</h3>
+          </a>
+        </div>
+      </section>
+    </div>
+  </div>
+</section>
+
+<section class="md:grid grid-cols-12 pb-16 mt-10 px-7 py-7" id="volunteer-opportunities">
+  <div class="flex items-center self-start col-span-2 gap-2 mt-12 ml-2">
+    <svg role="presentation" width="9" height="17" viewBox="0 0 9 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="4.5" cy="8.5" r="4.5" fill="#FFD15B" />
+    </svg>
+    <h2 class="font-sans text-[13px] font-semibold leading-[135%] tracking-[1px] uppercase text-text-secondary">Volunteer Opportunities</h2>
+  </div>
+
+  <div class="col-span-10">
+    <div class="gap-4 md:px-12 rounded-lg">
+      {% include "partials/latest_opportunities.html" %}
+    </div>
+  </div>
+</section>
+
+<section class="md:grid grid-cols-12 pb-16 mt-10 px-4 md:px-7 py-7" id="pro-bono-menu">
+  <div class="flex items-center self-start col-span-2 gap-2 mt-12 ml-2">
+    <svg role="presentation" width="9" height="17" viewBox="0 0 9 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="4.5" cy="8.5" r="4.5" fill="#FFD15B" />
+    </svg>
+    <h2 class="font-sans text-[13px] font-semibold leading-[135%] tracking-[1px] uppercase text-text-secondary">Pro Bono Menu</h2>
+  </div>
+
+  <div class="col-span-10">
+    <div class="gap-4 p-10 px-6 md:px-12 mt-12 rounded-lg bg-light-grey">
+      <div class="md:grid grid-cols-12 gap-20">
+        <div class="col-span-12 pb-8">
+          <h3 class="text-2xl font-semibold text-text-primary">
+            Explore examples of how Taproot's talented and driven volunteer
+            community members can support your nonprofit.
+          </h3>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 mt-9">
+        <a role="button" href="{% url 'marketing:finance' %}"
+          class="flex items-center gap-3 px-4 py-6 text-left border border-solid rounded-lg border-grey hover:shadow-lg hover:border-brand-blue">
+          <svg role="presentation" class="flex-none w-13" width="53" height="54" viewBox="0 0 53 54" fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M26.36 53.36C40.9182 53.36 52.72 41.5582 52.72 27C52.72 12.4418 40.9182 0.640015 26.36 0.640015C11.8018 0.640015 0 12.4418 0 27C0 41.5582 11.8018 53.36 26.36 53.36Z"
+              fill="#87E9FF" />
+            <path d="M38.5299 10.6801H14.1899V43.3301H38.5299V10.6801Z" stroke="#0C304D" stroke-width="1.5"
+              stroke-linejoin="round" />
+            <path d="M35.36 14.1901H17.37V21.3301H35.36V14.1901Z" stroke="#0C304D" stroke-width="1.5"
+              stroke-linejoin="round" />
+            <path d="M16.74 25.41H21.94" stroke="#0C304D" stroke-width="1.5" stroke-linejoin="round" />
+            <path d="M23.6899 25.41H28.8999" stroke="#0C304D" stroke-width="1.5" stroke-linejoin="round" />
+            <path d="M30.65 25.41H35.85" stroke="#0C304D" stroke-width="1.5" stroke-linejoin="round" />
+            <path d="M16.74 29.87H21.94" stroke="#0C304D" stroke-width="1.5" stroke-linejoin="round" />
+            <path d="M23.6899 29.87H28.8999" stroke="#0C304D" stroke-width="1.5" stroke-linejoin="round" />
+            <path d="M30.65 29.87H35.85" stroke="#0C304D" stroke-width="1.5" stroke-linejoin="round" />
+            <path d="M16.74 34.33H21.94" stroke="#0C304D" stroke-width="1.5" stroke-linejoin="round" />
+            <path d="M23.6899 34.33H28.8999" stroke="#0C304D" stroke-width="1.5" stroke-linejoin="round" />
+            <path d="M30.65 34.33H35.85" stroke="#0C304D" stroke-width="1.5" stroke-linejoin="round" />
+            <path d="M16.74 38.7899H21.94" stroke="#0C304D" stroke-width="1.5" stroke-linejoin="round" />
+            <path d="M23.6899 38.7899H28.8999" stroke="#0C304D" stroke-width="1.5" stroke-linejoin="round" />
+            <path d="M30.65 38.7899H35.85" stroke="#0C304D" stroke-width="1.5" stroke-linejoin="round" />
+          </svg>
+
+          <span class="text-xl text-text-primary font-semibold"> Accounting & Finance </span>
+        </a>
+        <a role="button" href="{% url 'marketing:business_plan' %}"
+          class="flex items-center gap-3 px-4 py-6 text-left border border-solid rounded-lg border-grey hover:shadow-lg hover:border-brand-blue">
+          <svg role="presentation" class="flex-none w-13" width="53" height="54" viewBox="0 0 53 54" fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M26.36 53.36C40.9182 53.36 52.72 41.5582 52.72 27C52.72 12.4418 40.9182 0.640015 26.36 0.640015C11.8018 0.640015 0 12.4418 0 27C0 41.5582 11.8018 53.36 26.36 53.36Z"
+              fill="#87E9FF" />
+            <path d="M12.6 34.8199C12.6 34.8199 15.11 24.6999 24.52 27.0099C32.33 28.9299 36.16 27.3299 38.23 24.7699"
+              stroke="#0C304D" stroke-width="1.44" stroke-linejoin="round" />
+            <path
+              d="M38.2299 27.2601C39.4229 27.2601 40.39 26.293 40.39 25.1001C40.39 23.9071 39.4229 22.9401 38.2299 22.9401C37.037 22.9401 36.0699 23.9071 36.0699 25.1001C36.0699 26.293 37.037 27.2601 38.2299 27.2601Z"
+              fill="#0C304D" />
+            <path d="M20.5901 40.3899L9.04004 38.7199V15.2899L20.5901 16.9699" stroke="#0C304D" stroke-width="1.44"
+              stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M32.14 37.0399L20.59 40.3899" stroke="#061125" stroke-width="1.44" stroke-linecap="round"
+              stroke-linejoin="round" />
+            <path d="M20.59 16.97L32.14 13.61" stroke="#0C304D" stroke-width="1.44" stroke-linecap="round"
+              stroke-linejoin="round" />
+            <path d="M32.14 13.61L43.69 15.29V38.72L32.14 37.04" stroke="#0C304D" stroke-width="1.44"
+              stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M20.59 16.9701V23.9301" stroke="#0C304D" stroke-width="1.44" stroke-linejoin="round" />
+            <path d="M20.59 40.3899V29.7999" stroke="#061125" stroke-width="1.44" stroke-linejoin="round" />
+            <path d="M32.14 37.04V30.63" stroke="#061125" stroke-width="1.44" stroke-linejoin="round" />
+            <path d="M32.14 13.61V24.69" stroke="#0C304D" stroke-width="1.44" stroke-linejoin="round" />
+          </svg>
+
+          <span class="text-xl text-text-primary font-semibold">
+            Business Planning & Development
+          </span>
+        </a>
+        <a role="button" href="{% url 'marketing:design_creative' %}"
+          class="flex items-center gap-3 px-4 py-6 text-left border border-solid rounded-lg border-grey hover:shadow-lg hover:border-brand-blue">
+          <svg role="presentation" class="flex-none w-13" width="53" height="54" viewBox="0 0 53 54" fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M26.36 53.36C40.9182 53.36 52.72 41.5582 52.72 27C52.72 12.4418 40.9182 0.640015 26.36 0.640015C11.8018 0.640015 0 12.4418 0 27C0 41.5582 11.8018 53.36 26.36 53.36Z"
+              fill="#87E9FF" />
+            <path d="M35.6499 26.0199L42.5599 32.9299" stroke="#0C304D" stroke-width="1.5" stroke-linejoin="round" />
+            <path d="M42.5599 26.0199L35.6499 32.9299" stroke="#0C304D" stroke-width="1.5" stroke-linejoin="round" />
+            <path
+              d="M9.20996 35.56C9.20996 35.56 21.48 13.98 20.8 26.5C20.26 36.4 17.6 44.46 31.47 24.56C36.73 17.01 40.8799 15.85 43.5099 17.57"
+              stroke="#0C304D" stroke-width="1.44" stroke-linejoin="round" />
+            <path
+              d="M20.62 14.8501C24.24 14.8501 26.96 12.1301 26.96 8.51013C26.96 12.1301 29.68 14.8501 33.3 14.8501C29.68 14.8501 26.96 17.5701 26.96 21.1901C26.96 17.5701 24.24 14.8501 20.62 14.8501Z"
+              stroke="#0C304D" stroke-width="1.44" stroke-linejoin="round" />
+            <path
+              d="M30.4 43.6901C32.1176 43.6901 33.51 42.2977 33.51 40.5801C33.51 38.8625 32.1176 37.4701 30.4 37.4701C28.6824 37.4701 27.29 38.8625 27.29 40.5801C27.29 42.2977 28.6824 43.6901 30.4 43.6901Z"
+              stroke="#0C304D" stroke-width="1.44" stroke-linejoin="round" />
+          </svg>
+
+          <span class="text-xl text-text-primary font-semibold"> Design & Creative </span>
+        </a>
+        <a role="button" href="{% url 'marketing:leadership' %}"
+          class="flex items-center gap-3 px-4 py-6 text-left border border-solid rounded-lg border-grey hover:shadow-lg hover:border-brand-blue">
+          <svg role="presentation" class="flex-none w-13" width="53" height="54" viewBox="0 0 53 54" fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M26.36 53.36C40.9182 53.36 52.72 41.5582 52.72 27C52.72 12.4418 40.9182 0.640015 26.36 0.640015C11.8018 0.640015 0 12.4418 0 27C0 41.5582 11.8018 53.36 26.36 53.36Z"
+              fill="#87E9FF" />
+            <path
+              d="M25.89 42.1998C33.9754 42.1998 40.53 35.6453 40.53 27.5598C40.53 19.4744 33.9754 12.9198 25.89 12.9198C17.8046 12.9198 11.25 19.4744 11.25 27.5598C11.25 35.6453 17.8046 42.1998 25.89 42.1998Z"
+              stroke="#0C304D" stroke-width="1.5" stroke-linejoin="round" />
+            <path d="M37.3999 35.85L43.6999 42.15L40.9299 44.92L34.6299 38.62" stroke="#0C304D" stroke-width="1.5"
+              stroke-linejoin="round" />
+            <path
+              d="M25.8899 27.7499C27.9554 27.7499 29.6299 26.0754 29.6299 24.0099C29.6299 21.9444 27.9554 20.2699 25.8899 20.2699C23.8244 20.2699 22.1499 21.9444 22.1499 24.0099C22.1499 26.0754 23.8244 27.7499 25.8899 27.7499Z"
+              stroke="#0C304D" stroke-width="1.5" stroke-linejoin="round" />
+            <path
+              d="M19.1401 34.8596C20.1901 32.1596 22.8201 30.2396 25.8901 30.2396C28.9601 30.2396 31.5901 32.1596 32.6401 34.8596"
+              stroke="#0C304D" stroke-width="1.5" stroke-linejoin="round" />
+          </svg>
+
+          <span class="text-xl text-text-primary font-semibold">
+            HR & Leadership Development
+          </span>
+        </a>
+        <a role="button" href="{% url 'marketing:information_technology' %}"
+          class="flex items-center gap-3 px-4 py-6 text-left border border-solid rounded-lg border-grey hover:shadow-lg hover:border-brand-blue">
+          <svg role="presentation" class="flex-none w-13" width="53" height="54" viewBox="0 0 53 54" fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M26.36 53.36C40.9182 53.36 52.72 41.5582 52.72 27C52.72 12.4418 40.9182 0.640015 26.36 0.640015C11.8018 0.640015 0 12.4418 0 27C0 41.5582 11.8018 53.36 26.36 53.36Z"
+              fill="#87E9FF" />
+            <path
+              d="M26.19 44.8894C27.3332 44.8894 28.26 43.9626 28.26 42.8194C28.26 41.6762 27.3332 40.7494 26.19 40.7494C25.0468 40.7494 24.12 41.6762 24.12 42.8194C24.12 43.9626 25.0468 44.8894 26.19 44.8894Z"
+              fill="#0C304D" />
+            <path
+              d="M18.3701 37.0701C19.5133 37.0701 20.4401 36.1433 20.4401 35C20.4401 33.8568 19.5133 32.9301 18.3701 32.9301C17.2268 32.9301 16.3 33.8568 16.3 35C16.3 36.1433 17.2268 37.0701 18.3701 37.0701Z"
+              fill="#0C304D" />
+            <path
+              d="M10.55 29.24C11.6932 29.24 12.62 28.3132 12.62 27.17C12.62 26.0268 11.6932 25.1 10.55 25.1C9.40676 25.1 8.47998 26.0268 8.47998 27.17C8.47998 28.3132 9.40676 29.24 10.55 29.24Z"
+              fill="#0C304D" />
+            <path
+              d="M34.19 36.8996C35.3332 36.8996 36.26 35.9729 36.26 34.8296C36.26 33.6864 35.3332 32.7596 34.19 32.7596C33.0468 32.7596 32.12 33.6864 32.12 34.8296C32.12 35.9729 33.0468 36.8996 34.19 36.8996Z"
+              fill="#0C304D" />
+            <path
+              d="M26.36 29.0701C27.5033 29.0701 28.4301 28.1433 28.4301 27C28.4301 25.8568 27.5033 24.9301 26.36 24.9301C25.2168 24.9301 24.29 25.8568 24.29 27C24.29 28.1433 25.2168 29.0701 26.36 29.0701Z"
+              fill="#0C304D" />
+            <path
+              d="M18.5399 21.2497C19.6832 21.2497 20.61 20.323 20.61 19.1797C20.61 18.0365 19.6832 17.1097 18.5399 17.1097C17.3967 17.1097 16.47 18.0365 16.47 19.1797C16.47 20.323 17.3967 21.2497 18.5399 21.2497Z"
+              fill="#0C304D" />
+            <path
+              d="M42.18 28.8996C43.3232 28.8996 44.25 27.9729 44.25 26.8296C44.25 25.6864 43.3232 24.7596 42.18 24.7596C41.0368 24.7596 40.11 25.6864 40.11 26.8296C40.11 27.9729 41.0368 28.8996 42.18 28.8996Z"
+              fill="#0C304D" />
+            <path
+              d="M34.36 21.0798C35.5033 21.0798 36.4301 20.153 36.4301 19.0098C36.4301 17.8666 35.5033 16.9398 34.36 16.9398C33.2168 16.9398 32.29 17.8666 32.29 19.0098C32.29 20.153 33.2168 21.0798 34.36 21.0798Z"
+              fill="#0C304D" />
+            <path
+              d="M26.53 13.2595C27.6732 13.2595 28.5999 12.3327 28.5999 11.1895C28.5999 10.0463 27.6732 9.11951 26.53 9.11951C25.3867 9.11951 24.46 10.0463 24.46 11.1895C24.46 12.3327 25.3867 13.2595 26.53 13.2595Z"
+              fill="#0C304D" />
+            <path d="M26.1899 42.8195V27.6595" stroke="#0C304D" stroke-width="1.5" stroke-linejoin="round" />
+            <path d="M34.19 34.8298L34.36 19.0098L26.53 11.1898" stroke="#0C304D" stroke-width="1.5"
+              stroke-linejoin="round" />
+            <path d="M18.77 19.4095V34.8896" stroke="#0C304D" stroke-width="1.5" stroke-linejoin="round" />
+          </svg>
+
+          <span class="text-xl text-text-primary font-semibold"> Information Technology </span>
+        </a>
+        <a role="button" href="{% url 'marketing:marketing_communication' %}"
+          class="flex items-center gap-3 px-4 py-6 text-left border border-solid rounded-lg border-grey hover:shadow-lg hover:border-brand-blue">
+          <svg role="presentation" class="flex-none w-13" width="53" height="54" viewBox="0 0 53 54" fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M26.36 53.36C40.9182 53.36 52.72 41.5582 52.72 27C52.72 12.4418 40.9182 0.640015 26.36 0.640015C11.8018 0.640015 0 12.4418 0 27C0 41.5582 11.8018 53.36 26.36 53.36Z"
+              fill="#87E9FF" />
+            <path d="M24.1899 16.2601H37" stroke="#0C304D" stroke-width="1.44" stroke-linejoin="round" />
+            <path d="M24.1899 19.2201H31.5699" stroke="#0C304D" stroke-width="1.44" stroke-linejoin="round" />
+            <path d="M13.1799 18.8502V10.0902H41.1699V43.9102H13.1799V31.4302" stroke="#0C304D" stroke-width="1.44"
+              stroke-linejoin="round" />
+            <path d="M24.51 27.7098H37.32" stroke="#0C304D" stroke-width="1.44" stroke-linejoin="round" />
+            <path d="M24.51 30.9701H37.08" stroke="#0C304D" stroke-width="1.44" stroke-linejoin="round" />
+            <path d="M24.51 34.2303H37.32" stroke="#0C304D" stroke-width="1.44" stroke-linejoin="round" />
+            <path d="M24.51 37.4803H31.9" stroke="#0C304D" stroke-width="1.44" stroke-linejoin="round" />
+            <path
+              d="M9.76001 24.7599C13.32 24.7599 15.98 22.0899 15.98 18.5399C15.98 22.0999 18.65 24.7599 22.2 24.7599C18.64 24.7599 15.98 27.4299 15.98 30.9799C15.98 27.4199 13.31 24.7599 9.76001 24.7599Z"
+              stroke="#0C304D" stroke-width="1.44" stroke-linejoin="round" />
+          </svg>
+
+          <span class="text-xl text-text-primary font-semibold"> Marketing & Communications </span>
+        </a>
+        <a role="button" href="{% url 'marketing:operation_analytics' %}"
+          class="flex items-center gap-3 px-4 py-6 text-left border border-solid rounded-lg border-grey hover:shadow-lg hover:border-brand-blue">
+          <svg role="presentation" class="flex-none w-13" width="53" height="54" viewBox="0 0 53 54" fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M26.36 53.36C40.9182 53.36 52.72 41.5582 52.72 27C52.72 12.4418 40.9182 0.640015 26.36 0.640015C11.8018 0.640015 0 12.4418 0 27C0 41.5582 11.8018 53.36 26.36 53.36Z"
+              fill="#87E9FF" />
+            <path
+              d="M39.7 42.9298C39.35 41.9098 39.46 40.7798 40.01 39.8498C40.54 38.8998 41.46 38.2298 42.53 38.0198L43.27 37.8798C43.35 37.2198 43.35 36.5498 43.27 35.8898L42.51 35.7498C42.1 35.6798 41.71 35.5398 41.36 35.3298C40.82 35.0198 40.37 34.5598 40.05 34.0098L39.97 33.8698C39.7 33.4198 39.54 32.9098 39.49 32.3998C39.44 31.8898 39.51 31.3598 39.69 30.8698L39.95 30.1398C39.42 29.7398 38.84 29.3998 38.23 29.1498L37.73 29.7398C37.05 30.5498 36.05 31.0098 34.99 30.9998H34.81C33.76 30.9998 32.75 30.5498 32.08 29.7398L31.58 29.1498C30.97 29.4098 30.38 29.7398 29.85 30.1398L30.11 30.8598C30.46 31.8798 30.35 33.0098 29.8 33.9298C29.27 34.8798 28.35 35.5498 27.28 35.7598L26.54 35.8998C26.46 36.5598 26.46 37.2298 26.54 37.8898L27.31 38.0198C27.72 38.0898 28.11 38.2298 28.46 38.4398C29 38.7498 29.46 39.2098 29.77 39.7698L29.85 39.9198C30.39 40.8298 30.49 41.9298 30.13 42.9198L29.87 43.6498C30.4 44.0498 30.98 44.3898 31.59 44.6398L32.09 44.0498C32.77 43.2398 33.77 42.7798 34.83 42.7898H35C36.05 42.7898 37.06 43.2398 37.73 44.0498L38.23 44.6398C38.84 44.3798 39.43 44.0498 39.96 43.6498L39.7 42.9298ZM35.78 40.1498C34.92 40.3798 33.99 40.2598 33.22 39.8098C32.45 39.3598 31.88 38.6198 31.65 37.7598C31.42 36.8998 31.54 35.9698 31.99 35.1998C32.44 34.4298 33.18 33.8598 34.04 33.6298C34.9 33.3998 35.83 33.5198 36.6 33.9698C37.37 34.4198 37.94 35.1598 38.17 36.0198C38.4 36.8798 38.28 37.8098 37.83 38.5798C37.38 39.3498 36.64 39.9198 35.78 40.1498Z"
+              stroke="#0C304D" stroke-width="1.5" stroke-linejoin="round" />
+            <path
+              d="M27.42 31.3597C26.87 29.7597 27.05 27.9997 27.91 26.5497C28.74 25.0597 30.18 24.0097 31.85 23.6897L33.01 23.4697C33.13 22.4297 33.13 21.3897 33.01 20.3597L31.82 20.1397C31.18 20.0297 30.57 19.7997 30.01 19.4897C29.16 18.9997 28.46 18.2897 27.97 17.4197L27.84 17.1897C27.42 16.4797 27.17 15.6897 27.09 14.8897C27.01 14.0897 27.12 13.2697 27.4 12.4897L27.81 11.3397C26.98 10.7097 26.08 10.1897 25.12 9.77966L24.33 10.7097C23.27 11.9797 21.7 12.6997 20.05 12.6797H19.77C18.12 12.6897 16.55 11.9697 15.5 10.6997L14.72 9.77966C13.76 10.1897 12.85 10.7097 12.01 11.3297L12.41 12.4497C12.96 14.0497 12.78 15.8097 11.92 17.2597C11.09 18.7497 9.64998 19.7997 7.97998 20.1197L6.81998 20.3397C6.69998 21.3697 6.69998 22.4197 6.81998 23.4597L8.01998 23.6697C8.65998 23.7797 9.26998 24.0097 9.81998 24.3197C10.67 24.8097 11.38 25.5197 11.87 26.3997L12 26.6297C12.84 28.0497 13 29.7697 12.44 31.3297L12.03 32.4697C12.86 33.0997 13.76 33.6197 14.72 34.0297L15.51 33.0997C16.57 31.8397 18.14 31.1197 19.79 31.1297H20.06C21.71 31.1197 23.28 31.8397 24.33 33.0997L25.11 34.0197C26.07 33.6097 26.98 33.0897 27.82 32.4697L27.42 31.3497V31.3597ZM21.29 27.0097C19.94 27.3697 18.5 27.1797 17.28 26.4797C16.06 25.7797 15.18 24.6297 14.82 23.2697C14.46 21.9097 14.65 20.4797 15.35 19.2597C16.05 18.0397 17.2 17.1597 18.56 16.7997C19.92 16.4397 21.35 16.6297 22.57 17.3297C23.79 18.0297 24.67 19.1797 25.03 20.5397C25.39 21.8997 25.2 23.3297 24.5 24.5497C23.8 25.7697 22.65 26.6497 21.29 27.0097Z"
+              stroke="#0C304D" stroke-width="1.5" stroke-linejoin="round" />
+          </svg>
+
+          <span class="text-xl text-text-primary font-semibold"> Operations & Analytics </span>
+        </a>
+        <a role="button" href="{% url 'marketing:software_engineering' %}"
+          class="flex items-center gap-3 px-4 py-6 text-left border border-solid rounded-lg border-grey hover:shadow-lg hover:border-brand-blue">
+          <svg role="presentation" class="flex-none w-13" width="53" height="54" viewBox="0 0 53 54" fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M26.36 53.36C40.9182 53.36 52.72 41.5582 52.72 27C52.72 12.4418 40.9182 0.640015 26.36 0.640015C11.8018 0.640015 0 12.4418 0 27C0 41.5582 11.8018 53.36 26.36 53.36Z"
+              fill="#87E9FF" />
+            <path d="M40.86 13.2601H11.89V30.5501H40.86V13.2601Z" stroke="#0C304D" stroke-width="1.5"
+              stroke-linejoin="round" />
+            <path d="M44.2599 37.3202H8.46997L11.88 30.5502H40.8499L44.2599 37.3202Z" stroke="#0C304D"
+              stroke-width="1.5" stroke-linejoin="round" />
+            <path d="M22.86 25.3001L20.05 22.4901L22.86 19.6801" stroke="#0C304D" stroke-width="1.5"
+              stroke-linejoin="round" />
+            <path d="M30.0601 19.6801L32.8701 22.4901L30.0601 25.3001" stroke="#0C304D" stroke-width="1.5"
+              stroke-linejoin="round" />
+            <path d="M28.2401 18.4501L24.05 26.5401" stroke="#0C304D" stroke-width="1.5" stroke-linejoin="round" />
+            <path d="M44.2599 37.3197H8.46997V40.7497H44.2599V37.3197Z" stroke="#0C304D" stroke-width="1.5"
+              stroke-linejoin="round" />
+          </svg>
+
+          <span class="text-xl text-text-primary font-semibold"> Software Engineering </span>
+        </a>
+        <a role="button" href="{% url 'marketing:writing' %}"
+          class="flex items-center gap-3 px-4 py-6 text-left border border-solid rounded-lg border-grey hover:shadow-lg hover:border-brand-blue">
+          <svg role="presentation" class="flex-none w-13" width="53" height="54" viewBox="0 0 53 54" fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M26.36 53.36C40.9182 53.36 52.72 41.5582 52.72 27C52.72 12.4418 40.9182 0.640015 26.36 0.640015C11.8018 0.640015 0 12.4418 0 27C0 41.5582 11.8018 53.36 26.36 53.36Z"
+              fill="#87E9FF" />
+            <path d="M16.6499 16.6097H35.7199" stroke="#0C304D" stroke-width="1.44" stroke-linejoin="round" />
+            <path d="M16.6499 21.0599H35.7199" stroke="#0C304D" stroke-width="1.44" stroke-linejoin="round" />
+            <path d="M16.6499 25.5004H35.7199" stroke="#0C304D" stroke-width="1.44" stroke-linejoin="round" />
+            <path d="M16.6499 29.9501H35.7199" stroke="#0C304D" stroke-width="1.44" stroke-linejoin="round" />
+            <path d="M27.58 42.9401H13.02V10.7401H39.69V42.9401H36.4901" stroke="#0C304D" stroke-width="1.44"
+              stroke-linejoin="round" />
+            <path d="M16.6499 34.4603H23.6899" stroke="#0C304D" stroke-width="1.44" stroke-linejoin="round" />
+            <path d="M30.86 35.5999L34.86 45.0399L31.18 46.5999L27.1899 37.1599L28.25 34.5399L30.86 35.5999Z"
+              stroke="#0C304D" stroke-width="1.44" stroke-linejoin="round" />
+          </svg>
+
+          <span class="text-xl text-text-primary font-semibold"> Writing </span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% include "partials/events.html" %}
+
+<section class="md:grid grid-cols-12 py-16 mt-8" id="partner-with-us">
+  <div class="flex items-center self-start col-span-2 gap-2 ml-2">
+    <svg role="presentation" width="9" height="17" viewBox="0 0 9 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="4.5" cy="8.5" r="4.5" fill="#FFD15B" />
+    </svg>
+    <h2 class="font-sans text-[13px] font-semibold leading-[135%] tracking-[1px] uppercase text-text-secondary">Partner with Us</h2>
+  </div>
+
+  <div class="col-span-10 w-full">
+    <section class="flex flex-col items-center justify-center gap-6 rounded-lg bg-text-primary p-11 md:h-72">
+      <svg role="presentation" width="54" height="53" viewBox="0 0 54 53" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0">
+        <path
+          d="M26.9996 52.72C41.5579 52.72 53.3596 40.9182 53.3596 26.36C53.3596 11.8018 41.5579 0 26.9996 0C12.4414 0 0.639648 11.8018 0.639648 26.36C0.639648 40.9182 12.4414 52.72 26.9996 52.72Z"
+          fill="#FFD15B" />
+        <path d="M42.67 27.5498V41.1798H10.96V27.7598" fill="#FFD15B" />
+        <path d="M42.67 27.5498V41.1798H10.96V27.7598" stroke="#0C304D" stroke-width="1.44" stroke-linecap="round"
+          stroke-linejoin="round" />
+        <path
+          d="M18.8594 16.83V12.77C18.8594 12.09 19.5694 11.54 20.4494 11.54H33.1794C34.0594 11.54 34.7694 12.09 34.7694 12.77V16.74"
+          fill="#FFD15B" />
+        <path
+          d="M18.8594 16.83V12.77C18.8594 12.09 19.5694 11.54 20.4494 11.54H33.1794C34.0594 11.54 34.7694 12.09 34.7694 12.77V16.74"
+          stroke="#0C304D" stroke-width="1.44" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M24.45 29.7402L9.45996 27.0902V16.9702H44.53V27.0902L29.76 29.7902" fill="#FFD15B" />
+        <path d="M24.45 29.7402L9.45996 27.0902V16.9702H44.53V27.0902L29.76 29.7902" stroke="#0C304D"
+          stroke-width="1.44" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M29.4001 27.29H24.5801V32.11H29.4001V27.29Z" fill="#FFD15B" stroke="#0C304D" stroke-width="1.44"
+          stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+
+      <div>
+        <h2 class="max-w-3xl font-serif text-2xl leading-7 text-center text-brand-cyan">
+          Scale employee and nonprofit access to impactful skills-based
+          volunteering opportunities through a Taproot Plus Membership. Chat
+          with our team to learn more about this responsive, tech-enabled
+          partnership opportunity.
+        </h2>
+      </div>
+
+      <div class="flex justify-center">
+        <a href="{% url 'marketing:contact' %}" role="button" class="px-6 py-4 font-semibold text-text-primary rounded-full bg-brand-cyan">
+          Contact Us
+        </a>
+      </div>
+    </section>
+  </div>
+</section>
+<section class="bg-light-grey px-4 md:px-0">
+  <div class="flex items-center justify-center py-6">
+      <div class="md:px-0 md:max-w-xl">
+          <h2 class="text-2xl md:text-[45px] leading-[125%] text-text-primary">Let's work together to strengthen communities.</h2>
+          <div class="mt-6 space-y-2 md:space-y-0 md:mt-8">
+              <a href="{% url 'marketing:get_started' %}" role="button"
+                  class="block min-h-[50px] md:inline text-center md:text-left px-6 py-4 font-semibold rounded-full bg-brand-cyan text-text-primary">Get Started</a>
+              <a href="{% url 'registration:signup' %}" role="button"
+                  class="block min-h-[50px] md:inline w-full md:w-auto px-6 py-4 text-center md:text-left font-semibold bg-white border border-gray-300 border-solid rounded-full text-text-primary">
+                  Sign Up for Taproot Plus
+          </a>
+          </div>
+      </div>
+      <img src="{% static 'marketing/hand-together.png' %}" alt="hand-together" class="hidden md:block" />
+  </div>
+</section>
+<script>
+  function showTab(tabIndex) {
+      const contents = document.querySelectorAll("[id^='content-']");
+      contents.forEach(content => content.classList.add("hidden"));
+
+      const buttons = document.querySelectorAll("button[id^='tab-']");
+      buttons.forEach(button => {
+          button.classList.remove("py-4", "text-center", "bg-white", "border-t", "rounded-t-lg", "text-text-primary", "font-sans", "text-[18px]", "font-semibold", "leading-[145%]", "border-grey", "border-x");
+          button.classList.add("bg-light-grey", "py-4", "border-grey", "border-b", "text-[#9098A8]", "font-sans", "font-semibold", "text-[18px]", "leading-[145%]", "text-center");
+      });
+
+      document.getElementById(`content-${tabIndex}`).classList.remove("hidden");
+
+      const activeButton = document.getElementById(`tab-${tabIndex}`);
+      activeButton.classList.remove("bg-light-grey", "py-4", "border-grey", "border-b", "text-[#9098A8]", "font-sans", "font-semibold", "text-[18px]", "leading-[145%]", "text-center");
+      activeButton.classList.add("py-4", "text-center", "bg-white", "border-t", "rounded-t-lg", "text-text-primary", "font-sans", "text-[18px]", "font-semibold", "leading-[145%]", "border-grey", "border-x");
+  }
+</script>
+{% endblock content %} {% block promo %}
+
+{% endblock promo %}
