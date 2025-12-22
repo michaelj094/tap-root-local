@@ -30,7 +30,7 @@ django-countries==7.6.1
 django-debug-toolbar==4.4.6
 django-extensions==3.2.3
 django-filter==24.3
-django-hijack==3.7.0
+django-hijack==3.7.1
 django-ipware==7.0.1
 django-localflavor==4.0
 django-microsoft-auth==3.0.1
